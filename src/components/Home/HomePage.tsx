@@ -1,7 +1,7 @@
-import { AuctionWorkflow } from '@/components/landing-v2/AuctionWorkflow'
 import { FeatureBento } from '@/components/landing-v2/FeatureBento'
 import { Hero } from '@/components/landing-v2/Hero'
-import { Footer } from '@/components/landing/Footer'
+import { ConsoleShowcase } from '@/components/landing-v2/ConsoleShowcase'
+import { MetricsStrip } from '@/components/landing-v2/MetricsStrip'
 import { Navbar } from '@/components/landing/Navbar'
 
 export function HomePage() {
@@ -11,9 +11,9 @@ export function HomePage() {
       <main>
         <Hero />
         <FeatureBento />
-        <AuctionWorkflow />
+        <MetricsStrip />
+        <ConsoleShowcase />
       </main>
-      <Footer />
     </div>
   )
 }

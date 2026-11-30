@@ -1,10 +1,9 @@
 'use client'
 
-import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Play } from 'lucide-react'
-import { heroContent, PLATFORM_FEE_LABEL } from '@/data/landing'
+import { heroContent } from '@/data/landing'
 
 function YieldWidget() {
   const maxValue = Math.max(...heroContent.chartValues)
@@ -71,7 +70,7 @@ function YieldWidget() {
 
 function RatingStrip() {
   return (
-    <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-2">
+    <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
       <div className="flex -space-x-2" aria-hidden="true">
         {heroContent.avatars.map((avatar, index) => (
           <span
@@ -83,110 +82,60 @@ function RatingStrip() {
         ))}
       </div>
       <p className="text-sm leading-6 text-[var(--ra-ink-secondary)]">
-        <span className="font-bold text-[var(--ra-ink)]">{heroContent.rating}</span>{' '}
-        {heroContent.ratingDescription}{' '}
-        <span className="font-semibold text-[var(--ra-ink)]">{heroContent.brandCount}</span>{' '}
-        {heroContent.ratingAudience}
+        <span className="font-bold text-[var(--ra-ink)]">4.9/5</span> from{' '}
+        <span className="font-semibold text-[var(--ra-ink)]">310+</span> Indian brands &amp; publishers
       </p>
     </div>
   )
 }
 
 export function HeroContent({ hasHeroPhoto }: { hasHeroPhoto: boolean }) {
-  const [role, setRole] = useState<'advertiser' | 'publisher'>('advertiser')
-  const content = heroContent[role]
-
   return (
     <section
       id="overview"
       aria-labelledby="hero-title"
-      className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-20 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:px-8 lg:pb-28 lg:pt-24"
+      className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-16 sm:px-6 sm:pb-20 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-8 lg:pb-24 lg:pt-24"
     >
       <div className="max-w-2xl">
-        <div
-          role="tablist"
-          aria-label={heroContent.roleGroupLabel}
-          className="inline-grid grid-cols-2 rounded-full border border-black/10 bg-white p-1 shadow-sm"
-        >
-          {(['advertiser', 'publisher'] as const).map((item) => (
-            <button
-              key={item}
-              type="button"
-              role="tab"
-              aria-selected={role === item}
-              onClick={() => setRole(item)}
-              className={`min-h-10 rounded-full px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] sm:px-4 sm:text-sm ${
-                role === item
-                  ? 'bg-[var(--ra-dark)] text-white'
-                  : 'text-[var(--ra-ink-secondary)] hover:text-[var(--ra-ink)]'
-              }`}
-            >
-              {item === 'advertiser' ? heroContent.advertiserToggle : heroContent.publisherToggle}
-            </button>
-          ))}
-        </div>
-
-        <p className="mt-5 inline-flex max-w-full items-center rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold tracking-wide text-[var(--ra-ink)] shadow-sm sm:text-sm">
-          {heroContent.eyebrowPrefix}
-          <span aria-hidden="true" className="mx-2 text-[var(--ra-ink-secondary)]">·</span>
-          <span>{PLATFORM_FEE_LABEL}</span>
+        <p className="inline-flex max-w-full items-center rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold tracking-wide text-[var(--ra-ink)] shadow-sm sm:text-sm">
+          Direct Indian Ad Exchange · ₹0.00 Platform Fee
         </p>
 
-        <div key={role} className="animate-[ra-fade-up_220ms_ease-out_both]">
-          <p className="mt-6 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--ra-ink-secondary)]">
-            {content.eyebrow}
-          </p>
-          <h1
-            id="hero-title"
-            className="mt-3 max-w-xl text-[clamp(3.1rem,7vw,5.75rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-[var(--ra-ink)]"
+        <h1
+          id="hero-title"
+          className="mt-7 max-w-2xl text-[clamp(3rem,4.8vw,4rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--ra-ink)]"
+        >
+          Clearer reach.
+          <span className="block bg-gradient-to-r from-[#7C3AED] to-[#9333EA] bg-clip-text text-transparent">
+            Bolder ₹ growth.
+          </span>
+        </h1>
+        <p className="mt-5 max-w-xl text-base leading-7 text-[var(--ra-ink-secondary)] sm:text-lg sm:leading-8">
+          Plan direct campaigns, reach verified Indian audiences, and grow publisher yield with clear INR budgets and zero platform fees.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Link
+            href="/campaigns/new"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#6EE7B7] px-6 text-sm font-bold text-[var(--ra-ink)] transition-transform hover:-translate-y-0.5 hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
           >
-            {role === 'advertiser' ? (
-              <>
-                {heroContent.titleFirst}{' '}
-                <span className="bg-gradient-to-r from-[var(--ra-violet)] to-[var(--ra-violet-end)] bg-clip-text text-transparent">
-                  {heroContent.titleHighlight}
-                </span>
-              </>
-            ) : content.headline}
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-7 text-[var(--ra-ink-secondary)] sm:text-lg sm:leading-8">
-            {content.description}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              href={content.href}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--ra-mint)] px-6 text-sm font-bold text-[var(--ra-ink)] transition-transform hover:-translate-y-0.5 hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
-            >
-              {content.cta} <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-            <Link
-              href={heroContent.secondaryHref}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full px-4 text-sm font-semibold text-[var(--ra-ink)] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
-            >
-              <span className="grid size-8 place-items-center rounded-full border border-black/10 bg-white">
-                <Play size={13} fill="currentColor" aria-hidden="true" />
-              </span>
-              {heroContent.secondaryAction}
-            </Link>
-          </div>
-          <div className="mt-8 grid grid-cols-3 gap-3 border-t border-black/10 pt-4">
-            {content.stats.map((stat) => (
-              <div key={stat.label} className="min-w-0">
-                <p className="truncate text-2xl font-semibold tabular-nums tracking-tight text-[var(--ra-ink)]">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-xs leading-5 text-[var(--ra-ink-secondary)] sm:text-sm">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
-          <RatingStrip />
+            Explore platform <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+          <Link
+            href="/#how-it-works"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full px-4 text-sm font-semibold text-[var(--ra-ink)] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
+          >
+            <span className="grid size-8 place-items-center rounded-full border border-black/10 bg-white">
+              <Play size={13} fill="currentColor" aria-hidden="true" />
+            </span>
+            See how it works
+          </Link>
         </div>
+        <RatingStrip />
       </div>
 
-      <div className="relative mx-auto w-full max-w-[660px] pb-10 sm:px-4 sm:pb-8">
-        <div className="relative aspect-[0.98] overflow-hidden rounded-[2rem] border border-black/10 bg-[var(--ra-soft)] shadow-[0_24px_70px_rgba(17,24,39,0.12)] sm:aspect-[1.12] sm:rounded-[2.25rem]">
+      <div className="relative mx-auto w-full max-w-[660px] px-2 pb-10 pt-4 sm:px-4 sm:pb-8 lg:pt-8">
+        <div className="absolute -inset-x-5 inset-y-0 rounded-[3rem] bg-[radial-gradient(ellipse_at_55%_45%,rgba(196,181,253,0.38),rgba(209,250,229,0.38)_45%,transparent_75%)] blur-2xl" aria-hidden="true" />
+        <div className="relative aspect-[0.98] overflow-hidden rounded-3xl border border-black/10 bg-gradient-to-br from-[#F5F3FF] via-white to-[#ECFDF5] shadow-[0_24px_70px_rgba(17,24,39,0.12)] sm:aspect-[1.12]">
           {hasHeroPhoto ? (
             <>
               <Image
@@ -201,18 +150,53 @@ export function HeroContent({ hasHeroPhoto }: { hasHeroPhoto: boolean }) {
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--ra-ink)]/25 via-transparent to-white/10" />
             </>
           ) : (
-            <div className="absolute inset-0 grid place-items-center p-8 text-center">
-              <p className="max-w-xs rounded-2xl border border-black/10 bg-white/90 px-5 py-4 text-sm leading-6 text-[var(--ra-ink-secondary)]">
-                {heroContent.imagePlaceholderLabel}
-              </p>
+            <div className="absolute inset-0 overflow-hidden p-6 sm:p-8">
+              <div className="absolute -right-10 -top-8 size-56 rounded-full bg-violet-200/70 blur-3xl" />
+              <div className="absolute -bottom-16 -left-12 size-64 rounded-full bg-emerald-100/90 blur-3xl" />
+              <div className="relative flex h-full flex-col justify-between rounded-[1.35rem] border border-white/80 bg-white/45 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-sm sm:p-7">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--ra-ink-secondary)]">Campaign studio</span>
+                  <span className="size-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-100" />
+                </div>
+                <div className="mx-auto grid w-full max-w-[23rem] gap-3">
+                  <div className="rounded-2xl border border-white bg-white/85 p-4 shadow-[0_12px_30px_rgba(17,24,39,0.07)]">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-medium text-[var(--ra-ink-secondary)]">India reach</span>
+                      <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-800">LIVE</span>
+                    </div>
+                    <div className="mt-3 flex items-end gap-1.5" aria-hidden="true">
+                      {[32, 46, 39, 62, 52, 78, 66, 92, 75, 100, 84, 112].map((height, index) => (
+                        <span
+                          key={index}
+                          className="flex-1 rounded-t-md bg-gradient-to-t from-violet-300 to-emerald-300"
+                          style={{ height: `${height}px` }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="rounded-2xl border border-white bg-white/85 p-4 shadow-[0_12px_30px_rgba(17,24,39,0.07)]">
+                      <span className="text-xs text-[var(--ra-ink-secondary)]">Monthly budget</span>
+                      <p className="mt-1 text-lg font-semibold">₹1,20,000</p>
+                    </div>
+                    <div className="rounded-2xl border border-white bg-white/85 p-4 shadow-[0_12px_30px_rgba(17,24,39,0.07)]">
+                      <span className="text-xs text-[var(--ra-ink-secondary)]">Campaign status</span>
+                      <p className="mt-1 text-lg font-semibold">On track</p>
+                    </div>
+                  </div>
+                </div>
+                <p className="text-xs font-medium text-[var(--ra-ink-secondary)]">A clearer view of every campaign.</p>
+              </div>
             </div>
           )}
-          <div className="absolute left-5 top-5 rounded-full border border-white/60 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[var(--ra-ink)]">
-            {heroContent.indiaFirstLabel}
-          </div>
+          {hasHeroPhoto && (
+            <div className="absolute left-5 top-5 rounded-full border border-white/60 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[var(--ra-ink)]">
+              {heroContent.indiaFirstLabel}
+            </div>
+          )}
         </div>
 
-        <div className="absolute -bottom-2 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-black/10 bg-white px-4 py-3 text-xs font-semibold text-[var(--ra-ink)] shadow-[0_12px_35px_rgba(17,24,39,0.12)] sm:bottom-4 sm:left-8 sm:translate-x-0 sm:px-5 sm:text-sm">
+        <div className="absolute -bottom-2 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-black/10 bg-white px-4 py-3 text-xs font-semibold text-[var(--ra-ink)] shadow-[0_12px_35px_rgba(17,24,39,0.12)] sm:bottom-4 sm:px-5 sm:text-sm">
           {heroContent.approvalBadge}
         </div>
         <YieldWidget />

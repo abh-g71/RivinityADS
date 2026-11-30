@@ -18,207 +18,108 @@ export const landingNav = {
 }
 
 export const heroContent = {
-  eyebrowPrefix: 'Direct Indian Ad Exchange',
-  advertiser: {
-    eyebrow: 'For buying teams',
-    headline: 'Clearer reach. Bolder ₹ growth.',
-    description:
-      'Plan direct campaigns with clear ₹ INR budgets, fund with UPI or card, and reach audiences across India.',
-    cta: 'Explore platform',
-    href: '/campaigns/new',
-    stats: [
-      { value: '₹4.2L+', label: 'daily spend managed' }, // TODO: verify
-      { value: '1.2B', label: 'monthly impressions' }, // TODO: verify
-      { value: '<40ms', label: 'auction response' }, // TODO: verify
-    ],
-  },
-  publisher: {
-    eyebrow: 'For supply teams',
-    headline: 'Make every placement work harder.',
-    description:
-      'Manage inventory, review placement previews, and follow publisher activity in one workspace.',
-    cta: 'View publisher tools',
-    href: '/publisher',
-    stats: [
-      { value: '98.4%', label: 'sample fill rate' }, // TODO: verify
-      { value: '₹12L+', label: 'monthly payouts tracked' }, // TODO: verify
-      { value: '<40ms', label: 'auction response' }, // TODO: verify
-    ],
-  },
-  titleFirst: 'Clearer reach.',
-  titleHighlight: 'Bolder ₹ growth.',
-  secondaryAction: 'See how it works',
-  secondaryHref: '/#how-it-works',
-  rating: '4.9/5', // TODO: verify
-  ratingDescription: 'from',
-  brandCount: '310+', // TODO: verify
-  ratingAudience: 'Indian brands & publishers',
-  avatars: ['R', 'A', 'S', 'M'],
   imageSrc: '/images/hero-photo.jpg',
   imageAlt: 'Editorial campaign planning scene for the RivinityADS ad exchange',
-  imagePlaceholderLabel: 'Add /images/hero-photo.jpg to show the campaign photo.',
   approvalBadge: 'Ads approved in under 15 mins', // TODO: verify
   yieldLabel: 'Net yield',
   yieldValue: '+24.7%', // TODO: verify
   chartLabel: 'Sample data: illustrative monthly net yield',
   chartMonths: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   chartValues: [26, 34, 30, 48, 43, 62, 78], // TODO: verify
-  advertiserToggle: 'For Advertisers',
-  publisherToggle: 'For Publishers',
-  roleGroupLabel: 'Choose your role',
   estimatedLabel: 'Estimated',
   sampleLabel: 'Sample data',
   indiaFirstLabel: 'India-first media buying',
+  avatars: ['R', 'A', 'S', 'M'],
 } as const
 
-export const capabilityContent = {
-  eyebrow: 'Clear operations',
-  title: 'The details stay in view.',
-  description:
-    'Tools for campaign setup, billing, and creative checks, with the same numbers from setup through delivery.',
-  cards: [
+export const metricsStripContent = {
+  statement:
+    'Direct ad-tech infrastructure for Indian teams who want clearer metrics and bolder ROI.',
+  metrics: [
+    { value: '28+', label: 'Indian metros' }, // TODO: verify
+    { value: PLATFORM_FEE_LABEL, label: '' },
+    { value: '1.2B+', label: 'Monthly impressions' }, // TODO: verify
+    { value: '<38ms', label: 'Auction latency' }, // TODO: verify
+  ],
+  partnersLabel: 'Partner ecosystem',
+  partnerPlaceholders: [
+    'Partner placeholder 01',
+    'Partner placeholder 02',
+    'Partner placeholder 03',
+    'Partner placeholder 04',
+    'Partner placeholder 05',
+    'Partner placeholder 06',
+  ],
+} as const
+
+export const consoleShowcaseContent = {
+  eyebrow: 'Built for every side of the exchange',
+  title: 'One connected advertising workflow.',
+  accordionLabel: 'Platform workflow details',
+  workflow: [
     {
-      number: '01',
-      title: 'Precision Geo & Audience',
-      heading: 'Choose a delivery area',
-      description: 'Explore a sample delivery radius around a selected point.',
-      link: 'Set targeting',
-      href: '/campaigns/new',
+      title: 'Campaign Posting',
+      description:
+        'Set your audience, choose placements, and publish an INR campaign with clear budget controls.',
     },
     {
-      number: '02',
-      title: 'Transparent ₹ Billing',
-      heading: 'A line for every charge',
-      description: 'Review sample spend and activity in a ledger-style preview.',
-      link: 'View billing',
-      href: '/finance',
+      title: 'Pre-flight Ad Tester',
+      description:
+        'Preview creative formats and check landing pages before submitting a campaign for review.',
     },
     {
-      number: '03',
-      title: 'Instant Creative QA',
-      heading: 'Check before launch',
-      description: 'Switch between a clean creative and common pre-flight issues.',
-      link: 'Open ad tester',
-      href: '/ad-tester',
+      title: 'Admin Approval',
+      description:
+        'Review campaign details and creative checks before approving ads for delivery.',
+    },
+    {
+      title: 'Live Delivery',
+      description:
+        'Track delivery signals and forecast impressions across active publisher inventory.',
+    },
+    {
+      title: 'Publisher Script Studio',
+      description:
+        'Prepare a publisher tag and manage placements from the publisher console.',
     },
   ],
-  geo: {
-    place: 'Delhi NCR',
-    previewLabel: 'Illustrative geo preview',
-    radiusLabel: 'Targeting radius',
-    radiusUnit: 'km',
-    radiusOptions: [10, 25, 50],
-    estimatedReachLabel: 'Sample estimated reach',
-    reaches: ['620K', '1.4M', '2.9M'], // TODO: verify
-  },
-  ledger: {
-    amounts: ['₹4,153.00', '₹2,410.00', '₹1,743.00'], // TODO: verify
-    clicks: ['1,209', '718', '491'], // TODO: verify
-    sampleNote: 'Illustrative ledger rows · not account data',
-    spend: 'Spend',
-    clickLabel: 'Clicks',
-    fee: 'Fee',
-    allCampaigns: 'All campaigns',
-    sampleRows: ['Spring Launch · Native', 'Retargeting · Display'],
-    platformFeeLabel: PLATFORM_FEE_LABEL,
-  },
-  qa: {
-    valid: 'Valid',
-    issue: 'Issue',
-    validHeadline: 'A better fit for your everyday routine.',
-    invalidHeadline: 'BUY NOW!!! LIMITED OFFER',
-    rows: [
-      { label: 'Headline length', valid: 'OK', issue: 'Avoid ALL CAPS', tone: 'amber' },
-      { label: 'Image ratio', valid: '1.91:1', issue: '1.91:1', tone: 'neutral' }, // TODO: verify
-      { label: 'Landing page', valid: 'HTTPS verified', issue: 'Missing HTTPS', tone: 'red' },
-      { label: 'Policy check', valid: 'Passed', issue: 'Avoid ALL CAPS', tone: 'red' },
-    ],
-    sampleBrand: 'Summer Sale preview',
-    brandMonogram: 'R',
-  },
-  ledgerAriaLabel: 'Sample billing ledger filters',
-  qaAriaLabel: 'Creative QA sample state',
-  geoMapAriaLabel: 'Illustrative map preview; click or use arrow keys to reposition the targeting circle',
-} as const
-
-export const formatContent = {
-  eyebrow: 'Live ad slot',
-  title: 'See each format in context.',
-  description: 'Select a placement to preview how it can appear within a publication.',
-  groupLabel: 'Ad format preview',
-  formats: {
-    Native: {
-      ratio: '1.91:1',
-      ctr: '1.20%', // TODO: verify
-      use: 'In-feed articles and recommendations',
-    }, // TODO: verify
-    Display: {
-      ratio: '300 × 250',
-      ctr: '0.42%', // TODO: verify
-      use: 'Sidebar and standard page placements',
-    }, // TODO: verify
-    Push: {
-      ratio: '2:1',
-      ctr: '1.80%', // TODO: verify
-      use: 'Opt-in alerts and return visits',
-    }, // TODO: verify
-    Video: {
-      ratio: '16:9',
-      ctr: '0.85%', // TODO: verify
-      use: 'In-stream and editorial video',
-    }, // TODO: verify
-  },
-  labels: {
-    ratio: 'Placement ratio',
-    ctr: 'Typical CTR',
-    bestFor: 'Best for',
-    sponsored: 'Sponsored',
-    publication: 'sample-publication.com / stories',
-    publisher: 'The Daily Ledger',
-    category: 'Business',
-    story: 'What a changing market means for independent businesses',
-    creativeHeadline: 'A practical guide to smarter energy use',
-    creativeDescription: 'See how small changes can make a measurable difference at home.',
-    cta: 'Learn more',
-    pushLabel: 'Daily brief',
-    videoLength: '0:15',
-    storyBody: 'Sample publication article · Sample editorial',
-    articleLine: 'Sponsored placement preview · sample data',
-  },
-} as const
-
-export const auctionContent = {
-  eyebrow: 'Auction workflow',
-  title: 'From placement request to verified event in < 40ms.', // TODO: verify
-  description: 'Each step records what was requested, selected, delivered, and measured.',
-  steps: [
-    { number: '01', title: 'Placement request', detail: 'A page calls for an ad.' },
-    { number: '02', title: 'Bid match', detail: 'Eligible campaigns compete.' },
-    { number: '03', title: 'Creative delivery', detail: 'The selected ad is served.' },
-    { number: '04', title: 'Verified attribution', detail: 'Delivery and events are recorded.' },
+  forecastTitle: 'Live impression and eCPM forecast',
+  forecastSampleLabel: 'Sample data',
+  regionGroupLabel: 'Choose forecast region',
+  forecastSeriesLabel: 'Illustrative impressions and eCPM',
+  chartTimes: ['00', '06', '12', '18', '24'],
+  impressionsSeriesLabel: 'Impressions',
+  ecpmSeriesLabel: 'eCPM',
+  regions: [
+    {
+      name: 'Delhi NCR',
+      ecpm: '₹84.20', // TODO: verify
+      impressions: [18, 30, 25, 55, 66, 58, 84],
+      ecpmTrend: [22, 38, 34, 49, 45, 70, 76],
+    },
+    {
+      name: 'Mumbai',
+      ecpm: '₹91.60', // TODO: verify
+      impressions: [25, 35, 29, 62, 71, 64, 92],
+      ecpmTrend: [30, 43, 40, 56, 52, 75, 86],
+    },
+    {
+      name: 'Bengaluru',
+      ecpm: '₹78.40', // TODO: verify
+      impressions: [14, 28, 22, 48, 62, 54, 80],
+      ecpmTrend: [18, 34, 31, 45, 42, 66, 72],
+    },
   ],
-  startCampaignLabel: 'Start a campaign',
-  startCampaignHref: '/campaigns/new',
-  launchHeading: 'Launch your first campaign.',
-  publisherHeading: 'Make your inventory work harder.',
-  publisherAction: 'Explore publisher tools',
-  publisherHref: '/publishers',
-  estimatorTitle: 'Reach & budget estimator',
-  monthlyLabel: 'monthly',
-  budgetLabel: 'Monthly campaign budget',
-  minBudget: 10_000,
-  maxBudget: 500_000,
-  budgetStep: 10_000,
-  initialBudget: 100_000,
-  cpm: 24, // TODO: verify
-  ctr: 0.0098, // TODO: verify
-  impressionsLabel: 'Estimated impressions',
-  clicksLabel: 'Estimated clicks',
-  currency: 'INR',
-  advertiserLabel: 'Advertiser',
-  publisherLabel: 'Publisher',
-  modeLabel: 'Choose estimator view',
-  sampleLabel: 'Illustrative estimate · sample data',
+  blendedEcpmLabel: 'Blended eCPM',
+  nextPayoutLabel: 'Next payout: in 6 days', // TODO: verify
+  payoutSampleLabel: 'Sample payout schedule',
+  embedTitle: 'Publisher embed snippet',
+  embedCopyLabel: 'Copy',
+  embedCopiedLabel: 'Copied',
+  embedErrorLabel: 'Could not copy. Please copy the snippet manually.',
+  embedCopyAnnouncement: 'Embed snippet copied to clipboard.',
+  embedSnippet:
+    '<script async src="https://ads.rivinityads.in/tag.js" data-placement="YOUR_PLACEMENT_ID"></script>',
 } as const
 
 export const landingFooter = {
