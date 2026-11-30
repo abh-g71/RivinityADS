@@ -2,52 +2,97 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Menu, X } from 'lucide-react'
-
-const links = [
-  { label: 'Advertisers', href: '/advertisers' },
-  { label: 'Publishers', href: '/publishers' },
-  { label: 'Ad formats', href: '/ad-formats' },
-  { label: 'FAQ', href: '#faq' },
-]
+import { ArrowRight, Menu, X } from 'lucide-react'
+import { landingNav } from '@/data/landing'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="landing-navbar-wrap">
-      <header className="landing-navbar">
-        <Link href="/" className="landing-brand" aria-label="RivinityADS home">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#09090B] text-sm font-bold text-white" aria-hidden="true">R</span>
-          <span>RivinityADS</span>
+    <header className="sticky top-4 z-50 px-3 sm:px-6">
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 rounded-full border border-black/10 bg-white px-4 shadow-[0_8px_28px_rgba(17,24,39,0.06)] sm:px-6">
+        <Link
+          href="/"
+          aria-label={landingNav.brandLabel}
+          className="inline-flex items-center gap-2.5 rounded-full text-sm font-bold tracking-tight text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+        >
+          <svg aria-hidden="true" className="h-9 w-9" viewBox="0 0 40 40" fill="none">
+            <path
+              d="M7 32V16.5C7 9.6 12.6 4 19.5 4S32 9.6 32 16.5V32"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M14 32V17.5a5.5 5.5 0 0 1 11 0V32M20 24l8 8"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>{landingNav.brand}</span>
         </Link>
 
-        <nav aria-label="Main navigation" className="landing-nav-links">
-          {links.map((link) => <Link key={link.label} href={link.href} className="landing-nav-link">{link.label}</Link>)}
+        <nav
+          aria-label={landingNav.navigationLabel}
+          className="hidden items-center gap-5 lg:flex xl:gap-7"
+        >
+          {landingNav.links.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-full px-1 py-2 text-sm font-medium text-[var(--ra-ink-secondary)] transition-colors hover:text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="landing-nav-actions">
-          <Link href="/login" className="landing-nav-signin">Sign in</Link>
-          <Link href="/signup" className="landing-nav-cta">Get started</Link>
-        </div>
+        <Link
+          href="/campaigns/new"
+          className="hidden min-h-11 items-center gap-2 rounded-full bg-[var(--ra-mint)] px-5 text-sm font-bold text-[var(--ra-ink)] transition-colors hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2 lg:inline-flex"
+        >
+          {landingNav.cta} <ArrowRight size={16} aria-hidden="true" />
+        </Link>
 
         <button
           type="button"
-          className="landing-menu-button"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? landingNav.closeMenu : landingNav.openMenu}
           aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          aria-controls="ra-mobile-navigation"
+          onClick={() => setOpen((current) => !current)}
+          className="grid size-10 place-items-center rounded-full border border-black/10 text-[var(--ra-ink)] transition-colors hover:bg-[var(--ra-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] lg:hidden"
         >
-          {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
         </button>
-      </header>
+      </div>
+
       {open && (
-        <nav className="landing-mobile-menu" aria-label="Mobile navigation">
-          {links.map((link) => <Link key={link.label} href={link.href} onClick={() => setOpen(false)} className="landing-nav-link">{link.label}</Link>)}
-          <Link href="/login" onClick={() => setOpen(false)} className="landing-nav-link">Sign in</Link>
-          <Link href="/signup" onClick={() => setOpen(false)} className="landing-nav-cta">Get started</Link>
+        <nav
+          id="ra-mobile-navigation"
+          aria-label={landingNav.mobileNavigationLabel}
+          className="mx-auto mt-2 grid max-w-7xl gap-1 rounded-3xl border border-black/10 bg-white p-3 shadow-[0_8px_28px_rgba(17,24,39,0.06)] lg:hidden"
+        >
+          {landingNav.links.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="rounded-full px-4 py-3 text-sm font-medium text-[var(--ra-ink)] hover:bg-[var(--ra-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            href="/campaigns/new"
+            onClick={() => setOpen(false)}
+            className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--ra-mint)] px-5 text-sm font-bold text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+          >
+            {landingNav.cta} <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </nav>
       )}
-    </div>
+    </header>
   )
 }

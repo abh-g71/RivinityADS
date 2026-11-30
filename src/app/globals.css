@@ -144,19 +144,6 @@ body {
 
 @theme {
   /* RivinityADS semantic palette. */
-  --color-editorial-page: #FAF9F6;
-  --color-editorial-card: #FFFFFF;
-  --color-editorial-soft: #F3F1EC;
-  --color-editorial-ink: #111827;
-  --color-editorial-secondary: #4B5563;
-  --color-editorial-mint: #6EE7B7;
-  --color-editorial-violet: #7C3AED;
-  --color-editorial-violet-end: #9333EA;
-  --color-editorial-dark: #14121D;
-  --color-editorial-lavender-start: #F5F3FF;
-  --color-editorial-lavender-end: #EDE9FE;
-  --color-editorial-mint-start: #ECFDF5;
-  --color-editorial-mint-end: #D1FAE5;
   --color-brand-50: #f6f8fc;
   --color-brand-100: #acbcff;
   --color-brand-200: #d9d9e2;
@@ -191,6 +178,68 @@ body {
   --color-accent-500: var(--accent);
   --color-accent-600: var(--color-brand-600);
   --color-dark-card: #101012;
+}
+
+.ra-landing {
+  --ra-bg: #FAF9F6;
+  --ra-card: #FFFFFF;
+  --ra-soft: #F3F1EC;
+  --ra-ink: #111827;
+  --ra-ink-secondary: #4B5563;
+  --ra-mint: #6EE7B7;
+  --ra-violet: #7C3AED;
+  --ra-violet-end: #9333EA;
+  --ra-dark: #14121D;
+  --ra-lavender-start: #F5F3FF;
+  --ra-lavender-end: #EDE9FE;
+  --ra-mint-start: #ECFDF5;
+  --ra-mint-end: #D1FAE5;
+  --ra-body-font: var(--font-ra-inter), sans-serif;
+  --ra-heading-font: var(--font-ra-jakarta), sans-serif;
+  min-height: 100vh;
+  background-color: var(--ra-bg);
+  color: var(--ra-ink);
+  font-family: var(--ra-body-font);
+}
+
+.ra-landing h1,
+.ra-landing h2,
+.ra-landing h3,
+.ra-landing h4 {
+  font-family: var(--ra-heading-font);
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+@keyframes ra-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ra-timeline-travel {
+  from {
+    left: 10%;
+  }
+  to {
+    left: 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ra-landing *,
+  .ra-landing *::before,
+  .ra-landing *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 html {

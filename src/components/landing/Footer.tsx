@@ -1,16 +1,39 @@
 import Link from 'next/link'
+import { landingFooter, landingNav } from '@/data/landing'
 
 export function Footer() {
   return (
-    <footer id="closing-cta" className="mx-auto w-full max-w-6xl px-4 pb-8 pt-4 sm:px-6">
-      <div className="rounded-lg bg-dark-card px-5 py-12 text-center text-white sm:px-8 sm:py-14">
-        <h2 className="text-3xl font-bold tracking-tight">Ready to make a campaign?</h2>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-300">Start with a goal. You can review and edit everything before it is submitted.</p>
-        <Link href="/campaigns/new" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-dark-card">Create a campaign</Link>
+    <footer className="mx-auto w-full max-w-7xl px-4 pb-8 pt-12 sm:px-6 lg:px-8">
+      <div className="flex flex-col gap-8 border-t border-black/10 py-8 md:flex-row md:items-start md:justify-between">
+        <div className="max-w-sm">
+          <Link
+            href="/"
+            className="text-lg font-bold tracking-[-0.03em] text-[var(--ra-ink)]"
+          >
+            {landingNav.brand}
+          </Link>
+          <p className="mt-3 text-sm leading-6 text-[var(--ra-ink-secondary)]">
+            {landingFooter.brandDescription}
+          </p>
+        </div>
+        <nav
+          aria-label={landingFooter.navigationLabel}
+          className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm sm:grid-cols-3"
+        >
+          {landingFooter.links.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-sm text-[var(--ra-ink-secondary)] hover:text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </div>
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-900/80">
-        <span className="font-semibold text-zinc-950">RivinityADS</span>
-        <span>Product preview · Displayed data is simulated</span>
+      <div className="flex flex-col gap-2 border-t border-black/10 pt-5 text-sm text-[var(--ra-ink-secondary)] sm:flex-row sm:items-center sm:justify-between">
+        <span>{landingFooter.copyright}</span>
+        <span>{landingFooter.note}</span>
       </div>
     </footer>
   )
