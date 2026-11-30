@@ -144,6 +144,19 @@ body {
 
 @theme {
   /* RivinityADS semantic palette. */
+  --color-editorial-page: #FAF9F6;
+  --color-editorial-card: #FFFFFF;
+  --color-editorial-soft: #F3F1EC;
+  --color-editorial-ink: #111827;
+  --color-editorial-secondary: #4B5563;
+  --color-editorial-mint: #6EE7B7;
+  --color-editorial-violet: #7C3AED;
+  --color-editorial-violet-end: #9333EA;
+  --color-editorial-dark: #14121D;
+  --color-editorial-lavender-start: #F5F3FF;
+  --color-editorial-lavender-end: #EDE9FE;
+  --color-editorial-mint-start: #ECFDF5;
+  --color-editorial-mint-end: #D1FAE5;
   --color-brand-50: #f6f8fc;
   --color-brand-100: #acbcff;
   --color-brand-200: #d9d9e2;
