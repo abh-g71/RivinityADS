@@ -4,7 +4,7 @@ const steps = [
   {
     number: '01',
     title: 'Fund and Target',
-    description: 'Set an INR budget, choose an audience, and select placements.',
+    description: 'Fund your wallet, target a city or region, and select placements.',
   },
   {
     number: '02',
@@ -19,7 +19,7 @@ const steps = [
   {
     number: '04',
     title: 'Live Delivery',
-    description: 'Track impressions and delivery across publisher inventory.',
+    description: 'Track impressions and delivery across publisher inventory worldwide.',
   },
 ] as const
 

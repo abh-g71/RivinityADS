@@ -78,20 +78,20 @@ export function HeroContent({ hasHeroPhoto }: { hasHeroPhoto: boolean }) {
     >
       <div className="max-w-2xl">
         <p className="inline-flex max-w-full items-center rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold tracking-wide text-[var(--ra-ink)] shadow-sm sm:text-sm">
-          Direct Indian Ad Exchange · {PLATFORM_FEE_LABEL}
+          Direct Global Ad Exchange · {PLATFORM_FEE_LABEL}
         </p>
 
         <h1
           id="hero-title"
           className="mt-7 max-w-2xl text-[clamp(3rem,4.8vw,4rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--ra-ink)]"
         >
-          Reach Indian audiences.
+          Reach the right people.
           <span className="block bg-gradient-to-r from-[#7C3AED] to-[#9333EA] bg-clip-text text-transparent">
-            Budgets in INR.
+            Anywhere.
           </span>
         </h1>
         <p className="mt-5 max-w-xl text-base leading-7 text-[var(--ra-ink-secondary)] sm:text-lg sm:leading-8">
-          Set campaign budgets in INR, choose placements, and review delivery in one place.
+          Target audiences by city or region worldwide. Fund instantly by card, UPI, or wallet, and pay publishers directly.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
@@ -140,7 +140,7 @@ export function HeroContent({ hasHeroPhoto }: { hasHeroPhoto: boolean }) {
                 <div className="mx-auto grid w-full max-w-[23rem] gap-3">
                   <div className="rounded-2xl border border-white bg-white/85 p-4 shadow-[0_12px_30px_rgba(17,24,39,0.07)]">
                     <div>
-                      <span className="text-xs font-medium text-[var(--ra-ink-secondary)]">India reach</span>
+                      <span className="text-xs font-medium text-[var(--ra-ink-secondary)]">Global reach</span>
                     </div>
                     <div className="mt-3 flex items-end gap-1.5" aria-hidden="true">
                       {[32, 46, 39, 62, 52, 78, 66, 92, 75, 100, 84, 112].map((height, index) => (

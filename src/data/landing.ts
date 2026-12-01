@@ -31,12 +31,12 @@ export const heroContent = {
 
 export const metricsStripContent = {
   statement:
-    'Campaign and publisher tools for Indian teams, with INR budgets and delivery reporting.',
+    'Plan campaigns across global markets, target cities and regions, and track delivery alongside publisher earnings.',
   metrics: [
-    { value: '28+', label: 'Indian metros' }, // TODO: verify
-    { value: PLATFORM_FEE_LABEL, label: '' },
+    { value: '190+', label: 'Countries & regions' }, // TODO: verify
+    { value: '<38ms', label: 'Global edge latency' }, // TODO: verify
     { value: '1.2B+', label: 'Monthly impressions' }, // TODO: verify
-    { value: '<38ms', label: 'Auction latency' }, // TODO: verify
+    { value: PLATFORM_FEE_LABEL, label: '' },
   ],
   partnersLabel: 'Partner ecosystem',
   partnerPlaceholders: [
@@ -57,7 +57,7 @@ export const consoleShowcaseContent = {
     {
       title: 'Campaign Posting',
       description:
-        'Set your audience, choose placements, and publish an INR campaign with clear budget controls.',
+        'Set a budget, choose audiences by city or region worldwide, and select placements.',
     },
     {
       title: 'Pre-flight Ad Tester',
@@ -72,7 +72,7 @@ export const consoleShowcaseContent = {
     {
       title: 'Live Delivery',
       description:
-        'Track delivery signals and forecast impressions across active publisher inventory.',
+        'Track delivery and forecast impressions across publisher inventory in multiple regions.',
     },
     {
       title: 'Publisher Script Studio',
@@ -89,19 +89,19 @@ export const consoleShowcaseContent = {
   ecpmSeriesLabel: 'eCPM',
   regions: [
     {
-      name: 'Delhi NCR',
+      name: 'North America',
       ecpm: '₹84.20', // TODO: verify
       impressions: [18, 30, 25, 55, 66, 58, 84], // TODO: verify
       ecpmTrend: [22, 38, 34, 49, 45, 70, 76], // TODO: verify
     },
     {
-      name: 'Mumbai',
+      name: 'Europe',
       ecpm: '₹91.60', // TODO: verify
       impressions: [25, 35, 29, 62, 71, 64, 92], // TODO: verify
       ecpmTrend: [30, 43, 40, 56, 52, 75, 86], // TODO: verify
     },
     {
-      name: 'Bengaluru',
+      name: 'APAC',
       ecpm: '₹78.40', // TODO: verify
       impressions: [14, 28, 22, 48, 62, 54, 80], // TODO: verify
       ecpmTrend: [18, 34, 31, 45, 42, 66, 72], // TODO: verify
@@ -121,7 +121,7 @@ export const consoleShowcaseContent = {
 
 export const landingFooter = {
   brandDescription:
-    'Campaign delivery and publisher tools with clear reporting at every step.',
+    'Campaign delivery and publisher tools for brands and publishers worldwide.',
   links: [
     { label: 'Advertisers', href: '/advertisers' },
     { label: 'Publishers', href: '/publishers' },
@@ -131,6 +131,6 @@ export const landingFooter = {
     { label: 'Account help', href: '/forgot-password' },
   ],
   copyright: '© 2026 RivinityADS',
-  note: 'For Indian teams · Budgets shown in INR',
+  note: '₹0.00 Platform Fee · Built for brands & publishers worldwide',
   navigationLabel: 'Footer navigation',
 } as const

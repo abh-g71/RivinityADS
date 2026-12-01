@@ -122,7 +122,7 @@ function CampaignCard() {
   return (
     <article className="flex min-h-56 flex-col rounded-[1.75rem] border border-black/10 bg-white p-5 shadow-[0_12px_35px_rgba(17,24,39,0.04)] sm:p-6">
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ra-ink-secondary)]">
-        01 <span aria-hidden="true" className="mx-1 text-black/20">/</span> Direct ₹ INR Campaigns
+        01 <span aria-hidden="true" className="mx-1 text-black/20">/</span> Global Campaigns
       </p>
       <div className="mt-6 flex items-center gap-2" aria-hidden="true">
         <span className="grid size-11 place-items-center rounded-2xl bg-emerald-50 text-lg font-semibold text-emerald-800">₹</span>
@@ -132,7 +132,7 @@ function CampaignCard() {
         </span>
       </div>
       <p className="mt-auto pt-5 text-sm leading-6 text-[var(--ra-ink-secondary)]">
-        Plan campaigns with transparent INR budgets and verified reach.
+        Set budgets and placements for audiences in your chosen markets.
       </p>
     </article>
   )

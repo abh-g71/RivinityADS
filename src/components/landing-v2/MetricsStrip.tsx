@@ -1,23 +1,18 @@
 import { metricsStripContent } from '@/data/landing'
 
 export function MetricsStrip() {
-  const [statementFirst, statementSecond] =
-    metricsStripContent.statement.split('Indian teams')
-
   return (
     <section
       aria-label="RivinityADS network metrics"
       className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
     >
       <p className="max-w-4xl text-2xl font-semibold leading-tight tracking-[-0.03em] text-[var(--ra-ink)] sm:text-3xl lg:text-4xl">
-        {statementFirst}
-        <span className="text-[var(--ra-violet)]">Indian teams</span>
-        {statementSecond}
+        {metricsStripContent.statement}
       </p>
 
       <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {metricsStripContent.metrics.map((metric, index) => {
-          const highlight = index === 1
+          const highlight = index === 3
           const dark = index === 2
           const color = highlight
             ? 'bg-[#6EE7B7] text-[#111827]'
