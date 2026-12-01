@@ -5,8 +5,8 @@ import Link from 'next/link'
 import { ArrowRight, Check, MousePointer2, ShieldCheck } from 'lucide-react'
 import { PLATFORM_FEE_LABEL } from '@/data/landing'
 
-const CPM = 120
-const CTR = 0.012
+const CPM = 120 // TODO: verify sample estimator CPM.
+const CTR = 0.012 // TODO: verify sample estimator CTR.
 const MIN_BUDGET = 5_000
 const MAX_BUDGET = 500_000
 const BUDGET_STEP = 5_000
@@ -35,7 +35,7 @@ function EstimatorCard() {
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ra-violet)]">Plan with clarity</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ra-violet)]">Campaign estimator</p>
           <h2 id="estimator-title" className="mt-2 text-2xl font-semibold text-[var(--ra-ink)] sm:text-[1.7rem]">
             Budget &amp; Yield Estimator
           </h2>
@@ -132,7 +132,7 @@ function CampaignCard() {
         </span>
       </div>
       <p className="mt-auto pt-5 text-sm leading-6 text-[var(--ra-ink-secondary)]">
-        Plan campaigns with transparent INR budgets, verified reach, and no platform fee.
+        Plan campaigns with transparent INR budgets and verified reach.
       </p>
     </article>
   )
@@ -141,15 +141,15 @@ function CampaignCard() {
 function CompoundingCard() {
   return (
     <article className="flex min-h-64 flex-col justify-between rounded-[1.75rem] bg-[#14121D] p-6 text-white shadow-[0_16px_40px_rgba(20,18,29,0.18)] sm:p-7">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-200">A better exchange</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-200">Advertiser workspace</p>
       <h2 className="mt-8 max-w-sm text-2xl font-semibold leading-tight sm:text-[1.75rem]">
-        Where direct bids meet verified reach, growth compounds.
+        Manage campaign budgets and delivery from one workspace.
       </h2>
       <Link
-        href="/#estimator"
+        href="/campaigns"
         className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-white/85 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-mint)]"
       >
-        See your potential <ArrowRight size={15} aria-hidden="true" />
+        View campaigns <ArrowRight size={15} aria-hidden="true" />
       </Link>
     </article>
   )

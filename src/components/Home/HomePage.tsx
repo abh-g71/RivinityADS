@@ -2,6 +2,8 @@ import { FeatureBento } from '@/components/landing-v2/FeatureBento'
 import { Hero } from '@/components/landing-v2/Hero'
 import { ConsoleShowcase } from '@/components/landing-v2/ConsoleShowcase'
 import { MetricsStrip } from '@/components/landing-v2/MetricsStrip'
+import { ProcessTimeline } from '@/components/landing-v2/ProcessTimeline'
+import { Footer } from '@/components/landing/Footer'
 import { Navbar } from '@/components/landing/Navbar'
 
 export function HomePage() {
@@ -13,7 +15,9 @@ export function HomePage() {
         <FeatureBento />
         <MetricsStrip />
         <ConsoleShowcase />
+        <ProcessTimeline />
       </main>
+      <Footer />
     </div>
   )
 }

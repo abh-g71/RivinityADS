@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Play } from 'lucide-react'
-import { heroContent } from '@/data/landing'
+import { heroContent, PLATFORM_FEE_LABEL } from '@/data/landing'
 
 function YieldWidget() {
   const maxValue = Math.max(...heroContent.chartValues)
@@ -68,28 +68,8 @@ function YieldWidget() {
   )
 }
 
-function RatingStrip() {
-  return (
-    <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
-      <div className="flex -space-x-2" aria-hidden="true">
-        {heroContent.avatars.map((avatar, index) => (
-          <span
-            key={`${avatar}-${index}`}
-            className="grid size-9 place-items-center rounded-full border-2 border-[var(--ra-bg)] bg-[var(--ra-soft)] text-xs font-bold text-[var(--ra-ink)]"
-          >
-            {avatar}
-          </span>
-        ))}
-      </div>
-      <p className="text-sm leading-6 text-[var(--ra-ink-secondary)]">
-        <span className="font-bold text-[var(--ra-ink)]">4.9/5</span> from{' '}
-        <span className="font-semibold text-[var(--ra-ink)]">310+</span> Indian brands &amp; publishers
-      </p>
-    </div>
-  )
-}
-
 export function HeroContent({ hasHeroPhoto }: { hasHeroPhoto: boolean }) {
+  // TODO: verify the sample budget displayed in the hero campaign preview.
   return (
     <section
       id="overview"
@@ -98,20 +78,20 @@ export function HeroContent({ hasHeroPhoto }: { hasHeroPhoto: boolean }) {
     >
       <div className="max-w-2xl">
         <p className="inline-flex max-w-full items-center rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold tracking-wide text-[var(--ra-ink)] shadow-sm sm:text-sm">
-          Direct Indian Ad Exchange · ₹0.00 Platform Fee
+          Direct Indian Ad Exchange · {PLATFORM_FEE_LABEL}
         </p>
 
         <h1
           id="hero-title"
           className="mt-7 max-w-2xl text-[clamp(3rem,4.8vw,4rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--ra-ink)]"
         >
-          Clearer reach.
+          Reach Indian audiences.
           <span className="block bg-gradient-to-r from-[#7C3AED] to-[#9333EA] bg-clip-text text-transparent">
-            Bolder ₹ growth.
+            Budgets in INR.
           </span>
         </h1>
         <p className="mt-5 max-w-xl text-base leading-7 text-[var(--ra-ink-secondary)] sm:text-lg sm:leading-8">
-          Plan direct campaigns, reach verified Indian audiences, and grow publisher yield with clear INR budgets and zero platform fees.
+          Set campaign budgets in INR, choose placements, and review delivery in one place.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
@@ -130,7 +110,6 @@ export function HeroContent({ hasHeroPhoto }: { hasHeroPhoto: boolean }) {
             See how it works
           </Link>
         </div>
-        <RatingStrip />
       </div>
 
       <div className="relative mx-auto w-full max-w-[660px] px-2 pb-10 pt-4 sm:px-4 sm:pb-8 lg:pt-8">
@@ -156,13 +135,12 @@ export function HeroContent({ hasHeroPhoto }: { hasHeroPhoto: boolean }) {
               <div className="relative flex h-full flex-col justify-between rounded-[1.35rem] border border-white/80 bg-white/45 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-sm sm:p-7">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--ra-ink-secondary)]">Campaign studio</span>
-                  <span className="size-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-100" />
+                  <span className="text-xs font-medium text-[var(--ra-ink-secondary)]">Sample</span>
                 </div>
                 <div className="mx-auto grid w-full max-w-[23rem] gap-3">
                   <div className="rounded-2xl border border-white bg-white/85 p-4 shadow-[0_12px_30px_rgba(17,24,39,0.07)]">
-                    <div className="flex items-center justify-between">
+                    <div>
                       <span className="text-xs font-medium text-[var(--ra-ink-secondary)]">India reach</span>
-                      <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-800">LIVE</span>
                     </div>
                     <div className="mt-3 flex items-end gap-1.5" aria-hidden="true">
                       {[32, 46, 39, 62, 52, 78, 66, 92, 75, 100, 84, 112].map((height, index) => (
@@ -181,24 +159,16 @@ export function HeroContent({ hasHeroPhoto }: { hasHeroPhoto: boolean }) {
                     </div>
                     <div className="rounded-2xl border border-white bg-white/85 p-4 shadow-[0_12px_30px_rgba(17,24,39,0.07)]">
                       <span className="text-xs text-[var(--ra-ink-secondary)]">Campaign status</span>
-                      <p className="mt-1 text-lg font-semibold">On track</p>
+                      <p className="mt-1 text-lg font-semibold">Draft</p>
                     </div>
                   </div>
                 </div>
-                <p className="text-xs font-medium text-[var(--ra-ink-secondary)]">A clearer view of every campaign.</p>
+                <p className="text-xs font-medium text-[var(--ra-ink-secondary)]">Sample campaign plan. Values are illustrative.</p>
               </div>
-            </div>
-          )}
-          {hasHeroPhoto && (
-            <div className="absolute left-5 top-5 rounded-full border border-white/60 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[var(--ra-ink)]">
-              {heroContent.indiaFirstLabel}
             </div>
           )}
         </div>
 
-        <div className="absolute -bottom-2 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-black/10 bg-white px-4 py-3 text-xs font-semibold text-[var(--ra-ink)] shadow-[0_12px_35px_rgba(17,24,39,0.12)] sm:bottom-4 sm:px-5 sm:text-sm">
-          {heroContent.approvalBadge}
-        </div>
         <YieldWidget />
       </div>
     </section>

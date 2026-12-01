@@ -1,4 +1,4 @@
-export const PLATFORM_FEE_LABEL = '₹0.00 platform fee'
+export const PLATFORM_FEE_LABEL = '₹0.00 platform fee' // TODO: verify
 
 export const landingNav = {
   links: [
@@ -18,9 +18,8 @@ export const landingNav = {
 }
 
 export const heroContent = {
-  imageSrc: '/images/hero-photo.jpg',
+  imageSrc: '/images/hero-photo.jpg', // TODO: replace with approved campaign photo
   imageAlt: 'Editorial campaign planning scene for the RivinityADS ad exchange',
-  approvalBadge: 'Ads approved in under 15 mins', // TODO: verify
   yieldLabel: 'Net yield',
   yieldValue: '+24.7%', // TODO: verify
   chartLabel: 'Sample data: illustrative monthly net yield',
@@ -28,13 +27,11 @@ export const heroContent = {
   chartValues: [26, 34, 30, 48, 43, 62, 78], // TODO: verify
   estimatedLabel: 'Estimated',
   sampleLabel: 'Sample data',
-  indiaFirstLabel: 'India-first media buying',
-  avatars: ['R', 'A', 'S', 'M'],
 } as const
 
 export const metricsStripContent = {
   statement:
-    'Direct ad-tech infrastructure for Indian teams who want clearer metrics and bolder ROI.',
+    'Campaign and publisher tools for Indian teams, with INR budgets and delivery reporting.',
   metrics: [
     { value: '28+', label: 'Indian metros' }, // TODO: verify
     { value: PLATFORM_FEE_LABEL, label: '' },
@@ -53,8 +50,8 @@ export const metricsStripContent = {
 } as const
 
 export const consoleShowcaseContent = {
-  eyebrow: 'Built for every side of the exchange',
-  title: 'One connected advertising workflow.',
+  eyebrow: 'Advertiser, publisher, and admin tools',
+  title: 'Campaign setup, review, and delivery in one place.',
   accordionLabel: 'Platform workflow details',
   workflow: [
     {
@@ -83,7 +80,7 @@ export const consoleShowcaseContent = {
         'Prepare a publisher tag and manage placements from the publisher console.',
     },
   ],
-  forecastTitle: 'Live impression and eCPM forecast',
+  forecastTitle: 'Impression and eCPM forecast',
   forecastSampleLabel: 'Sample data',
   regionGroupLabel: 'Choose forecast region',
   forecastSeriesLabel: 'Illustrative impressions and eCPM',
@@ -94,20 +91,20 @@ export const consoleShowcaseContent = {
     {
       name: 'Delhi NCR',
       ecpm: '₹84.20', // TODO: verify
-      impressions: [18, 30, 25, 55, 66, 58, 84],
-      ecpmTrend: [22, 38, 34, 49, 45, 70, 76],
+      impressions: [18, 30, 25, 55, 66, 58, 84], // TODO: verify
+      ecpmTrend: [22, 38, 34, 49, 45, 70, 76], // TODO: verify
     },
     {
       name: 'Mumbai',
       ecpm: '₹91.60', // TODO: verify
-      impressions: [25, 35, 29, 62, 71, 64, 92],
-      ecpmTrend: [30, 43, 40, 56, 52, 75, 86],
+      impressions: [25, 35, 29, 62, 71, 64, 92], // TODO: verify
+      ecpmTrend: [30, 43, 40, 56, 52, 75, 86], // TODO: verify
     },
     {
       name: 'Bengaluru',
       ecpm: '₹78.40', // TODO: verify
-      impressions: [14, 28, 22, 48, 62, 54, 80],
-      ecpmTrend: [18, 34, 31, 45, 42, 66, 72],
+      impressions: [14, 28, 22, 48, 62, 54, 80], // TODO: verify
+      ecpmTrend: [18, 34, 31, 45, 42, 66, 72], // TODO: verify
     },
   ],
   blendedEcpmLabel: 'Blended eCPM',

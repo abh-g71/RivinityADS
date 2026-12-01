@@ -182,21 +182,16 @@ body {
 
 .ra-landing {
   --ra-bg: #FAF9F6;
-  --ra-card: #FFFFFF;
   --ra-soft: #F3F1EC;
   --ra-ink: #111827;
   --ra-ink-secondary: #4B5563;
   --ra-mint: #6EE7B7;
   --ra-violet: #7C3AED;
-  --ra-violet-end: #9333EA;
   --ra-dark: #14121D;
-  --ra-lavender-start: #F5F3FF;
-  --ra-lavender-end: #EDE9FE;
-  --ra-mint-start: #ECFDF5;
-  --ra-mint-end: #D1FAE5;
   --ra-body-font: var(--font-ra-inter), sans-serif;
   --ra-heading-font: var(--font-ra-jakarta), sans-serif;
   min-height: 100vh;
+  overflow-x: clip;
   background-color: var(--ra-bg);
   color: var(--ra-ink);
   font-family: var(--ra-body-font);
@@ -209,26 +204,6 @@ body {
   font-family: var(--ra-heading-font);
   letter-spacing: -0.03em;
   line-height: 1.06;
-}
-
-@keyframes ra-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes ra-timeline-travel {
-  from {
-    left: 10%;
-  }
-  to {
-    left: 90%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
