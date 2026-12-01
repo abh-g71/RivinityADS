@@ -49,6 +49,45 @@ export const metricsStripContent = {
   ],
 } as const
 
+export const exchangeArchitectureContent = {
+  eyebrow: 'EXCHANGE ARCHITECTURE',
+  headingStart: 'Organised like an exchange, ',
+  headingHighlight: 'not a black box.',
+  description:
+    'Every rupee flows transparently from your advertiser wallet through active regional campaigns into verified publisher placements.',
+  walletTitle: 'Advertiser Wallet',
+  activeBudgetLabel: 'Active budget',
+  activeBudget: '₹1,50,000', // TODO: verify sample budget.
+  platformFeeLabel: PLATFORM_FEE_LABEL,
+  walletDescription:
+    'Direct Card / UPI balance · 100% allocated to verified media bids.',
+  campaignsTitle: 'Active Campaigns',
+  campaigns: [
+    {
+      title: 'Launch · Native 1.91:1',
+      region: 'North America',
+      description: 'In-feed editorial placements · Active',
+    },
+    {
+      title: 'Retargeting · Display 300×250',
+      region: 'Europe',
+      description: 'High-viewability sidebar slots · Active',
+    },
+    {
+      title: 'Brand · Video 16:9',
+      region: 'APAC',
+      description: 'Pre-flight verified in /ad-tester',
+    },
+  ],
+  publisherSlotsTitle: 'Verified Publisher Slots',
+  publisherSlots: [
+    { domain: 'dailynews.com', status: '● Live', tone: 'mint' },
+    { domain: 'techworld.io', status: '✓ Approved', tone: 'mint' },
+    { domain: 'finstack.co', status: '◐ Pending QA', tone: 'violet' },
+    { domain: 'metropulse.net', status: '● Serving', tone: 'mint' },
+  ],
+} as const
+
 export const consoleShowcaseContent = {
   eyebrow: 'Advertiser, publisher, and admin tools',
   title: 'Campaign setup, review, and delivery in one place.',
