@@ -19,16 +19,26 @@ export function Footer() {
           </div>
           <nav
             aria-label={landingFooter.navigationLabel}
-            className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm sm:grid-cols-3"
+            className="grid grid-cols-2 gap-x-10 text-sm"
           >
-            {landingFooter.links.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-sm text-[var(--ra-ink-secondary)] hover:text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
-              >
-                {item.label}
-              </Link>
+            {landingFooter.columns.map((column) => (
+              <div key={column.heading}>
+                <h2 className="mb-3 font-semibold text-[var(--ra-ink)]">
+                  {column.heading}
+                </h2>
+                <ul className="grid gap-3">
+                  {column.links.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="rounded-sm text-[var(--ra-ink-secondary)] hover:text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </nav>
         </div>

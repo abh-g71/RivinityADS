@@ -38,15 +38,7 @@ export const metricsStripContent = {
     { value: '1.2B+', label: 'Monthly impressions' }, // TODO: verify
     { value: PLATFORM_FEE_LABEL, label: '' },
   ],
-  partnersLabel: 'Partner ecosystem',
-  partnerPlaceholders: [
-    'Partner placeholder 01',
-    'Partner placeholder 02',
-    'Partner placeholder 03',
-    'Partner placeholder 04',
-    'Partner placeholder 05',
-    'Partner placeholder 06',
-  ],
+  partnersLabel: 'Compatible with global creator & publisher ecosystems',
 } as const
 
 export const exchangeArchitectureContent = {
@@ -161,13 +153,23 @@ export const consoleShowcaseContent = {
 export const landingFooter = {
   brandDescription:
     'Campaign delivery and publisher tools for brands and publishers worldwide.',
-  links: [
-    { label: 'Advertisers', href: '/advertisers' },
-    { label: 'Publishers', href: '/publishers' },
-    { label: 'Ad formats', href: '/ad-formats' },
-    { label: 'Log in', href: '/login' },
-    { label: 'Get started', href: '/signup' },
-    { label: 'Account help', href: '/forgot-password' },
+  columns: [
+    {
+      heading: 'Platform',
+      links: [
+        { label: 'Advertisers', href: '/advertisers' },
+        { label: 'Publishers', href: '/publishers' },
+        { label: 'Ad Formats', href: '/ad-formats' },
+      ],
+    },
+    {
+      heading: 'Account',
+      links: [
+        { label: 'Log in', href: '/login' },
+        { label: 'Get started', href: '/signup' },
+        { label: 'Account help', href: '/forgot-password' },
+      ],
+    },
   ],
   copyright: '© 2026 RivinityADS',
   note: '₹0.00 Platform Fee · Built for brands & publishers worldwide',

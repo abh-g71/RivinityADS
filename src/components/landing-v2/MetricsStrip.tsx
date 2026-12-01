@@ -1,4 +1,21 @@
 import { metricsStripContent } from '@/data/landing'
+import {
+  FaInstagram,
+  FaLinkedin,
+  FaMeta,
+  FaTiktok,
+  FaXTwitter,
+  FaYoutube,
+} from 'react-icons/fa6'
+
+const ecosystemLogos = [
+  { name: 'YouTube', Icon: FaYoutube },
+  { name: 'Instagram', Icon: FaInstagram },
+  { name: 'X', Icon: FaXTwitter },
+  { name: 'LinkedIn', Icon: FaLinkedin },
+  { name: 'Meta', Icon: FaMeta },
+  { name: 'TikTok', Icon: FaTiktok },
+]
 
 export function MetricsStrip() {
   return (
@@ -46,12 +63,13 @@ export function MetricsStrip() {
           aria-label={metricsStripContent.partnersLabel}
           className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
         >
-          {metricsStripContent.partnerPlaceholders.map((partner) => (
+          {ecosystemLogos.map(({ name, Icon }) => (
             <li
-              key={partner}
-              className="flex min-h-12 items-center justify-center rounded-xl border border-dashed border-black/15 bg-white/50 px-3 text-center text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400"
+              key={name}
+              className="flex min-h-12 items-center justify-center text-slate-400 transition-colors hover:text-slate-700"
             >
-              {partner}
+              <span className="sr-only">{name}</span>
+              <Icon size={28} aria-hidden="true" />
             </li>
           ))}
         </ul>

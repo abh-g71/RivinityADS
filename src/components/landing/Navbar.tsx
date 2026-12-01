@@ -51,7 +51,7 @@ export function Navbar() {
 
         <Link
           href="/campaigns/new"
-          className="hidden min-h-11 items-center gap-2 rounded-full bg-[var(--ra-mint)] px-5 text-sm font-bold text-[var(--ra-ink)] transition-colors hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2 lg:inline-flex"
+          className="hidden min-h-11 items-center gap-2 rounded-full bg-[#38BDF8] px-5 text-sm font-bold text-slate-900 transition-colors hover:bg-[#0EA5E9] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2 lg:inline-flex"
         >
           {landingNav.cta} <ArrowRight size={16} aria-hidden="true" />
         </Link>
@@ -87,7 +87,7 @@ export function Navbar() {
           <Link
             href="/campaigns/new"
             onClick={() => setOpen(false)}
-            className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--ra-mint)] px-5 text-sm font-bold text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+            className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-5 text-sm font-bold text-slate-900 transition-colors hover:bg-[#0EA5E9] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
           >
             {landingNav.cta} <ArrowRight size={16} aria-hidden="true" />
           </Link>

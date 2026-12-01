@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Play } from 'lucide-react'
-import { heroContent, PLATFORM_FEE_LABEL } from '@/data/landing'
+import { heroContent } from '@/data/landing'
 
 function YieldWidget() {
   const maxValue = Math.max(...heroContent.chartValues)
@@ -74,16 +74,12 @@ export function HeroContent({ hasHeroPhoto }: { hasHeroPhoto: boolean }) {
     <section
       id="overview"
       aria-labelledby="hero-title"
-      className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-16 sm:px-6 sm:pb-20 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-8 lg:pb-24 lg:pt-24"
+      className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-8 lg:pb-24 lg:pt-20"
     >
       <div className="max-w-2xl">
-        <p className="inline-flex max-w-full items-center rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold tracking-wide text-[var(--ra-ink)] shadow-sm sm:text-sm">
-          Direct Global Ad Exchange · {PLATFORM_FEE_LABEL}
-        </p>
-
         <h1
           id="hero-title"
-          className="mt-7 max-w-2xl text-[clamp(3rem,4.8vw,4rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--ra-ink)]"
+          className="mt-0 max-w-2xl text-[clamp(3rem,4.8vw,4rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--ra-ink)]"
         >
           Reach the right people.
           <span className="block bg-gradient-to-r from-[#7C3AED] to-[#9333EA] bg-clip-text text-transparent">
@@ -96,7 +92,7 @@ export function HeroContent({ hasHeroPhoto }: { hasHeroPhoto: boolean }) {
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
             href="/campaigns/new"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#6EE7B7] px-6 text-sm font-bold text-[var(--ra-ink)] transition-transform hover:-translate-y-0.5 hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#38BDF8] px-6 text-sm font-bold text-slate-900 transition-transform hover:-translate-y-0.5 hover:bg-[#0EA5E9] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
           >
             Explore platform <ArrowRight size={17} aria-hidden="true" />
           </Link>
