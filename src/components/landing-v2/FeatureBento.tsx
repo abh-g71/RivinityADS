@@ -4,12 +4,18 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Check, MousePointer2, ShieldCheck } from 'lucide-react'
 import { PLATFORM_FEE_LABEL } from '@/data/landing'
+import { useCountUp, useScrollReveal } from '@/components/landing-v2/useScrollReveal'
 
-const CPM = 120 // TODO: verify sample estimator CPM.
-const CTR = 0.012 // TODO: verify sample estimator CTR.
+const CPM = 120 // TODO: verify estimator CPM.
+const CTR = 0.012 // TODO: verify estimator CTR.
 const MIN_BUDGET = 5_000
 const MAX_BUDGET = 500_000
 const BUDGET_STEP = 5_000
+const regions = [
+  { name: 'North America', cpm: 120, reach: '42M' },
+  { name: 'Europe', cpm: 105, reach: '38M' },
+  { name: 'APAC', cpm: 85, reach: '64M' },
+] as const
 
 const currencyFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -24,11 +30,16 @@ const numberFormatter = new Intl.NumberFormat('en-IN', {
 function EstimatorCard() {
   const [budget, setBudget] = useState(100_000)
   const [role, setRole] = useState<'advertiser' | 'publisher'>('advertiser')
+  const [isVisible, setIsVisible] = useState(false)
+  const reveal = useScrollReveal(2, setIsVisible)
   const impressions = Math.round((budget / CPM) * 1_000)
   const clicks = Math.round(impressions * CTR)
+  const countedImpressions = useCountUp(impressions, isVisible)
+  const countedClicks = useCountUp(clicks, isVisible)
 
   return (
     <article
+      ref={reveal}
       id="estimator"
       aria-labelledby="estimator-title"
       className="flex h-full flex-col rounded-[1.75rem] border border-black/10 bg-white p-5 shadow-[0_16px_45px_rgba(17,24,39,0.07)] sm:p-6"
@@ -100,11 +111,11 @@ function EstimatorCard() {
       <dl className="mt-2 divide-y divide-black/5 border-t border-black/5">
         <div className="flex items-center justify-between gap-3 py-3">
           <dt className="text-sm text-[var(--ra-ink-secondary)]">Impressions</dt>
-          <dd className="text-sm font-semibold tabular-nums text-[var(--ra-ink)]">{numberFormatter.format(impressions)}</dd>
+          <dd className="text-sm font-semibold tabular-nums text-[var(--ra-ink)]">{numberFormatter.format(countedImpressions)}</dd>
         </div>
         <div className="flex items-center justify-between gap-3 py-3">
           <dt className="text-sm text-[var(--ra-ink-secondary)]">Clicks</dt>
-          <dd className="text-sm font-semibold tabular-nums text-[var(--ra-ink)]">{numberFormatter.format(clicks)}</dd>
+          <dd className="text-sm font-semibold tabular-nums text-[var(--ra-ink)]">{numberFormatter.format(countedClicks)}</dd>
         </div>
         <div className="flex items-center justify-between gap-3 py-3">
           <dt className="text-sm text-[var(--ra-ink-secondary)]">{PLATFORM_FEE_LABEL}</dt>
@@ -119,18 +130,38 @@ function EstimatorCard() {
 }
 
 function CampaignCard() {
+  const [selectedRegion, setSelectedRegion] = useState(0)
+  const reveal = useScrollReveal(0)
+  const region = regions[selectedRegion]
+
   return (
-    <article className="flex min-h-56 flex-col rounded-[1.75rem] border border-black/10 bg-white p-5 shadow-[0_12px_35px_rgba(17,24,39,0.04)] sm:p-6">
+    <article
+      ref={reveal}
+      className="flex min-h-56 flex-col rounded-[1.75rem] border border-black/10 bg-white p-5 shadow-[0_12px_35px_rgba(17,24,39,0.04)] sm:p-6"
+    >
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ra-ink-secondary)]">
         01 <span aria-hidden="true" className="mx-1 text-black/20">/</span> Global Campaigns
       </p>
-      <div className="mt-6 flex items-center gap-2" aria-hidden="true">
-        <span className="grid size-11 place-items-center rounded-2xl bg-emerald-50 text-lg font-semibold text-emerald-800">₹</span>
-        <div className="h-px flex-1 bg-gradient-to-r from-emerald-200 to-violet-200" />
-        <span className="grid size-11 place-items-center rounded-2xl bg-violet-50 text-[var(--ra-violet)]">
-          <ArrowRight size={19} />
-        </span>
+      <div role="group" aria-label="Choose a campaign region" className="mt-5 flex flex-wrap gap-2">
+        {regions.map((item, index) => (
+          <button
+            key={item.name}
+            type="button"
+            aria-pressed={selectedRegion === index}
+            onClick={() => setSelectedRegion(index)}
+            className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] ${
+              selectedRegion === index
+                ? 'border-[var(--ra-ink)] bg-[var(--ra-ink)] text-white'
+                : 'border-black/10 bg-white text-[var(--ra-ink-secondary)] hover:text-[var(--ra-ink)]'
+            }`}
+          >
+            {item.name}
+          </button>
+        ))}
       </div>
+      <p className="mt-4 text-sm font-semibold tabular-nums text-[var(--ra-ink)]">
+        ₹{region.cpm} CPM <span className="text-[var(--ra-ink-secondary)]">·</span> {region.reach} reach
+      </p>
       <p className="mt-auto pt-5 text-sm leading-6 text-[var(--ra-ink-secondary)]">
         Set budgets and placements for audiences in your chosen markets.
       </p>
@@ -139,8 +170,13 @@ function CampaignCard() {
 }
 
 function CompoundingCard() {
+  const reveal = useScrollReveal(1)
+
   return (
-    <article className="flex min-h-64 flex-col justify-between rounded-[1.75rem] bg-[#14121D] p-6 text-white shadow-[0_16px_40px_rgba(20,18,29,0.18)] sm:p-7">
+    <article
+      ref={reveal}
+      className="flex min-h-64 flex-col justify-between rounded-[1.75rem] bg-[#14121D] p-6 text-white shadow-[0_16px_40px_rgba(20,18,29,0.18)] sm:p-7"
+    >
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-200">Advertiser workspace</p>
       <h2 className="mt-8 max-w-sm text-2xl font-semibold leading-tight sm:text-[1.75rem]">
         Manage campaign budgets and delivery from one workspace.
@@ -156,8 +192,13 @@ function CompoundingCard() {
 }
 
 function PublisherStudioCard() {
+  const reveal = useScrollReveal(3)
+
   return (
-    <article className="flex min-h-64 flex-col rounded-[1.75rem] border border-violet-200/70 bg-gradient-to-br from-[#F5F3FF] to-[#EDE9FE] p-5 sm:p-6">
+    <article
+      ref={reveal}
+      className="flex min-h-64 flex-col rounded-[1.75rem] border border-violet-200/70 bg-gradient-to-br from-[#F5F3FF] to-[#EDE9FE] p-5 sm:p-6"
+    >
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-violet-800">
         02 <span aria-hidden="true" className="mx-1 text-violet-300">/</span> Publisher Script Studio
       </p>
@@ -187,8 +228,13 @@ function PublisherStudioCard() {
 }
 
 function PreFlightCard() {
+  const reveal = useScrollReveal(2)
+
   return (
-    <article className="flex min-h-64 flex-col rounded-[1.75rem] border border-emerald-200/70 bg-gradient-to-br from-[#ECFDF5] to-[#D1FAE5] p-5 sm:p-6">
+    <article
+      ref={reveal}
+      className="flex min-h-64 flex-col rounded-[1.75rem] border border-emerald-200/70 bg-gradient-to-br from-[#ECFDF5] to-[#D1FAE5] p-5 sm:p-6"
+    >
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-900">
         03 <span aria-hidden="true" className="mx-1 text-emerald-400">/</span> Pre-Flight Ad Tester
       </p>

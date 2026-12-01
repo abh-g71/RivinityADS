@@ -1,4 +1,7 @@
+'use client'
+
 import Link from 'next/link'
+import { useScrollReveal } from '@/components/landing-v2/useScrollReveal'
 
 const steps = [
   {
@@ -47,26 +50,8 @@ export function ProcessTimeline() {
             aria-hidden="true"
             className="absolute left-[12.5%] right-[12.5%] top-5 hidden h-px bg-white/25 lg:block"
           />
-          {steps.map((step) => (
-            <li
-              key={step.number}
-              className="relative flex flex-col items-center text-center"
-            >
-              <span
-                aria-hidden="true"
-                className="relative z-10 grid size-10 place-items-center rounded-full border border-white/30 bg-[#14121D] text-xs font-semibold tabular-nums text-[#6EE7B7]"
-              >
-                {step.number}
-              </span>
-              <article className="mt-4 w-full rounded-2xl border border-white/10 bg-[#1D1A27] p-5">
-                <h3 className="text-lg font-semibold">
-                  {step.number} {step.title}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-white/70">
-                  {step.description}
-                </p>
-              </article>
-            </li>
+          {steps.map((step, index) => (
+            <TimelineStep key={step.number} step={step} index={index} />
           ))}
         </ol>
 
@@ -80,5 +65,37 @@ export function ProcessTimeline() {
         </div>
       </div>
     </section>
+  )
+}
+
+function TimelineStep({
+  step,
+  index,
+}: {
+  step: (typeof steps)[number]
+  index: number
+}) {
+  const reveal = useScrollReveal(index)
+
+  return (
+    <li className="relative flex flex-col items-center text-center">
+      <span
+        aria-hidden="true"
+        className="relative z-10 grid size-10 place-items-center rounded-full border border-white/30 bg-[#14121D] text-xs font-semibold tabular-nums text-[#6EE7B7]"
+      >
+        {step.number}
+      </span>
+      <article
+        ref={reveal}
+        className="mt-4 w-full rounded-2xl border border-white/10 bg-[#1D1A27] p-5"
+      >
+        <h3 className="text-lg font-semibold">
+          {step.number} {step.title}
+        </h3>
+        <p className="mt-3 text-sm leading-6 text-white/70">
+          {step.description}
+        </p>
+      </article>
+    </li>
   )
 }

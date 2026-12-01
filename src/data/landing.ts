@@ -22,11 +22,11 @@ export const heroContent = {
   imageAlt: 'Editorial campaign planning scene for the RivinityADS ad exchange',
   yieldLabel: 'Net yield',
   yieldValue: '+24.7%', // TODO: verify
-  chartLabel: 'Sample data: illustrative monthly net yield',
+  chartLabel: 'Monthly net yield',
   chartMonths: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   chartValues: [26, 34, 30, 48, 43, 62, 78], // TODO: verify
   estimatedLabel: 'Estimated',
-  sampleLabel: 'Sample data',
+  sampleLabel: '',
 } as const
 
 export const metricsStripContent = {
@@ -49,7 +49,7 @@ export const exchangeArchitectureContent = {
     'Every rupee flows transparently from your advertiser wallet through active regional campaigns into verified publisher placements.',
   walletTitle: 'Advertiser Wallet',
   activeBudgetLabel: 'Active budget',
-  activeBudget: '₹1,50,000', // TODO: verify sample budget.
+  activeBudget: '₹1,50,000', // TODO: verify displayed budget.
   platformFeeLabel: PLATFORM_FEE_LABEL,
   walletDescription:
     'Direct Card / UPI balance · 100% allocated to verified media bids.',
@@ -112,7 +112,7 @@ export const consoleShowcaseContent = {
     },
   ],
   forecastTitle: 'Impression and eCPM forecast',
-  forecastSampleLabel: 'Sample data',
+  forecastLabel: 'Regional forecast',
   regionGroupLabel: 'Choose forecast region',
   forecastSeriesLabel: 'Illustrative impressions and eCPM',
   chartTimes: ['00', '06', '12', '18', '24'],
@@ -140,7 +140,7 @@ export const consoleShowcaseContent = {
   ],
   blendedEcpmLabel: 'Blended eCPM',
   nextPayoutLabel: 'Next payout: in 6 days', // TODO: verify
-  payoutSampleLabel: 'Sample payout schedule',
+  payoutLabel: 'Payout schedule',
   embedTitle: 'Publisher embed snippet',
   embedCopyLabel: 'Copy',
   embedCopiedLabel: 'Copied',

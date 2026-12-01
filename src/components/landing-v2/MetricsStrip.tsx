@@ -1,4 +1,7 @@
+'use client'
+
 import { metricsStripContent } from '@/data/landing'
+import { useScrollReveal } from '@/components/landing-v2/useScrollReveal'
 import {
   FaInstagram,
   FaLinkedin,
@@ -28,31 +31,9 @@ export function MetricsStrip() {
       </p>
 
       <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {metricsStripContent.metrics.map((metric, index) => {
-          const highlight = index === 3
-          const dark = index === 2
-          const color = highlight
-            ? 'bg-[#6EE7B7] text-[#111827]'
-            : dark
-              ? 'bg-[#14121D] text-white'
-              : 'border border-black/10 bg-white text-[var(--ra-ink)]'
-
-          return (
-            <article
-              key={metric.value}
-              className={`flex min-h-32 flex-col justify-between rounded-3xl p-5 sm:p-6 ${color}`}
-            >
-              <p className={`text-2xl font-semibold tracking-tight sm:text-3xl ${highlight ? 'text-[#111827]' : ''}`}>
-                {metric.value}
-              </p>
-              {metric.label && (
-                <p className={`mt-3 text-sm font-medium ${dark ? 'text-white/70' : highlight ? 'text-[#111827]/75' : 'text-[var(--ra-ink-secondary)]'}`}>
-                  {metric.label}
-                </p>
-              )}
-            </article>
-          )
-        })}
+        {metricsStripContent.metrics.map((metric, index) => (
+          <MetricCard key={metric.value} metric={metric} index={index} />
+        ))}
       </div>
 
       <div className="mt-8 border-t border-black/10 pt-5">
@@ -75,5 +56,38 @@ export function MetricsStrip() {
         </ul>
       </div>
     </section>
+  )
+}
+
+function MetricCard({
+  metric,
+  index,
+}: {
+  metric: (typeof metricsStripContent.metrics)[number]
+  index: number
+}) {
+  const reveal = useScrollReveal(index)
+  const highlight = index === 3
+  const dark = index === 2
+  const color = highlight
+    ? 'bg-[#6EE7B7] text-[#111827]'
+    : dark
+      ? 'bg-[#14121D] text-white'
+      : 'border border-black/10 bg-white text-[var(--ra-ink)]'
+
+  return (
+    <article
+      ref={reveal}
+      className={`flex min-h-32 flex-col justify-between rounded-3xl p-5 sm:p-6 ${color}`}
+    >
+      <p className={`text-2xl font-semibold tracking-tight sm:text-3xl ${highlight ? 'text-[#111827]' : ''}`}>
+        {metric.value}
+      </p>
+      {metric.label && (
+        <p className={`mt-3 text-sm font-medium ${dark ? 'text-white/70' : highlight ? 'text-[#111827]/75' : 'text-[var(--ra-ink-secondary)]'}`}>
+          {metric.label}
+        </p>
+      )}
+    </article>
   )
 }

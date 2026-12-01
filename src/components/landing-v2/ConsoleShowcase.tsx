@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { Check, ChevronDown, Copy } from 'lucide-react'
 import { consoleShowcaseContent } from '@/data/landing'
+import { useScrollReveal } from '@/components/landing-v2/useScrollReveal'
 
 function smoothPath(values: readonly number[]) {
   const width = 520
@@ -27,6 +28,7 @@ function smoothPath(values: readonly number[]) {
 function WorkflowAccordion() {
   const [openIndex, setOpenIndex] = useState(0)
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const reveal = useScrollReveal(0)
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
     const itemCount = consoleShowcaseContent.workflow.length
@@ -54,7 +56,11 @@ function WorkflowAccordion() {
   }
 
   return (
-    <div aria-label={consoleShowcaseContent.accordionLabel} className="divide-y divide-black/10">
+    <div
+      ref={reveal}
+      aria-label={consoleShowcaseContent.accordionLabel}
+      className="divide-y divide-black/10"
+    >
       {consoleShowcaseContent.workflow.map((item, index) => {
         const expanded = openIndex === index
         const buttonId = `workflow-trigger-${index}`
@@ -173,6 +179,7 @@ function ForecastCard() {
   const [regionIndex, setRegionIndex] = useState(0)
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle')
   const region = consoleShowcaseContent.regions[regionIndex]
+  const reveal = useScrollReveal(1)
 
   async function copyEmbed() {
     try {
@@ -184,14 +191,17 @@ function ForecastCard() {
   }
 
   return (
-    <article className="rounded-[1.75rem] border border-black/10 bg-white p-5 shadow-[0_16px_45px_rgba(17,24,39,0.06)] sm:p-6">
+    <article
+      ref={reveal}
+      className="rounded-[1.75rem] border border-black/10 bg-white p-5 shadow-[0_16px_45px_rgba(17,24,39,0.06)] sm:p-6"
+    >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-xl font-semibold text-[var(--ra-ink)]">
             {consoleShowcaseContent.forecastTitle}
           </h3>
           <p className="mt-1 text-xs text-[var(--ra-ink-secondary)]">
-            {consoleShowcaseContent.forecastSampleLabel}
+            {consoleShowcaseContent.forecastLabel}
           </p>
         </div>
         <div
@@ -237,7 +247,7 @@ function ForecastCard() {
           </p>
         </div>
         <div className="sm:text-right">
-          <p className="text-xs text-[var(--ra-ink-secondary)]">{consoleShowcaseContent.payoutSampleLabel}</p>
+          <p className="text-xs text-[var(--ra-ink-secondary)]">{consoleShowcaseContent.payoutLabel}</p>
           <p className="mt-1 text-sm font-semibold text-[var(--ra-ink)]">
             {consoleShowcaseContent.nextPayoutLabel}
           </p>
