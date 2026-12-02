@@ -15,8 +15,8 @@ export function HomePage() {
       <main>
         <Hero />
         <FeatureBento />
-        <MetricsStrip />
         <ExchangeArchitecture />
+        <MetricsStrip />
         <ConsoleShowcase />
         <ProcessTimeline />
         <FaqSection />

@@ -2,58 +2,28 @@
 
 import { metricsStripContent } from '@/data/landing'
 import { useScrollReveal } from '@/components/landing-v2/useScrollReveal'
-import {
-  FaInstagram,
-  FaLinkedin,
-  FaMeta,
-  FaTiktok,
-  FaXTwitter,
-  FaYoutube,
-} from 'react-icons/fa6'
 
-const ecosystemLogos = [
-  { name: 'YouTube', Icon: FaYoutube },
-  { name: 'Instagram', Icon: FaInstagram },
-  { name: 'X', Icon: FaXTwitter },
-  { name: 'LinkedIn', Icon: FaLinkedin },
-  { name: 'Meta', Icon: FaMeta },
-  { name: 'TikTok', Icon: FaTiktok },
-]
+const metrics = [
+  { value: '5', label: 'Ad formats', detail: 'Banner, Native, Popunder, Push, Social Bar' },
+  { value: '5', label: 'Ways to target a place', detail: 'Country, region, city, PIN code, radius' },
+  { value: '3', label: 'Ways to fund', detail: 'UPI, card, wallet' },
+  { value: '2', label: 'Ways to get paid', detail: 'UPI, bank transfer' },
+] as const
 
 export function MetricsStrip() {
   return (
     <section
-      aria-label="RivinityADS network metrics"
-      className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+      aria-label="RivinityADS platform capabilities"
+      className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
     >
       <p className="max-w-4xl text-2xl font-semibold leading-tight tracking-[-0.03em] text-[var(--ra-ink)] sm:text-3xl lg:text-4xl">
         {metricsStripContent.statement}
       </p>
 
-      <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {metricsStripContent.metrics.map((metric, index) => (
-          <MetricCard key={metric.value} metric={metric} index={index} />
+      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {metrics.map((metric, index) => (
+          <MetricCard key={metric.label} metric={metric} index={index} />
         ))}
-      </div>
-
-      <div className="mt-8 border-t border-black/10 pt-5">
-        <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--ra-ink-secondary)]">
-          {metricsStripContent.partnersLabel}
-        </p>
-        <ul
-          aria-label={metricsStripContent.partnersLabel}
-          className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
-        >
-          {ecosystemLogos.map(({ name, Icon }) => (
-            <li
-              key={name}
-              className="flex min-h-12 items-center justify-center text-slate-400 transition-colors hover:text-slate-700"
-            >
-              <span className="sr-only">{name}</span>
-              <Icon size={28} aria-hidden="true" />
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )
@@ -63,12 +33,12 @@ function MetricCard({
   metric,
   index,
 }: {
-  metric: (typeof metricsStripContent.metrics)[number]
+  metric: (typeof metrics)[number]
   index: number
 }) {
   const reveal = useScrollReveal(index)
   const highlight = index === 3
-  const dark = index === 2
+  const dark = index === 1
   const color = highlight
     ? 'bg-[#6EE7B7] text-[#111827]'
     : dark
@@ -78,16 +48,19 @@ function MetricCard({
   return (
     <article
       ref={reveal}
-      className={`flex min-h-32 flex-col justify-between rounded-3xl p-5 sm:p-6 ${color}`}
+      className={`flex min-h-28 flex-col justify-between rounded-3xl p-4 ${color}`}
     >
-      <p className={`text-2xl font-semibold tracking-tight sm:text-3xl ${highlight ? 'text-[#111827]' : ''}`}>
+      <p className={`text-4xl font-semibold tracking-tight ${highlight ? 'text-[#111827]' : ''}`}>
         {metric.value}
       </p>
-      {metric.label && (
-        <p className={`mt-3 text-sm font-medium ${dark ? 'text-white/70' : highlight ? 'text-[#111827]/75' : 'text-[var(--ra-ink-secondary)]'}`}>
+      <div className="mt-2">
+        <p className={`text-sm font-medium ${dark ? 'text-white/85' : highlight ? 'text-[#111827]/85' : 'text-[var(--ra-ink)]'}`}>
           {metric.label}
         </p>
-      )}
+        <p className={`mt-1 text-xs leading-5 ${dark ? 'text-white/65' : highlight ? 'text-[#111827]/70' : 'text-[var(--ra-ink-secondary)]'}`}>
+          {metric.detail}
+        </p>
+      </div>
     </article>
   )
 }

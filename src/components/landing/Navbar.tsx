@@ -1,16 +1,79 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import { landingNav } from '@/data/landing'
 
+const GLASS =
+  'border border-white/70 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(17,24,39,0.08),inset_0_1px_0_rgba(255,255,255,0.9)]'
+
+// "/#estimator" -> "estimator". Links to other pages (no "#") are ignored.
+const sectionIds = landingNav.links
+  .filter((item) => item.href.startsWith('/#'))
+  .map((item) => item.href.slice(2))
+
 export function Navbar() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState<string | null>(null)
+
+  // Slightly more opaque once the page moves under the bar.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Highlight the section the reader is currently in.
+  useEffect(() => {
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
+    if (elements.length === 0) return
+
+    const crossing = new Set<HTMLElement>()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) crossing.add(entry.target as HTMLElement)
+          else crossing.delete(entry.target as HTMLElement)
+        })
+        if (crossing.size === 0) return
+        // When sections are nested (the estimator sits inside the consoles
+        // section), the smaller one is the more specific answer.
+        const best = [...crossing].sort(
+          (a, b) => a.getBoundingClientRect().height - b.getBoundingClientRect().height,
+        )[0]
+        setActive(best.id)
+      },
+      { rootMargin: '-35% 0px -55% 0px' },
+    )
+    elements.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+
+  // Escape closes the mobile menu.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const isActive = (href: string) => href.startsWith('/#') && href.slice(2) === active
 
   return (
     <header className="sticky top-4 z-50 px-3 sm:px-6">
-      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 rounded-full border border-black/10 bg-white px-4 shadow-[0_8px_28px_rgba(17,24,39,0.06)] sm:px-6">
+      <div
+        className={`mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 rounded-full px-4 transition-colors duration-300 sm:px-6 ${GLASS} ${
+          scrolled ? 'bg-white/70' : 'bg-white/55'
+        }`}
+      >
         <Link
           href="/"
           aria-label={landingNav.brandLabel}
@@ -36,22 +99,38 @@ export function Navbar() {
 
         <nav
           aria-label={landingNav.navigationLabel}
-          className="hidden items-center gap-5 lg:flex xl:gap-7"
+          className="hidden items-center gap-1 lg:flex"
         >
-          {landingNav.links.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-full px-1 py-2 text-sm font-medium text-[var(--ra-ink-secondary)] transition-colors hover:text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {landingNav.links.map((item) => {
+            const current = isActive(item.href)
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={current ? 'location' : undefined}
+                onClick={() => item.href.startsWith('/#') && setActive(item.href.slice(2))}
+                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] ${
+                  current
+                    ? 'text-[var(--ra-ink)]'
+                    : 'text-[var(--ra-ink-secondary)] hover:text-[var(--ra-ink)]'
+                }`}
+              >
+                {current && (
+                  <motion.span
+                    layoutId="ra-nav-active"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-white/90 shadow-[0_1px_6px_rgba(17,24,39,0.10)]"
+                  />
+                )}
+                <span className="relative">{item.label}</span>
+              </Link>
+            )
+          })}
         </nav>
 
         <Link
           href="/campaigns/new"
-          className="hidden min-h-11 items-center gap-2 rounded-full bg-[#38BDF8] px-5 text-sm font-bold text-slate-900 transition-colors hover:bg-[#0EA5E9] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2 lg:inline-flex"
+          className="hidden min-h-11 items-center gap-2 rounded-full bg-[#38BDF8] px-5 text-sm font-bold text-slate-900 shadow-[0_4px_14px_rgba(56,189,248,0.35)] transition-colors hover:bg-[#0EA5E9] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2 lg:inline-flex"
         >
           {landingNav.cta} <ArrowRight size={16} aria-hidden="true" />
         </Link>
@@ -62,37 +141,51 @@ export function Navbar() {
           aria-expanded={open}
           aria-controls="ra-mobile-navigation"
           onClick={() => setOpen((current) => !current)}
-          className="grid size-10 place-items-center rounded-full border border-black/10 text-[var(--ra-ink)] transition-colors hover:bg-[var(--ra-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] lg:hidden"
+          className="grid size-10 place-items-center rounded-full border border-black/10 bg-white/50 text-[var(--ra-ink)] transition-colors hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] lg:hidden"
         >
           {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
         </button>
       </div>
 
-      {open && (
-        <nav
-          id="ra-mobile-navigation"
-          aria-label={landingNav.mobileNavigationLabel}
-          className="mx-auto mt-2 grid max-w-7xl gap-1 rounded-3xl border border-black/10 bg-white p-3 shadow-[0_8px_28px_rgba(17,24,39,0.06)] lg:hidden"
-        >
-          {landingNav.links.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="rounded-full px-4 py-3 text-sm font-medium text-[var(--ra-ink)] hover:bg-[var(--ra-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            href="/campaigns/new"
-            onClick={() => setOpen(false)}
-            className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-5 text-sm font-bold text-slate-900 transition-colors hover:bg-[#0EA5E9] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="ra-mobile-navigation"
+            aria-label={landingNav.mobileNavigationLabel}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className={`mx-auto mt-2 grid max-w-7xl gap-1 rounded-3xl bg-white/75 p-3 lg:hidden ${GLASS}`}
           >
-            {landingNav.cta} <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </nav>
-      )}
+            {landingNav.links.map((item) => {
+              const current = isActive(item.href)
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={current ? 'location' : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`rounded-full px-4 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] ${
+                    current
+                      ? 'bg-white/90 text-[var(--ra-ink)] shadow-[0_1px_6px_rgba(17,24,39,0.08)]'
+                      : 'text-[var(--ra-ink)] hover:bg-white/60'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
+            <Link
+              href="/campaigns/new"
+              onClick={() => setOpen(false)}
+              className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-5 text-sm font-bold text-slate-900 transition-colors hover:bg-[#0EA5E9] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+            >
+              {landingNav.cta} <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   )
 }
