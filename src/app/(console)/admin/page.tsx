@@ -19,9 +19,9 @@ const QUEUE: Item[] = [
   { id: 'q4', kind: 'Campaign', name: 'App launch · India', owner: 'Advertiser: Meera J.', submitted: '16 Nov', state: 'Pending' },
 ]
 const SPLIT = [
-  { name: 'Paid to publishers', value: 68, color: '#ACBCFF' },
-  { name: 'Platform revenue', value: 24, color: '#6EE0A9' },
-  { name: 'Fees and refunds', value: 8, color: '#6B6B75' },
+  { name: 'Paid to publishers', value: 68, color: '#7C3AED' },
+  { name: 'Platform revenue', value: 24, color: '#6EE7B7' },
+  { name: 'Fees and refunds', value: 8, color: '#4B5563' },
 ]
 
 function makeSeries(base: number, n: number, seed: number, drift = 0.18) {
@@ -83,7 +83,7 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
   )
 }
 
-const CARD = 'rounded-lg border border-border bg-white p-4'
+const CARD = 'rounded-lg border border-black/10 bg-white p-4'
 
 function Trend({ value }: { value: number }) {
   const up = value >= 0
@@ -96,10 +96,10 @@ function Trend({ value }: { value: number }) {
 }
 function Tabs<T extends string | number>({ items, value, onChange, label }: { items: T[]; value: T; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="tablist" aria-label={label} className="inline-flex rounded-md bg-muted p-0.5">
+    <div role="tablist" aria-label={label} className="inline-flex rounded-md bg-[var(--ra-soft,_#F3F1EC)] p-0.5">
       {items.map((it) => (
         <button key={String(it)} type="button" role="tab" aria-selected={value === it} onClick={() => onChange(it)}
-          className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${value === it ? 'bg-primary text-white' : 'text-muted-foreground hover:text-foreground'}`}>
+          className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${value === it ? 'bg-[var(--ra-cta,_#38BDF8)] text-[var(--ra-ink,_#111827)]' : 'text-[var(--ra-ink-secondary,_#4B5563)] hover:text-[var(--ra-ink,_#111827)]'}`}>
           {typeof it === 'number' ? `${it} days` : it}
         </button>
       ))}
@@ -133,21 +133,21 @@ function LineChart({ cur, prev, labels }: { cur: number[]; prev: number[]; label
         const gy = T + (1 - t) * (H - T - B)
         return (
           <g key={t}>
-            <line x1={L} x2={W - Rt} y1={gy} y2={gy} stroke="#D9D9E2" strokeDasharray="3 4" />
-            <text x={L - 8} y={gy + 4} textAnchor="end" fontSize="11" fill="#6B6B75">{`${R}${compact(max * t)}`}</text>
+            <line x1={L} x2={W - Rt} y1={gy} y2={gy} stroke="#E5E1D8" strokeDasharray="3 4" />
+            <text x={L - 8} y={gy + 4} textAnchor="end" fontSize="11" fill="#4B5563">{`${R}${compact(max * t)}`}</text>
           </g>
         )
       })}
-      <path d={`${smooth(pc)} L${x(n - 1)},${H - B} L${x(0)},${H - B} Z`} fill="#ACBCFF" fillOpacity={on ? 0.06 : 0} style={{ transition: 'fill-opacity 900ms ease-out 400ms' }} />
-      <path d={smooth(pp)} fill="none" stroke="#6B6B75" strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
-      <path d={smooth(pc)} pathLength={1} fill="none" stroke="#ACBCFF" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={1} strokeDashoffset={on ? 0 : 1} style={{ transition: 'stroke-dashoffset 1100ms ease-out' }} />
-      {labels.map((l, i) => (i % step === 0 ? <text key={l + i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="#6B6B75">{l}</text> : null))}
-      <line x1={x(idx)} x2={x(idx)} y1={T} y2={H - B} stroke="#6B6B75" strokeOpacity="0.5" />
-      <circle cx={x(idx)} cy={y(cur[idx])} r="4.5" fill="white" stroke="#ACBCFF" strokeWidth="2.5" />
-      <rect x={bx} y={T - 2} width="160" height="54" rx="6" fill="#101012" />
-      <text x={bx + 12} y={T + 14} fontSize="10" fill="#6B6B75">{labels[idx]}</text>
+      <path d={`${smooth(pc)} L${x(n - 1)},${H - B} L${x(0)},${H - B} Z`} fill="#7C3AED" fillOpacity={on ? 0.06 : 0} style={{ transition: 'fill-opacity 900ms ease-out 400ms' }} />
+      <path d={smooth(pp)} fill="none" stroke="#4B5563" strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
+      <path d={smooth(pc)} pathLength={1} fill="none" stroke="#7C3AED" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={1} strokeDashoffset={on ? 0 : 1} style={{ transition: 'stroke-dashoffset 1100ms ease-out' }} />
+      {labels.map((l, i) => (i % step === 0 ? <text key={l + i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="#4B5563">{l}</text> : null))}
+      <line x1={x(idx)} x2={x(idx)} y1={T} y2={H - B} stroke="#4B5563" strokeOpacity="0.5" />
+      <circle cx={x(idx)} cy={y(cur[idx])} r="4.5" fill="white" stroke="#7C3AED" strokeWidth="2.5" />
+      <rect x={bx} y={T - 2} width="160" height="54" rx="6" fill="#14121D" />
+      <text x={bx + 12} y={T + 14} fontSize="10" fill="#E5E7EB">{labels[idx]}</text>
       <text x={bx + 12} y={T + 30} fontSize="12" fill="white">This period {inr(cur[idx])}</text>
-      <text x={bx + 12} y={T + 46} fontSize="12" fill="#6B6B75">Previous {inr(prev[idx])}</text>
+      <text x={bx + 12} y={T + 46} fontSize="12" fill="#E5E7EB">Previous {inr(prev[idx])}</text>
     </svg>
   )
 }
@@ -159,10 +159,10 @@ function SplitBars() {
       {SPLIT.map((r, i) => (
         <li key={r.name}>
           <div className="flex items-baseline justify-between text-sm">
-            <span className="text-foreground">{r.name}</span>
-            <span className="tabular-nums text-foreground">{r.value}%</span>
+            <span className="text-[var(--ra-ink,_#111827)]">{r.name}</span>
+            <span className="tabular-nums text-[var(--ra-ink,_#111827)]">{r.value}%</span>
           </div>
-          <div className="mt-1.5 h-2 w-full rounded-full bg-muted">
+          <div className="mt-1.5 h-2 w-full rounded-full bg-[var(--ra-soft,_#F3F1EC)]">
             <div className="h-2 rounded-full" style={{ width: on ? `${r.value}%` : '0%', background: r.color, transition: `width 800ms ease-out ${i * 80}ms` }} />
           </div>
         </li>
@@ -199,8 +199,8 @@ export default function AdminDashboardPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-sm text-muted-foreground">Admin / Dashboard</p>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">Dashboard</h1>
+          <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Admin / Dashboard</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,_#111827)]">Dashboard</h1>
         </div>
         <Tabs label="Date range" items={[7, 30] as (7 | 30)[]} value={range} onChange={setRange} />
       </div>
@@ -209,9 +209,9 @@ export default function AdminDashboardPage() {
         {kpis.map((k, i) => (
           <Reveal key={k.label} delay={i * 80}>
             <div className={CARD}>
-              <p className="text-sm text-muted-foreground">{k.label}</p>
+              <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{k.label}</p>
               <div className="mt-1.5 flex items-center justify-between gap-2">
-                <p className="truncate text-2xl font-semibold tabular-nums text-foreground"><Count value={k.value} format={k.format} /></p>
+                <p className="truncate text-2xl font-semibold tabular-nums text-[var(--ra-ink,_#111827)]"><Count value={k.value} format={k.format} /></p>
                 {k.delta !== null && <Trend value={k.delta} />}
               </div>
             </div>
@@ -224,13 +224,13 @@ export default function AdminDashboardPage() {
           <Reveal delay={300}>
             <section className={CARD} aria-label="Platform revenue">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-base font-semibold text-foreground">Platform revenue</h2>
-                <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                  <span className="inline-flex items-center gap-2"><span className="h-0.5 w-4 bg-[#ACBCFF]" aria-hidden="true" />This period</span>
-                  <span className="inline-flex items-center gap-2"><span className="h-0 w-4 border-t-2 border-dashed border-border" aria-hidden="true" />Previous</span>
+                <h2 className="text-base font-semibold text-[var(--ra-ink,_#111827)]">Platform revenue</h2>
+                <div className="flex items-center gap-4 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">
+                  <span className="inline-flex items-center gap-2"><span className="h-0.5 w-4 bg-[var(--ra-violet,_#7C3AED)]" aria-hidden="true" />This period</span>
+                  <span className="inline-flex items-center gap-2"><span className="h-0 w-4 border-t-2 border-dashed border-black/10" aria-hidden="true" />Previous</span>
                 </div>
               </div>
-              <p className="mt-3 text-xl font-semibold tabular-nums text-foreground">{inr(total)} <span className="text-sm font-normal text-muted-foreground">in the last {range} days</span></p>
+              <p className="mt-3 text-xl font-semibold tabular-nums text-[var(--ra-ink,_#111827)]">{inr(total)} <span className="text-sm font-normal text-[var(--ra-ink-secondary,_#4B5563)]">in the last {range} days</span></p>
               <div className="mt-2"><LineChart key={range} cur={cur} prev={prev} labels={labels} /></div>
             </section>
           </Reveal>
@@ -238,7 +238,7 @@ export default function AdminDashboardPage() {
         <div className="col-span-12 xl:col-span-4">
           <Reveal delay={380}>
             <section className={CARD} aria-label="Where the money goes">
-              <h2 className="mb-4 text-base font-semibold text-foreground">Where the money goes</h2>
+              <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,_#111827)]">Where the money goes</h2>
               <SplitBars />
             </section>
           </Reveal>
@@ -246,18 +246,18 @@ export default function AdminDashboardPage() {
       </div>
 
       <Reveal delay={460}>
-        <section className="overflow-hidden rounded-lg border border-border bg-white" aria-label="Review queue">
+        <section className="overflow-hidden rounded-lg border border-black/10 bg-white" aria-label="Review queue">
           <div className="flex items-center justify-between gap-3 px-4 py-3">
-            <h2 className="text-base font-semibold text-foreground">Review queue</h2>
+            <h2 className="text-base font-semibold text-[var(--ra-ink,_#111827)]">Review queue</h2>
             <div className="flex gap-2 text-sm">
-              <Link href="/admin/websites" className="rounded-md border border-border px-3 py-1.5 font-medium text-foreground hover:bg-muted">Websites</Link>
-              <Link href="/admin/campaigns" className="rounded-md border border-border px-3 py-1.5 font-medium text-foreground hover:bg-muted">Campaigns</Link>
+              <Link href="/admin/websites" className="rounded-md border border-black/10 px-3 py-1.5 font-medium text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)]">Websites</Link>
+              <Link href="/admin/campaigns" className="rounded-md border border-black/10 px-3 py-1.5 font-medium text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)]">Campaigns</Link>
             </div>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[620px] text-left text-sm">
               <thead>
-                <tr className="border-y border-border text-sm text-muted-foreground">
+                <tr className="border-y border-black/10 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">
                   <th className="px-4 py-3 font-medium">Item</th>
                   <th className="px-3 py-3 font-medium">Owner</th>
                   <th className="px-3 py-3 font-medium">Submitted</th>
@@ -266,18 +266,18 @@ export default function AdminDashboardPage() {
               </thead>
               <tbody>
                 {queue.map((q) => (
-                  <tr key={q.id} className="border-b border-border last:border-0">
-                    <td className="px-4 py-3"><p className="font-medium text-foreground">{q.name}</p><p className="text-sm text-muted-foreground">{q.kind}</p></td>
-                    <td className="px-3 py-3 text-foreground">{q.owner}</td>
-                    <td className="px-3 py-3 text-foreground">{q.submitted}</td>
+                  <tr key={q.id} className="border-b border-black/10 last:border-0">
+                    <td className="px-4 py-3"><p className="font-medium text-[var(--ra-ink,_#111827)]">{q.name}</p><p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{q.kind}</p></td>
+                    <td className="px-3 py-3 text-[var(--ra-ink,_#111827)]">{q.owner}</td>
+                    <td className="px-3 py-3 text-[var(--ra-ink,_#111827)]">{q.submitted}</td>
                     <td className="px-4 py-3">
                       {q.state === 'Pending' ? (
                         <div className="flex justify-end gap-2">
-                          <button type="button" onClick={() => decide(q.id, 'Approved')} className="inline-flex items-center gap-1 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-white hover:bg-primary/90"><Check className="h-3.5 w-3.5" aria-hidden="true" />Approve</button>
-                          <button type="button" onClick={() => decide(q.id, 'Rejected')} className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted"><X className="h-3.5 w-3.5" aria-hidden="true" />Reject</button>
+                          <button type="button" onClick={() => decide(q.id, 'Approved')} className="inline-flex items-center gap-1 rounded-md bg-[var(--ra-cta,_#38BDF8)] px-3 py-1.5 text-sm font-semibold text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-cta-hover,_#0EA5E9)]"><Check className="h-3.5 w-3.5" aria-hidden="true" />Approve</button>
+                          <button type="button" onClick={() => decide(q.id, 'Rejected')} className="inline-flex items-center gap-1 rounded-md border border-black/10 px-3 py-1.5 text-sm font-medium text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)]"><X className="h-3.5 w-3.5" aria-hidden="true" />Reject</button>
                         </div>
                       ) : (
-                        <p className="text-right text-sm font-medium text-muted-foreground"><span className={`mr-2 inline-block h-2 w-2 rounded-full ${q.state === 'Approved' ? 'bg-green-500' : 'bg-red-500'}`} aria-hidden="true" />{q.state}</p>
+                        <p className="text-right text-sm font-medium text-[var(--ra-ink-secondary,_#4B5563)]"><span className={`mr-2 inline-block h-2 w-2 rounded-full ${q.state === 'Approved' ? 'bg-[var(--ra-mint,_#6EE7B7)]' : 'bg-[var(--ra-dark,_#14121D)]'}`} aria-hidden="true" />{q.state}</p>
                       )}
                     </td>
                   </tr>
@@ -290,18 +290,18 @@ export default function AdminDashboardPage() {
 
       <Reveal delay={540}>
         <section className={CARD} aria-label="Recent activity">
-          <h2 className="text-base font-semibold text-foreground">Recent activity</h2>
+          <h2 className="text-base font-semibold text-[var(--ra-ink,_#111827)]">Recent activity</h2>
           {mockAdminActivity.length ? (
             <ul className="mt-2 divide-y divide-border">
               {mockAdminActivity.map((a) => (
                 <li key={a.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-                  <span className="text-sm text-foreground">{a.description}</span>
-                  <span className="text-sm text-muted-foreground">{a.date}</span>
+                  <span className="text-sm text-[var(--ra-ink,_#111827)]">{a.description}</span>
+                  <span className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{a.date}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-muted-foreground">No recent activity.</p>
+            <p className="mt-3 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">No recent activity.</p>
           )}
         </section>
       </Reveal>

@@ -9,17 +9,17 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 const baseStyles =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none'
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none'
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-white hover:bg-primary/90',
-  secondary: 'bg-primary text-white hover:bg-primary/90',
-  outline: 'border border-border bg-white text-foreground hover:bg-muted',
-  ghost: 'text-muted-foreground hover:bg-muted',
+  primary: 'bg-[var(--ra-cta,_#38BDF8)] text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-cta-hover,_#0EA5E9)]',
+  secondary: 'bg-[var(--ra-cta,_#38BDF8)] text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-cta-hover,_#0EA5E9)]',
+  outline: 'border border-black/10 bg-white text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)]',
+  ghost: 'text-[var(--ra-ink-secondary,_#4B5563)] hover:bg-[var(--ra-soft,_#F3F1EC)]',
 }
 
 const linkBaseStyles =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none'
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)] focus-visible:ring-offset-2 motion-reduce:transition-none'
 
 export function Button({
   variant = 'primary',

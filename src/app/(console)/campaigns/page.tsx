@@ -147,10 +147,10 @@ type ManagerView = 'table' | 'board'
 type LifecycleColumn = { status: CampaignStatus; title: string; dotClass: string }
 
 const lifecycleColumns: LifecycleColumn[] = [
-  { status: 'Draft', title: 'Draft', dotClass: 'bg-zinc-400' },
-  { status: 'Pending', title: 'In Review', dotClass: 'bg-amber-500' },
-  { status: 'Active', title: 'Active', dotClass: 'bg-emerald-500' },
-  { status: 'Paused', title: 'Paused', dotClass: 'bg-zinc-400' },
+  { status: 'Draft', title: 'Draft', dotClass: 'bg-[#4B5563]' },
+  { status: 'Pending', title: 'In Review', dotClass: 'bg-[var(--ra-violet,_#7C3AED)]' },
+  { status: 'Active', title: 'Active', dotClass: 'bg-[var(--ra-mint,_#6EE7B7)]' },
+  { status: 'Paused', title: 'Paused', dotClass: 'bg-[#4B5563]' },
 ]
 
 function isWithinDateRange(date: string, range: string) {
@@ -466,22 +466,22 @@ export default function CampaignsPage() {
         return (
           <div className="min-w-0">
             {item.entity === 'campaign' ? (
-              <button type="button" onClick={() => openInspector(item)} className="rounded-sm text-left font-semibold text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <button type="button" onClick={() => openInspector(item)} className="rounded-sm text-left font-semibold text-[var(--ra-ink,_#111827)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">
                 {item.name}
               </button>
             ) : item.entity === 'ad-set' ? (
               <button
                 type="button"
                 onClick={() => drillInto(item)}
-                className="rounded-sm text-left font-semibold text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-sm text-left font-semibold text-[var(--ra-ink,_#111827)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]"
                 aria-label={`View ads for ${item.name}`}
               >
                 {item.name}
               </button>
             ) : (
-              <span className="font-medium text-foreground">{item.name}</span>
+              <span className="font-medium text-[var(--ra-ink,_#111827)]">{item.name}</span>
             )}
-            <p className="mt-0.5 font-mono text-sm text-muted-foreground">{item.id}</p>
+            <p className="mt-0.5 font-mono text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{item.id}</p>
           </div>
         )
       case 'id': return <span className="font-mono text-sm">{item.id}</span>
@@ -491,7 +491,7 @@ export default function CampaignsPage() {
         return <Badge tone={statusTone(status)}>{status === 'Pending' ? 'In Review' : status}</Badge>
       }
       case 'delivery':
-        return <span className={delivery === 'Active' ? 'font-medium text-success-600' : 'text-muted-foreground'}>{delivery}</span>
+        return <span className={delivery === 'Active' ? 'font-medium text-success-600' : 'text-[var(--ra-ink-secondary,_#4B5563)]'}>{delivery}</span>
       case 'budget': return item.entity === 'campaign' && item.dailyBudget ? item.dailyBudget : item.budget
       case 'impressions': return item.impressions.toLocaleString('en-IN')
       case 'clicks': return item.clicks.toLocaleString('en-IN')
@@ -565,13 +565,13 @@ export default function CampaignsPage() {
       <Card className="mt-3 shrink-0 space-y-3 border-black/10 p-3">
         <div className="flex flex-wrap items-end gap-3">
           <label className="relative min-w-[min(100%,16rem)] flex-1">
-            <span className="mb-1.5 block text-sm font-medium text-foreground">Search</span>
-            <Search className="absolute left-3 top-10 h-4 w-4 text-muted-foreground" aria-hidden="true" />
+            <span className="mb-1.5 block text-sm font-medium text-[var(--ra-ink,_#111827)]">Search</span>
+            <Search className="absolute left-3 top-10 h-4 w-4 text-[var(--ra-ink-secondary,_#4B5563)]" aria-hidden="true" />
             <input
               value={search}
               onChange={(event) => { setSearch(event.target.value); setPage(1) }}
               placeholder="Search by name or ID"
-              className="h-11 w-full rounded-lg border border-border bg-white pl-9 pr-3 text-sm text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-11 w-full rounded-lg border border-black/10 bg-white pl-9 pr-3 text-sm text-[var(--ra-ink,_#111827)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]"
             />
           </label>
           <div className="w-full sm:w-48">
@@ -588,7 +588,7 @@ export default function CampaignsPage() {
             />
           </div>
           <DropdownMenu>
-            <DropdownMenuTrigger className="inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-white px-3 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <DropdownMenuTrigger className="inline-flex h-11 items-center gap-2 rounded-lg border border-black/10 bg-white px-3 text-sm font-medium text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">
               Columns
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="max-h-80">
@@ -611,7 +611,7 @@ export default function CampaignsPage() {
           <Button type="button" variant="outline" onClick={exportCsv}>Export CSV</Button>
           {tab === 'campaigns' && <div role="group" aria-label="Campaign view" className="inline-flex h-11 items-center rounded-lg border border-black/10 bg-white p-1">
             {(['table', 'board'] as ManagerView[]).map((view) => (
-              <button key={view} type="button" aria-pressed={managerView === view} onClick={() => setManagerView(view)} className={`h-9 rounded-md px-3 text-sm font-medium capitalize transition-colors ${managerView === view ? 'bg-[#09090B] text-white' : 'text-zinc-700 hover:bg-zinc-100'}`}>
+              <button key={view} type="button" aria-pressed={managerView === view} onClick={() => setManagerView(view)} className={`h-9 rounded-md px-3 text-sm font-medium capitalize transition-colors ${managerView === view ? 'bg-[#09090B] text-white' : 'text-[var(--ra-ink-secondary,_#4B5563)] hover:bg-zinc-100'}`}>
                 {view === 'table' ? 'Table' : 'Board'}
               </button>
             ))}
@@ -619,8 +619,8 @@ export default function CampaignsPage() {
         </div>
 
         {selectedIds.length > 0 && (
-          <div className="flex flex-wrap items-end gap-3 border-t border-border pt-4">
-            <p className="pb-3 text-sm font-medium text-foreground">{selectedIds.length} selected</p>
+          <div className="flex flex-wrap items-end gap-3 border-t border-black/10 pt-4">
+            <p className="pb-3 text-sm font-medium text-[var(--ra-ink,_#111827)]">{selectedIds.length} selected</p>
             <div className="w-full sm:w-44">
               <Select
                 label="Bulk action"
@@ -641,7 +641,7 @@ export default function CampaignsPage() {
         )}
 
         {moreFiltersOpen && (
-          <div className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2">
+          <div className="grid gap-3 border-t border-black/10 pt-4 sm:grid-cols-2">
             <Select
               label="Country"
               value={country}
@@ -680,9 +680,9 @@ export default function CampaignsPage() {
 
       <Tabs value={tab} onValueChange={changeTab} className="mt-3 flex min-h-0 flex-1 flex-col">
         <TabsList aria-label="Campaign hierarchy" className="w-full shrink-0 justify-start overflow-x-auto rounded-none border-b border-black/10 bg-white/70 p-0">
-          <TabsTrigger value="campaigns" className="rounded-t-md px-4 py-3 text-zinc-700 data-[state=active]:bg-[#09090B] data-[state=active]:text-white">Campaigns</TabsTrigger>
-          <TabsTrigger value="ad-sets" className="rounded-t-md px-4 py-3 text-zinc-700 data-[state=active]:bg-[#09090B] data-[state=active]:text-white">Ad Sets</TabsTrigger>
-          <TabsTrigger value="ads" className="rounded-t-md px-4 py-3 text-zinc-700 data-[state=active]:bg-[#09090B] data-[state=active]:text-white">Ads</TabsTrigger>
+          <TabsTrigger value="campaigns" className="rounded-t-md px-4 py-3 text-[var(--ra-ink-secondary,_#4B5563)] data-[state=active]:bg-[#09090B] data-[state=active]:text-white">Campaigns</TabsTrigger>
+          <TabsTrigger value="ad-sets" className="rounded-t-md px-4 py-3 text-[var(--ra-ink-secondary,_#4B5563)] data-[state=active]:bg-[#09090B] data-[state=active]:text-white">Ad Sets</TabsTrigger>
+          <TabsTrigger value="ads" className="rounded-t-md px-4 py-3 text-[var(--ra-ink-secondary,_#4B5563)] data-[state=active]:bg-[#09090B] data-[state=active]:text-white">Ads</TabsTrigger>
         </TabsList>
         {(['campaigns', 'ad-sets', 'ads'] as ManagerTab[]).map((currentTab) => (
           <TabsContent key={currentTab} value={currentTab} className="mt-3 flex min-h-0 flex-1 flex-col overflow-y-auto lg:overflow-hidden">
@@ -693,27 +693,27 @@ export default function CampaignsPage() {
                   return (
                     <section key={column.status} aria-label={`${column.title} campaigns`} className="flex min-h-0 min-w-0 flex-col">
                       <header className="flex h-11 shrink-0 items-center justify-between rounded-t-xl border border-black/10 bg-white px-4">
-                        <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-950"><span className={`size-2 rounded-full ${column.dotClass}`} />{column.title}</h2>
-                        <span className="rounded-full border border-black/10 px-2 py-0.5 font-mono text-sm tabular-nums text-zinc-700">{columnItems.length}</span>
+                        <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--ra-ink,_#111827)]"><span className={`size-2 rounded-full ${column.dotClass}`} />{column.title}</h2>
+                        <span className="rounded-full border border-black/10 px-2 py-0.5 font-mono text-sm tabular-nums text-[var(--ra-ink-secondary,_#4B5563)]">{columnItems.length}</span>
                       </header>
                       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-b-xl border-x border-b border-black/10 bg-white/50 p-3">
                         {columnItems.map((item) => (
                           <article key={item.id} onClick={() => openInspector(item)} className="cursor-pointer rounded-xl border border-black/10 bg-white p-4 transition-colors hover:border-black/30">
                             <div className="flex items-start justify-between gap-2">
-                              <div className="min-w-0"><h3 className="truncate text-sm font-semibold text-zinc-950"><button type="button" onClick={(event) => { event.stopPropagation(); openInspector(item) }} className="text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950">{item.name}</button></h3><p className="mt-1 font-mono text-sm tabular-nums text-zinc-600">{item.id}</p></div>
+                              <div className="min-w-0"><h3 className="truncate text-sm font-semibold text-[var(--ra-ink,_#111827)]"><button type="button" onClick={(event) => { event.stopPropagation(); openInspector(item) }} className="text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950">{item.name}</button></h3><p className="mt-1 font-mono text-sm tabular-nums text-[var(--ra-ink-secondary,_#4B5563)]">{item.id}</p></div>
                               <Badge tone={statusTone(statusFor(item))}>{column.title}</Badge>
                             </div>
-                            <div className="mt-3 flex items-center justify-between gap-2"><span className="rounded-full border border-black/10 px-2 py-1 text-sm text-zinc-700">{formatFor(item)}</span><span className="font-mono text-sm tabular-nums text-zinc-700">{currency.format(currencyAmount(item.dailyBudget ?? item.budget))}/day</span></div>
-                            <div className="mt-3 flex items-center justify-between gap-2 border-t border-black/10 pt-3"><span className="text-sm text-zinc-600">Spend</span><span className="font-mono text-sm tabular-nums text-zinc-950">{item.spend}</span></div>
+                            <div className="mt-3 flex items-center justify-between gap-2"><span className="rounded-full border border-black/10 px-2 py-1 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{formatFor(item)}</span><span className="font-mono text-sm tabular-nums text-[var(--ra-ink-secondary,_#4B5563)]">{currency.format(currencyAmount(item.dailyBudget ?? item.budget))}/day</span></div>
+                            <div className="mt-3 flex items-center justify-between gap-2 border-t border-black/10 pt-3"><span className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Spend</span><span className="font-mono text-sm tabular-nums text-[var(--ra-ink,_#111827)]">{item.spend}</span></div>
                             <div className="mt-3 flex items-center justify-between gap-2" onClick={(event) => event.stopPropagation()}>
-                              <select aria-label={`Move ${item.name} to status`} value={statusFor(item)} onChange={(event) => updateCampaignStatus(item, event.target.value as CampaignStatus)} className="h-10 min-w-0 flex-1 rounded-md border border-black/10 bg-white px-2 text-sm text-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950">
+                              <select aria-label={`Move ${item.name} to status`} value={statusFor(item)} onChange={(event) => updateCampaignStatus(item, event.target.value as CampaignStatus)} className="h-10 min-w-0 flex-1 rounded-md border border-black/10 bg-white px-2 text-sm text-[var(--ra-ink-secondary,_#4B5563)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950">
                                 <option value="Draft">Draft</option><option value="Pending">In Review</option><option value="Active">Active</option><option value="Paused">Paused</option>
                               </select>
                               <Switch checked={item.enabled} disabled={statusFor(item) === 'Draft' || statusFor(item) === 'Pending'} onCheckedChange={(checked) => toggleItem(item, checked)} aria-label={`Turn ${item.enabled ? 'off' : 'on'} ${item.name}`} />
                             </div>
                           </article>
                         ))}
-                        {columnItems.length === 0 && <p className="p-3 text-sm text-zinc-600">No campaigns</p>}
+                        {columnItems.length === 0 && <p className="p-3 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">No campaigns</p>}
                       </div>
                     </section>
                   )
@@ -724,7 +724,7 @@ export default function CampaignsPage() {
                 <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
                   <div className="min-h-0 flex-1 overflow-auto">
                     <table className="w-full min-w-[760px] text-left text-sm" aria-label={`${currentTab} manager`}>
-                      <thead className="sticky top-0 z-10 border-b border-border bg-secondary text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                      <thead className="sticky top-0 z-10 border-b border-black/10 bg-[var(--ra-soft,_#F3F1EC)] text-sm font-semibold uppercase tracking-wide text-[var(--ra-ink-secondary,_#4B5563)]">
                         <tr>
                           <th scope="col" className="w-10 px-3 py-3">
                             <input
@@ -732,7 +732,7 @@ export default function CampaignsPage() {
                               aria-label="Select all rows on this page"
                               checked={selectedOnPage}
                               onChange={(event) => handleSelectPage(event.target.checked)}
-                              className="h-4 w-4 rounded border-border text-foreground focus:ring-ring"
+                              className="h-4 w-4 rounded border-black/10 text-[var(--ra-ink,_#111827)] focus:ring-[var(--ra-violet,_#7C3AED)]"
                             />
                           </th>
                           <th scope="col" className="whitespace-nowrap px-3 py-3">On / Off</th>
@@ -743,7 +743,7 @@ export default function CampaignsPage() {
                               aria-sort={sortKey === column.key ? (sortAscending ? 'ascending' : 'descending') : 'none'}
                               className="whitespace-nowrap px-3 py-3"
                             >
-                              <button type="button" onClick={() => handleSort(column.key)} className="inline-flex items-center gap-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                              <button type="button" onClick={() => handleSort(column.key)} className="inline-flex items-center gap-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">
                                 {column.label}
                                 <ArrowUpDown className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
@@ -752,11 +752,11 @@ export default function CampaignsPage() {
                           <th scope="col" className="w-12 px-3 py-3"><span className="sr-only">Row actions</span></th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-border text-foreground">
+                      <tbody className="divide-y divide-border text-[var(--ra-ink,_#111827)]">
                         {pageRows.map((item) => {
                           const delivery = deliveryFor(item, itemsById)
                           return (
-                            <tr key={item.id} onClick={() => openInspector(item)} onKeyDown={(event) => { if (event.key === 'Enter') openInspector(item) }} tabIndex={item.entity === 'campaign' ? 0 : undefined} className={`${item.entity === 'campaign' ? 'cursor-pointer' : ''} hover:bg-muted focus-visible:outline-none focus-visible:bg-zinc-50`}>
+                            <tr key={item.id} onClick={() => openInspector(item)} onKeyDown={(event) => { if (event.key === 'Enter') openInspector(item) }} tabIndex={item.entity === 'campaign' ? 0 : undefined} className={`${item.entity === 'campaign' ? 'cursor-pointer' : ''} hover:bg-[var(--ra-soft,_#F3F1EC)] focus-visible:outline-none focus-visible:bg-zinc-50`}>
                               <td className="px-3 py-3" onClick={(event) => event.stopPropagation()}>
                                 <input
                                   type="checkbox"
@@ -766,7 +766,7 @@ export default function CampaignsPage() {
                                     ? [...current, item.id]
                                     : current.filter((id) => id !== item.id),
                                   )}
-                                  className="h-4 w-4 rounded border-border text-foreground focus:ring-ring"
+                                  className="h-4 w-4 rounded border-black/10 text-[var(--ra-ink,_#111827)] focus:ring-[var(--ra-violet,_#7C3AED)]"
                                 />
                               </td>
                               <td className="px-3 py-3" onClick={(event) => event.stopPropagation()}>
@@ -786,7 +786,7 @@ export default function CampaignsPage() {
                               <td className="px-3 py-3" onClick={(event) => event.stopPropagation()}>
                                 <DropdownMenu>
                                   <DropdownMenuTrigger
-                                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--ra-ink-secondary,_#4B5563)] hover:bg-[var(--ra-soft,_#F3F1EC)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]"
                                     aria-label={`Actions for ${item.name}`}
                                   >
                                     <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
@@ -818,7 +818,7 @@ export default function CampaignsPage() {
                           )
                         })}
                       </tbody>
-                      <tfoot className="border-t border-border bg-secondary font-semibold text-foreground">
+                      <tfoot className="border-t border-black/10 bg-[var(--ra-soft,_#F3F1EC)] font-semibold text-[var(--ra-ink,_#111827)]">
                         <tr>
                           <td colSpan={2} className="px-3 py-3">Totals ({filteredRows.length})</td>
                           {activeColumns.map((column) => (
@@ -830,7 +830,7 @@ export default function CampaignsPage() {
                     </table>
                   </div>
                 </Card>
-                <div className="mt-3 flex shrink-0 flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+                <div className="mt-3 flex shrink-0 flex-wrap items-center justify-between gap-3 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">
                   <p aria-live="polite">
                     Showing {filteredRows.length ? (page - 1) * pageSize + 1 : 0}–{Math.min(page * pageSize, filteredRows.length)} of {filteredRows.length} mock {currentTab}
                   </p>
@@ -861,37 +861,37 @@ export default function CampaignsPage() {
         <SheetContent side="right" className="w-full gap-0 border-l border-black/10 bg-white p-0 shadow-2xl sm:max-w-md">
           {inspectorItem && <>
             <div className="border-b border-black/10 p-5 pr-14">
-              <div className="flex flex-wrap items-center gap-2"><Badge tone={statusTone(statusFor(inspectorItem))}>{statusFor(inspectorItem) === 'Pending' ? 'In Review' : statusFor(inspectorItem)}</Badge><span className="font-mono text-sm tabular-nums text-zinc-600">{inspectorItem.id}</span></div>
-              <SheetTitle className="mt-3 block text-xl text-zinc-950">{inspectorItem.name}</SheetTitle>
+              <div className="flex flex-wrap items-center gap-2"><Badge tone={statusTone(statusFor(inspectorItem))}>{statusFor(inspectorItem) === 'Pending' ? 'In Review' : statusFor(inspectorItem)}</Badge><span className="font-mono text-sm tabular-nums text-[var(--ra-ink-secondary,_#4B5563)]">{inspectorItem.id}</span></div>
+              <SheetTitle className="mt-3 block text-xl text-[var(--ra-ink,_#111827)]">{inspectorItem.name}</SheetTitle>
               <SheetDescription className="mt-1">Campaign inspector · mock account data</SheetDescription>
             </div>
             <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-5">
               <section aria-labelledby="inspector-targeting-title">
-                <h2 id="inspector-targeting-title" className="text-sm font-semibold text-zinc-950">Targeting summary</h2>
+                <h2 id="inspector-targeting-title" className="text-sm font-semibold text-[var(--ra-ink,_#111827)]">Targeting summary</h2>
                 <dl className="mt-3 grid grid-cols-2 gap-3">
-                  <div className="rounded-lg border border-black/10 p-3"><dt className="text-sm text-zinc-600">Location</dt><dd className="mt-1 text-sm font-medium text-zinc-950">{inspectorItem.country} · 25 km radius</dd></div>
-                  <div className="rounded-lg border border-black/10 p-3"><dt className="text-sm text-zinc-600">Format</dt><dd className="mt-1 text-sm font-medium text-zinc-950">{formatFor(inspectorItem)}</dd></div>
-                  <div className="col-span-2 rounded-lg border border-black/10 p-3"><dt className="text-sm text-zinc-600">Estimated reach</dt><dd className="mt-1 font-mono text-sm font-medium tabular-nums text-zinc-950">{reachFor(inspectorItem)} people</dd></div>
+                  <div className="rounded-lg border border-black/10 p-3"><dt className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Location</dt><dd className="mt-1 text-sm font-medium text-[var(--ra-ink,_#111827)]">{inspectorItem.country} · 25 km radius</dd></div>
+                  <div className="rounded-lg border border-black/10 p-3"><dt className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Format</dt><dd className="mt-1 text-sm font-medium text-[var(--ra-ink,_#111827)]">{formatFor(inspectorItem)}</dd></div>
+                  <div className="col-span-2 rounded-lg border border-black/10 p-3"><dt className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Estimated reach</dt><dd className="mt-1 font-mono text-sm font-medium tabular-nums text-[var(--ra-ink,_#111827)]">{reachFor(inspectorItem)} people</dd></div>
                 </dl>
               </section>
 
               <section aria-labelledby="inspector-financials-title">
-                <h2 id="inspector-financials-title" className="text-sm font-semibold text-zinc-950">Financials</h2>
+                <h2 id="inspector-financials-title" className="text-sm font-semibold text-[var(--ra-ink,_#111827)]">Financials</h2>
                 <dl className="mt-3 divide-y divide-black/10 rounded-lg border border-black/10 px-3">
-                  <div className="flex items-center justify-between gap-3 py-3"><dt className="text-sm text-zinc-600">Daily budget</dt><dd className="font-mono text-sm tabular-nums text-zinc-950">{currency.format(currencyAmount(inspectorItem.dailyBudget ?? inspectorItem.budget))}</dd></div>
-                  <div className="flex items-center justify-between gap-3 py-3"><dt className="text-sm text-zinc-600">Spend to date</dt><dd className="font-mono text-sm tabular-nums text-zinc-950">{currency.format(currencyAmount(inspectorItem.spend))}</dd></div>
-                  <div className="flex items-center justify-between gap-3 py-3"><dt className="text-sm text-zinc-600">Platform fee</dt><dd className="font-mono text-sm tabular-nums text-zinc-950">{currency.format(0)}</dd></div>
+                  <div className="flex items-center justify-between gap-3 py-3"><dt className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Daily budget</dt><dd className="font-mono text-sm tabular-nums text-[var(--ra-ink,_#111827)]">{currency.format(currencyAmount(inspectorItem.dailyBudget ?? inspectorItem.budget))}</dd></div>
+                  <div className="flex items-center justify-between gap-3 py-3"><dt className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Spend to date</dt><dd className="font-mono text-sm tabular-nums text-[var(--ra-ink,_#111827)]">{currency.format(currencyAmount(inspectorItem.spend))}</dd></div>
+                  <div className="flex items-center justify-between gap-3 py-3"><dt className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Platform fee</dt><dd className="font-mono text-sm tabular-nums text-[var(--ra-ink,_#111827)]">{currency.format(0)}</dd></div>
                 </dl>
               </section>
 
               <section aria-labelledby="inspector-edit-title">
-                <h2 id="inspector-edit-title" className="text-sm font-semibold text-zinc-950">Quick edit</h2>
+                <h2 id="inspector-edit-title" className="text-sm font-semibold text-[var(--ra-ink,_#111827)]">Quick edit</h2>
                 <div className="mt-3 space-y-3">
-                  <label htmlFor="inspector-daily-budget" className="block text-sm font-medium text-zinc-800">Daily budget (₹)
-                    <input id="inspector-daily-budget" type="number" min="0" step="0.01" value={inspectorBudget} onChange={(event) => setInspectorBudget(event.target.value)} className="mt-1.5 h-11 w-full rounded-lg border border-black/10 bg-white px-3 font-mono text-sm tabular-nums text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950" />
+                  <label htmlFor="inspector-daily-budget" className="block text-sm font-medium text-[var(--ra-ink-secondary,_#4B5563)]">Daily budget (₹)
+                    <input id="inspector-daily-budget" type="number" min="0" step="0.01" value={inspectorBudget} onChange={(event) => setInspectorBudget(event.target.value)} className="mt-1.5 h-11 w-full rounded-lg border border-black/10 bg-white px-3 font-mono text-sm tabular-nums text-[var(--ra-ink,_#111827)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950" />
                   </label>
-                  <label htmlFor="inspector-status" className="block text-sm font-medium text-zinc-800">Status
-                    <select id="inspector-status" value={inspectorStatus} onChange={(event) => setInspectorStatus(event.target.value as CampaignStatus)} className="mt-1.5 h-11 w-full rounded-lg border border-black/10 bg-white px-3 text-sm text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950">
+                  <label htmlFor="inspector-status" className="block text-sm font-medium text-[var(--ra-ink-secondary,_#4B5563)]">Status
+                    <select id="inspector-status" value={inspectorStatus} onChange={(event) => setInspectorStatus(event.target.value as CampaignStatus)} className="mt-1.5 h-11 w-full rounded-lg border border-black/10 bg-white px-3 text-sm text-[var(--ra-ink,_#111827)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950">
                       <option value="Draft">Draft</option><option value="Pending">In Review</option><option value="Active">Active</option><option value="Paused">Paused</option>
                     </select>
                   </label>
@@ -901,7 +901,7 @@ export default function CampaignsPage() {
 
               <div className="mt-auto flex flex-col gap-2 border-t border-black/10 pt-4">
                 <Link href={`/campaigns/${inspectorItem.id}`} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#09090B] px-4 text-sm font-semibold text-white hover:bg-zinc-800">Open full details →</Link>
-                <Link href="/ad-tester" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/10 bg-white px-4 text-sm font-medium text-zinc-900 hover:bg-zinc-50">Open in Ad Tester</Link>
+                <Link href="/ad-tester" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/10 bg-white px-4 text-sm font-medium text-[var(--ra-ink,_#111827)] hover:bg-zinc-50">Open in Ad Tester</Link>
               </div>
             </div>
           </>}
@@ -909,14 +909,14 @@ export default function CampaignsPage() {
       </Sheet>
 
       <Sheet open={Boolean(editingItem)} onOpenChange={(open) => { if (!open) setEditingItem(null) }}>
-        <SheetContent side="right" className="w-full gap-0 border-l border-border bg-white p-0 sm:max-w-md">
-          <div className="border-b border-border p-4">
-            <SheetTitle className="text-lg text-foreground">Edit {editingItem?.entity ?? 'item'}</SheetTitle>
+        <SheetContent side="right" className="w-full gap-0 border-l border-black/10 bg-white p-0 sm:max-w-md">
+          <div className="border-b border-black/10 p-4">
+            <SheetTitle className="text-lg text-[var(--ra-ink,_#111827)]">Edit {editingItem?.entity ?? 'item'}</SheetTitle>
             <SheetDescription className="mt-2">Changes apply to this mock manager view only.</SheetDescription>
           </div>
           {editingItem && (
             <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
-              <label className="flex flex-col gap-1.5 text-sm font-medium text-foreground">
+              <label className="flex flex-col gap-1.5 text-sm font-medium text-[var(--ra-ink,_#111827)]">
                 Name
                 <input
                   value={editName}
@@ -924,7 +924,7 @@ export default function CampaignsPage() {
                   onBlur={() => setEditNameTouched(true)}
                   aria-invalid={editNameTouched && !editName.trim()}
                   aria-describedby={editNameTouched && !editName.trim() ? 'edit-name-error' : undefined}
-                  className="h-11 rounded-lg border border-border px-3 text-sm text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="h-11 rounded-lg border border-black/10 px-3 text-sm text-[var(--ra-ink,_#111827)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]"
                 />
                 {editNameTouched && !editName.trim() && <span id="edit-name-error" role="alert" className="text-sm text-danger-600">Enter a name.</span>}
               </label>
@@ -940,7 +940,7 @@ export default function CampaignsPage() {
                 onChange={(event) => setEditAdUnit(event.target.value)}
                 options={advertiserAdUnits.map((value) => ({ value, label: value }))}
               />
-              <div className="mt-auto flex flex-wrap gap-2 border-t border-border pt-4">
+              <div className="mt-auto flex flex-wrap gap-2 border-t border-black/10 pt-4">
                 <Button type="button" onClick={saveEdit}>Save changes</Button>
                 <Button type="button" variant="outline" onClick={() => setEditingItem(null)}>Cancel</Button>
               </div>

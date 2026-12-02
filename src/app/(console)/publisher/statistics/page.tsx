@@ -46,7 +46,7 @@ function ImpressionsLineChart({ rows }: { rows: PublisherStatisticsRow[] }) {
             strokeWidth="3"
             strokeLinejoin="round"
             strokeLinecap="round"
-            className="text-foreground"
+            className="text-[var(--ra-ink,_#111827)]"
           />
         )}
         {points.map(({ x, y, row }) => (
@@ -102,7 +102,7 @@ export default function PublisherStatisticsPage() {
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Statistics' }]}
         title="Statistics"
         description="Review mock delivery and earnings breakdowns. No real tracking data is shown."
-        action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-white px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">View earnings</Link>}
+        action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">View earnings</Link>}
       />
 
       <Card className="grid gap-4 p-4 sm:grid-cols-3 sm:p-5">
@@ -137,10 +137,10 @@ export default function PublisherStatisticsPage() {
       </Card>
 
       <Card className="p-4 sm:p-5">
-        <h2 className="mb-3 text-lg font-semibold text-foreground">Impressions over time</h2>
+        <h2 className="mb-3 text-lg font-semibold text-[var(--ra-ink,_#111827)]">Impressions over time</h2>
         <ImpressionsLineChart rows={rows} />
         {!rows.length && (
-          <p role="status" className="mt-2 text-sm text-muted-foreground">
+          <p role="status" className="mt-2 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">
             No mock time-series data is configured. The chart does not infer or invent data points.
           </p>
         )}

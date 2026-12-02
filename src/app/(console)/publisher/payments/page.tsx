@@ -30,14 +30,14 @@ export default function PublisherPaymentsPage() {
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Payments' }]}
         title="Payments"
         description="Mock payout settings and history."
-        action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-white px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">View earnings</Link>}
+        action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">View earnings</Link>}
       />
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Card className="p-4">
-          <p className="text-sm font-medium text-muted-foreground">Available balance</p>
-          <p className="mt-2 text-3xl font-bold text-foreground">{mockPublisherBalance}</p>
-          <p className="mt-2 text-sm text-muted-foreground">Mock balance only. Minimum payout is set by platform.</p>
+          <p className="text-sm font-medium text-[var(--ra-ink-secondary,_#4B5563)]">Available balance</p>
+          <p className="mt-2 text-3xl font-bold text-[var(--ra-ink,_#111827)]">{mockPublisherBalance}</p>
+          <p className="mt-2 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Mock balance only. Minimum payout is set by platform.</p>
         </Card>
         <Card className="p-4">
           <Select
@@ -60,14 +60,14 @@ export default function PublisherPaymentsPage() {
             >
               Save preference
             </Button>
-            {saved && <span role="status" className="text-sm text-muted-foreground">Saved for this view only.</span>}
+            {saved && <span role="status" className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Saved for this view only.</span>}
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">Demo selection only; no payment details are collected or saved.</p>
+          <p className="mt-3 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Demo selection only; no payment details are collected or saved.</p>
         </Card>
       </div>
 
       <section aria-labelledby="payout-history" className="mt-8">
-        <h2 id="payout-history" className="mb-4 text-lg font-semibold text-foreground">Payout history</h2>
+        <h2 id="payout-history" className="mb-4 text-lg font-semibold text-[var(--ra-ink,_#111827)]">Payout history</h2>
         {mockPayoutHistory.length > 0 ? (
           <DataTable label="Payout history" columns={columns} rows={mockPayoutHistory} />
         ) : (

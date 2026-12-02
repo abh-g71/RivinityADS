@@ -45,7 +45,7 @@ export default function PublisherEarningsPage() {
         breadcrumbs={[{ label: 'Publisher workspace', href: '/publisher' }, { label: 'Earnings' }]}
         title="Earnings"
         description="Mock reporting; no actual earnings are shown."
-        action={<Link href="/publisher/statistics" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-white px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">View statistics</Link>}
+        action={<Link href="/publisher/statistics" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">View statistics</Link>}
       />
       <div className="mt-6 flex justify-end">
         <div className="w-full sm:w-56">
@@ -65,7 +65,7 @@ export default function PublisherEarningsPage() {
       <Tabs value={view} onValueChange={(value) => {
         if (value === 'daily' || value === 'website') setView(value)
       }} className="mt-6">
-      <TabsList variant="line" aria-label="Earnings breakdown" className="border-b border-border">
+      <TabsList variant="line" aria-label="Earnings breakdown" className="border-b border-black/10">
         {([
           { id: 'daily', label: 'Daily' },
           { id: 'website', label: 'By Website' },
@@ -73,7 +73,7 @@ export default function PublisherEarningsPage() {
           <TabsTrigger
             key={tab.id}
             value={tab.id}
-            className="rounded-t-xl px-4 py-3 data-[state=active]:bg-primary data-[state=active]:text-white after:bg-primary"
+            className="rounded-t-xl px-4 py-3 data-[state=active]:bg-[var(--ra-cta,_#38BDF8)] data-[state=active]:text-[var(--ra-ink,_#111827)] after:bg-[var(--ra-cta,_#38BDF8)]"
           >
             {tab.label}
           </TabsTrigger>

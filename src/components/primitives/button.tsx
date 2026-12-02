@@ -5,19 +5,19 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20  [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-[var(--ra-violet,_#7C3AED)]/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20  [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default: "bg-[var(--ra-cta,_#38BDF8)] text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-cta-hover,_#0EA5E9)]",
         destructive:
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20  ",
         outline:
-          "border bg-white shadow-xs hover:bg-accent hover:text-accent-foreground   ",
+          "border bg-white shadow-xs hover:bg-[var(--ra-soft,_#F3F1EC)] hover:text-accent-foreground   ",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-muted/80",
+          "bg-[var(--ra-soft,_#F3F1EC)] text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)]/80",
         ghost:
-          "hover:bg-accent hover:text-accent-foreground ",
+          "hover:bg-[var(--ra-soft,_#F3F1EC)] hover:text-accent-foreground ",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

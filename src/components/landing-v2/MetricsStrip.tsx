@@ -1,66 +1,159 @@
 'use client'
 
+import type { CSSProperties } from 'react'
+import {
+  AppWindow,
+  Bell,
+  Building2,
+  CreditCard,
+  Globe,
+  Image as ImageIcon,
+  Landmark,
+  LocateFixed,
+  Map as MapIcon,
+  MapPin,
+  Newspaper,
+  Share2,
+  Wallet,
+  type LucideIcon,
+} from 'lucide-react'
 import { metricsStripContent } from '@/data/landing'
 import { useScrollReveal } from '@/components/landing-v2/useScrollReveal'
 
-const metrics = [
-  { value: '5', label: 'Ad formats', detail: 'Banner, Native, Popunder, Push, Social Bar' },
-  { value: '5', label: 'Ways to target a place', detail: 'Country, region, city, PIN code, radius' },
-  { value: '3', label: 'Ways to fund', detail: 'UPI, card, wallet' },
-  { value: '2', label: 'Ways to get paid', detail: 'UPI, bank transfer' },
-] as const
+type Item = { name: string; icon?: LucideIcon; text?: string }
+
+const groups: { value: string; label: string; duration: number; items: Item[] }[] = [
+  {
+    value: '5',
+    label: 'Ad formats',
+    duration: 34,
+    items: [
+      { name: 'Banner', icon: ImageIcon },
+      { name: 'Native', icon: Newspaper },
+      { name: 'Popunder', icon: AppWindow },
+      { name: 'Push', icon: Bell },
+      { name: 'Social Bar', icon: Share2 },
+    ],
+  },
+  {
+    value: '5',
+    label: 'Ways to target a place',
+    duration: 40,
+    items: [
+      { name: 'Country', icon: Globe },
+      { name: 'Region', icon: MapIcon },
+      { name: 'City', icon: Building2 },
+      { name: 'PIN code', icon: MapPin },
+      { name: 'Radius', icon: LocateFixed },
+    ],
+  },
+  {
+    value: '3',
+    label: 'Ways to fund',
+    duration: 28,
+    items: [
+      { name: 'UPI', text: 'UPI' },
+      { name: 'Card', icon: CreditCard },
+      { name: 'Wallet', icon: Wallet },
+    ],
+  },
+  {
+    value: '2',
+    label: 'Ways to get paid',
+    duration: 22,
+    items: [
+      { name: 'UPI', text: 'UPI' },
+      { name: 'Bank transfer', icon: Landmark },
+    ],
+  },
+]
+
+const orbitCss = `
+@keyframes ms-rot { to { transform: rotate(360deg); } }
+.ms-spin { animation: ms-rot var(--d) linear infinite; }
+.ms-counter { animation: ms-rot var(--d) linear infinite reverse; }
+.ms-orbit:hover .ms-spin, .ms-orbit:hover .ms-counter { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ms-spin, .ms-counter { animation: none; }
+}
+`
 
 export function MetricsStrip() {
   return (
     <section
       aria-label="RivinityADS platform capabilities"
-      className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
+      className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
     >
-      <p className="max-w-4xl text-2xl font-semibold leading-tight tracking-[-0.03em] text-[var(--ra-ink)] sm:text-3xl lg:text-4xl">
-        {metricsStripContent.statement}
-      </p>
+      <style>{orbitCss}</style>
 
-      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {metrics.map((metric, index) => (
-          <MetricCard key={metric.label} metric={metric} index={index} />
-        ))}
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <span aria-hidden="true" className="mb-4 block h-0.5 w-10 bg-[#6D28D9]" />
+          <p className="max-w-md text-2xl font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--ra-ink)] sm:text-3xl">
+            {metricsStripContent.statement}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2">
+          {groups.map((group, index) => (
+            <Orbit key={group.label} group={group} index={index} />
+          ))}
+        </div>
       </div>
     </section>
   )
 }
 
-function MetricCard({
-  metric,
+function Orbit({
+  group,
   index,
 }: {
-  metric: (typeof metrics)[number]
+  group: (typeof groups)[number]
   index: number
 }) {
   const reveal = useScrollReveal(index)
-  const highlight = index === 3
-  const dark = index === 1
-  const color = highlight
-    ? 'bg-[#6EE7B7] text-[#111827]'
-    : dark
-      ? 'bg-[#14121D] text-white'
-      : 'border border-black/10 bg-white text-[var(--ra-ink)]'
+  const count = group.items.length
 
   return (
-    <article
-      ref={reveal}
-      className={`flex min-h-28 flex-col justify-between rounded-3xl p-4 ${color}`}
-    >
-      <p className={`text-4xl font-semibold tracking-tight ${highlight ? 'text-[#111827]' : ''}`}>
-        {metric.value}
-      </p>
-      <div className="mt-2">
-        <p className={`text-sm font-medium ${dark ? 'text-white/85' : highlight ? 'text-[#111827]/85' : 'text-[var(--ra-ink)]'}`}>
-          {metric.label}
+    <article ref={reveal} className="ms-orbit flex flex-col items-center text-center">
+      <div aria-hidden="true" className="relative h-[180px] w-[180px]">
+        <div className="absolute left-6 top-6 h-[132px] w-[132px] rounded-full border border-dashed border-black/25" />
+
+        <p className="absolute inset-0 flex items-center justify-center text-4xl font-semibold tabular-nums text-[var(--ra-ink)]">
+          {group.value}
         </p>
-        <p className={`mt-1 text-xs leading-5 ${dark ? 'text-white/65' : highlight ? 'text-[#111827]/70' : 'text-[var(--ra-ink-secondary)]'}`}>
-          {metric.detail}
-        </p>
+
+        <div className="ms-spin absolute inset-0" style={{ '--d': `${group.duration}s` } as CSSProperties}>
+          {group.items.map((item, i) => {
+            const angle = -90 + (360 / count) * i
+            const Icon = item.icon
+            return (
+              <div
+                key={item.name}
+                className="absolute left-1/2 top-1/2 -ml-4 -mt-4 h-8 w-8"
+                style={{ transform: `rotate(${angle}deg) translateX(66px) rotate(${-angle}deg)` }}
+              >
+                <div
+                  title={item.name}
+                  className="ms-counter flex h-8 w-8 items-center justify-center rounded-full border border-black/15 bg-white text-[var(--ra-ink)]"
+                  style={{ '--d': `${group.duration}s` } as CSSProperties}
+                >
+                  {Icon ? (
+                    <Icon className="h-4 w-4" strokeWidth={1.75} />
+                  ) : (
+                    <span className="text-[9px] font-bold tracking-wide">{item.text}</span>
+                  )}
+                </div>
+              </div>
+            )
+          })}
+        </div>
       </div>
+
+      <h3 className="mt-4 text-base font-medium text-[var(--ra-ink)]">{group.label}</h3>
+      <p className="mt-1 max-w-[16rem] text-sm leading-6 text-[var(--ra-ink-secondary)]">
+        {group.items.map((item) => item.name).join(', ')}
+      </p>
     </article>
   )
 }

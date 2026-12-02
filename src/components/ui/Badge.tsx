@@ -7,11 +7,11 @@ type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
 }
 
 const toneStyles: Record<BadgeTone, string> = {
-  neutral: 'bg-muted text-foreground',
-  brand: 'bg-secondary text-foreground',
-  success: 'bg-green-50 text-green-800',
-  warning: 'bg-amber-50 text-amber-800',
-  danger: 'bg-red-50 text-danger-700',
+  neutral: 'bg-[var(--ra-soft,_#F3F1EC)] text-[var(--ra-ink,_#111827)]',
+  brand: 'bg-[var(--ra-soft,_#F3F1EC)] text-[var(--ra-ink,_#111827)]',
+  success: 'bg-[var(--ra-mint,_#6EE7B7)] text-[var(--ra-ink,_#111827)]',
+  warning: 'bg-[var(--ra-soft,_#F3F1EC)] text-[var(--ra-violet,_#7C3AED)]',
+  danger: 'bg-[var(--ra-dark,_#14121D)] text-white',
 }
 
 export function Badge({ tone = 'neutral', className = '', ...props }: BadgeProps) {
