@@ -31,9 +31,9 @@ const PUBLISHER_STEPS = [
 
 function Badge({ decision, pendingLabel }: { decision: Decision; pendingLabel: string }) {
   const styles = {
-    pending: 'bg-amber-100 text-amber-800',
-    approved: 'bg-emerald-100 text-emerald-800',
-    rejected: 'bg-red-100 text-red-700',
+    pending: 'bg-black/8 text-black',
+    approved: 'bg-black text-white',
+    rejected: 'border border-black/20 bg-white text-black',
   }[decision]
   const label = decision === 'pending' ? pendingLabel : decision === 'approved' ? 'Approved' : 'Rejected'
   return (
@@ -61,7 +61,7 @@ function SidePanel({
   children: ReactNode
 }) {
   return (
-    <div className="flex flex-col rounded-3xl border border-black/10 bg-white p-4 sm:p-5">
+    <div className="flex flex-col rounded-3xl border border-black/8 bg-white p-4 sm:p-5">
       <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ra-ink-secondary)]">{eyebrow}</p>
       <h3 className="mt-1 text-xl font-semibold text-[var(--ra-ink)]">{title}</h3>
       <ol className="mt-4 space-y-3">
@@ -75,7 +75,7 @@ function SidePanel({
           </li>
         ))}
       </ol>
-      <div className="mt-auto border-t border-black/5 pt-4">{children}</div>
+      <div className="mt-auto border-t border-black/8 pt-4">{children}</div>
     </div>
   )
 }
@@ -83,12 +83,12 @@ function SidePanel({
 function Flow({ active, reduce }: { active: boolean; reduce: boolean }) {
   return (
     <div aria-hidden="true" className="relative hidden w-10 items-center lg:flex">
-      <div className={`h-px w-full transition-colors duration-500 ${active ? 'bg-[var(--ra-violet)]' : 'bg-slate-300'}`} />
+      <div className={`h-px w-full transition-colors duration-500 ${active ? 'bg-black' : 'bg-black/12'}`} />
       {active && !reduce && (
         <motion.span
           animate={{ left: ['0%', '100%'] }}
           transition={{ duration: 1.3, repeat: Infinity, ease: 'linear' }}
-          className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--ra-violet)]"
+          className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black"
         />
       )}
     </div>
@@ -124,17 +124,17 @@ function QueueItem({
 }) {
   const decided = review.decision !== 'pending'
   return (
-    <li className="rounded-2xl border border-white/10 bg-white/[0.05] p-3">
+    <li className="rounded-2xl border border-white bg-black p-3">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-white/45">{kind}</p>
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-white">{kind}</p>
           <p className="text-sm font-semibold">{title}</p>
         </div>
         {decided && (
           <button
             type="button"
             onClick={onUndo}
-            className="text-[11px] text-white/50 underline-offset-2 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-mint)]"
+            className="text-[11px] text-white underline-offset-2 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-mint)]"
           >
             Undo
           </button>
@@ -143,7 +143,7 @@ function QueueItem({
 
       <ul className="mt-2 space-y-1">
         {checks.map((check) => (
-          <li key={check} className="flex items-center gap-1.5 text-xs text-white/70">
+          <li key={check} className="flex items-center gap-1.5 text-xs text-white">
             <Check size={12} strokeWidth={3} aria-hidden="true" className="text-[var(--ra-mint)]" />
             {check}
           </li>
@@ -155,14 +155,14 @@ function QueueItem({
           <button
             type="button"
             onClick={onApprove}
-            className="rounded-full bg-[var(--ra-mint)] px-4 py-1.5 text-xs font-bold text-slate-900 transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="rounded-full border border-white bg-black px-4 py-1.5 text-xs font-bold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Approve
           </button>
           <button
             type="button"
             onClick={onStartReject}
-            className="rounded-full border border-white/25 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="rounded-full border border-black bg-white px-4 py-1.5 text-xs font-semibold text-black transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Reject
           </button>
@@ -171,14 +171,14 @@ function QueueItem({
 
       {review.decision === 'pending' && rejecting && (
         <div className="mt-3">
-          <label className="text-[11px] text-white/60">
+          <label className="text-[11px] text-white">
             Reason for rejection (required)
             <input
               autoFocus
               value={draft}
               onChange={(event) => onDraft(event.target.value)}
               placeholder="e.g. Landing page doesn’t match the ad"
-              className="mt-1 w-full rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs text-white placeholder:text-white/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-mint)]"
+              className="mt-1 w-full rounded-lg border border-white bg-black px-2.5 py-1.5 text-xs text-white placeholder:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-mint)]"
             />
           </label>
           <div className="mt-2 flex gap-2">
@@ -186,14 +186,14 @@ function QueueItem({
               type="button"
               disabled={draft.trim().length === 0}
               onClick={onSend}
-              className="rounded-full bg-red-400 px-4 py-1.5 text-xs font-bold text-slate-900 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="rounded-full border border-white bg-black px-4 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:bg-white disabled:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Send back
             </button>
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-full px-3 py-1.5 text-xs text-white/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="rounded-full border border-black bg-white px-3 py-1.5 text-xs text-black hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Cancel
             </button>
@@ -202,7 +202,7 @@ function QueueItem({
       )}
 
       {decided && (
-        <p className={`mt-3 text-xs font-semibold ${review.decision === 'approved' ? 'text-[var(--ra-mint)]' : 'text-red-300'}`}>
+        <p className="mt-3 text-xs font-semibold text-white">
           {review.decision === 'approved' ? 'Approved' : `Rejected: ${review.note}`}
         </p>
       )}
@@ -307,7 +307,7 @@ export function ExchangeArchitecture() {
         <div className="flex flex-col rounded-3xl bg-[var(--ra-dark)] p-4 text-white sm:p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ra-mint)]">Rivinity · admin</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white">Rivinity · admin</p>
               <h3 className="mt-1 text-xl font-semibold">Review desk</h3>
             </div>
             {!reduce && (
@@ -315,7 +315,7 @@ export function ExchangeArchitecture() {
                 type="button"
                 onClick={toggleAuto}
                 aria-label={auto ? 'Pause the demo' : 'Play the demo'}
-                className="grid size-8 place-items-center rounded-full border border-white/20 text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-mint)]"
+                className="grid size-8 place-items-center rounded-full border border-white text-white transition-colors hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-mint)]"
               >
                 {auto ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
               </button>
@@ -363,7 +363,7 @@ export function ExchangeArchitecture() {
 
           <p
             aria-live={running ? 'off' : 'polite'}
-            className={`mt-auto pt-4 text-sm font-semibold ${live ? 'text-[var(--ra-mint)]' : anyRejected ? 'text-red-300' : 'text-white/70'}`}
+            className="mt-auto pt-4 text-sm font-semibold text-white"
           >
             {outcome}
           </p>

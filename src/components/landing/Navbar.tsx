@@ -7,7 +7,7 @@ import { ArrowRight, Menu, X } from 'lucide-react'
 import { landingNav } from '@/data/landing'
 
 const GLASS =
-  'border border-white/70 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(17,24,39,0.08),inset_0_1px_0_rgba(255,255,255,0.9)]'
+  'border border-black/8 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(0,0,0,0.08)]'
 
 // "/#estimator" -> "estimator". Links to other pages (no "#") are ignored.
 const sectionIds = landingNav.links
@@ -71,7 +71,7 @@ export function Navbar() {
     <header className="sticky top-4 z-50 px-3 sm:px-6">
       <div
         className={`mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 rounded-full px-4 transition-colors duration-300 sm:px-6 ${GLASS} ${
-          scrolled ? 'bg-white/70' : 'bg-white/55'
+          scrolled ? 'bg-white' : 'bg-white'
         }`}
       >
         <Link
@@ -119,7 +119,7 @@ export function Navbar() {
                   <motion.span
                     layoutId="ra-nav-active"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-white/90 shadow-[0_1px_6px_rgba(17,24,39,0.10)]"
+                    className="absolute inset-0 rounded-full bg-black/8"
                   />
                 )}
                 <span className="relative">{item.label}</span>
@@ -130,7 +130,7 @@ export function Navbar() {
 
         <Link
           href="/campaigns/new"
-          className="hidden min-h-11 items-center gap-2 rounded-full bg-[#38BDF8] px-5 text-sm font-bold text-slate-900 shadow-[0_4px_14px_rgba(56,189,248,0.35)] transition-colors hover:bg-[#0EA5E9] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2 lg:inline-flex"
+          className="hidden min-h-11 items-center gap-2 rounded-full bg-black px-5 text-sm font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2 lg:inline-flex"
         >
           {landingNav.cta} <ArrowRight size={16} aria-hidden="true" />
         </Link>
@@ -141,7 +141,7 @@ export function Navbar() {
           aria-expanded={open}
           aria-controls="ra-mobile-navigation"
           onClick={() => setOpen((current) => !current)}
-          className="grid size-10 place-items-center rounded-full border border-black/10 bg-white/50 text-[var(--ra-ink)] transition-colors hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] lg:hidden"
+          className="grid size-10 place-items-center rounded-full border border-black/8 bg-white text-[var(--ra-ink)] transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] lg:hidden"
         >
           {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
         </button>
@@ -156,7 +156,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`mx-auto mt-2 grid max-w-7xl gap-1 rounded-3xl bg-white/75 p-3 lg:hidden ${GLASS}`}
+            className={`mx-auto mt-2 grid max-w-7xl gap-1 rounded-3xl bg-white p-3 lg:hidden ${GLASS}`}
           >
             {landingNav.links.map((item) => {
               const current = isActive(item.href)
@@ -168,8 +168,8 @@ export function Navbar() {
                   onClick={() => setOpen(false)}
                   className={`rounded-full px-4 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] ${
                     current
-                      ? 'bg-white/90 text-[var(--ra-ink)] shadow-[0_1px_6px_rgba(17,24,39,0.08)]'
-                      : 'text-[var(--ra-ink)] hover:bg-white/60'
+                      ? 'bg-black/8 text-[var(--ra-ink)]'
+                      : 'text-[var(--ra-ink)] hover:bg-black/8'
                   }`}
                 >
                   {item.label}
@@ -179,7 +179,7 @@ export function Navbar() {
             <Link
               href="/campaigns/new"
               onClick={() => setOpen(false)}
-              className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-5 text-sm font-bold text-slate-900 transition-colors hover:bg-[#0EA5E9] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+              className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-black px-5 text-sm font-bold text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
             >
               {landingNav.cta} <ArrowRight size={16} aria-hidden="true" />
             </Link>

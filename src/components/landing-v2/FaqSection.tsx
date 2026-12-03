@@ -41,7 +41,7 @@ export function FaqSection() {
         Questions, answered.
       </h2>
 
-      <div className="mt-7 divide-y divide-black/10 border-y border-black/10">
+      <div className="mt-7 divide-y divide-black/8 border-y border-black/8">
         {questions.map((item, index) => {
           const expanded = openIndex === index
           const buttonId = `landing-faq-trigger-${index}`

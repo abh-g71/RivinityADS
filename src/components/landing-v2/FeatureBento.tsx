@@ -144,7 +144,7 @@ function MarketMap({ selected }: { selected: number }) {
             r={active ? 2.7 : 2}
             style={active ? { animationDelay: `${(col % 6) * 140}ms` } : undefined}
             className={`transition-all duration-500 ${
-              active ? 'animate-pulse fill-[var(--ra-violet)]' : 'fill-slate-300/70'
+              active ? 'fill-black' : 'fill-black/12'
             }`}
           />
         )
@@ -170,7 +170,7 @@ function CampaignCard({
   return (
     <motion.article
       {...cardMotion(card, 0)}
-      className="flex flex-col rounded-3xl border border-black/10 bg-white p-4 shadow-[0_12px_35px_rgba(17,24,39,0.04)]"
+      className="flex flex-col rounded-3xl border border-black/8 bg-white p-4 shadow-[0_12px_35px_rgba(0,0,0,0.08)]"
     >
       <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ra-ink-secondary)]">
         01 <span aria-hidden="true" className="mx-1 text-black/20">/</span> Global Campaigns
@@ -185,7 +185,7 @@ function CampaignCard({
             className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] ${
               selectedRegion === index
                 ? 'border-[var(--ra-ink)] bg-[var(--ra-ink)] text-white'
-                : 'border-black/10 bg-white text-[var(--ra-ink-secondary)] hover:text-[var(--ra-ink)]'
+                : 'border-black/8 bg-white text-[var(--ra-ink-secondary)] hover:text-[var(--ra-ink)]'
             }`}
           >
             {item.name}
@@ -222,30 +222,30 @@ function WorkspaceCard() {
   return (
     <motion.article
       {...cardMotion(card, 1)}
-      className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-3xl bg-[#14121D] p-5 text-white shadow-[0_16px_40px_rgba(20,18,29,0.18)]"
+      className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-3xl bg-black p-5 text-white shadow-[0_16px_40px_rgba(0,0,0,0.12)]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 size-52 rounded-full bg-[radial-gradient(circle,rgba(110,231,183,0.22),transparent_65%)]"
+        className="pointer-events-none absolute -right-16 -top-16 size-52 rounded-full bg-transparent"
       />
       <svg
         aria-hidden="true"
         viewBox="0 0 320 100"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full opacity-60"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full"
       >
         <motion.path
           variants={draw}
           d="M0 90 C 40 80, 60 40, 100 55 S 170 20, 210 30 S 270 0, 320 10"
           fill="none"
-          stroke="var(--ra-mint)"
+          stroke="#FFFFFF"
           strokeWidth="2"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
 
-      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-200">
+      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
         Advertiser workspace
       </p>
       <h2 className="relative mt-4 max-w-xs text-xl font-semibold leading-tight">
@@ -262,7 +262,7 @@ function WorkspaceCard() {
       </h2>
       <Link
         href="/campaigns"
-        className="group relative mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-white/85 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-mint)]"
+        className="group relative mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-mint)]"
       >
         View campaigns
         <ArrowRight
@@ -293,7 +293,7 @@ function EstimatorCard({ cpm }: { cpm: number }) {
       {...cardMotion(card, 2)}
       id="estimator"
       aria-labelledby="estimator-title"
-      className="flex h-full flex-col rounded-3xl border border-black/10 bg-white p-4 shadow-[0_16px_45px_rgba(17,24,39,0.07)]"
+      className="flex h-full flex-col rounded-3xl border border-black/8 bg-white p-4 shadow-[0_16px_45px_rgba(0,0,0,0.08)]"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -304,7 +304,7 @@ function EstimatorCard({ cpm }: { cpm: number }) {
             Budget &amp; Yield Estimator
           </h2>
         </div>
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-violet-50 text-[var(--ra-violet)]">
+        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-black/8 text-[var(--ra-violet)]">
           <MousePointer2 size={17} aria-hidden="true" />
         </span>
       </div>
@@ -312,7 +312,7 @@ function EstimatorCard({ cpm }: { cpm: number }) {
       <div
         role="group"
         aria-label="Choose estimator view"
-        className="mt-3 inline-flex w-fit rounded-full border border-black/10 bg-[var(--ra-bg)] p-0.5"
+        className="mt-3 inline-flex w-fit rounded-full border border-black/8 bg-[var(--ra-bg)] p-0.5"
       >
         {(['advertiser', 'publisher'] as const).map((value) => (
           <button
@@ -351,7 +351,7 @@ function EstimatorCard({ cpm }: { cpm: number }) {
           step={BUDGET_STEP}
           value={budget}
           onChange={(event) => setBudget(Number(event.target.value))}
-          className="mt-2 h-2 w-full cursor-pointer accent-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+          className="mt-2 h-2 w-full cursor-pointer accent-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
         />
         <div className="mt-0.5 flex justify-between text-[11px] tabular-nums text-[var(--ra-ink-secondary)]">
           <span>{currencyFormatter.format(MIN_BUDGET)}</span>
@@ -369,11 +369,11 @@ function EstimatorCard({ cpm }: { cpm: number }) {
       {/* Decorative split bar; grows in once the card is visible. */}
       <div aria-hidden="true" className="mt-2 flex gap-1.5">
         <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[5] rounded-full bg-[var(--ra-violet)]" />
-        <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[3] rounded-full bg-emerald-400" />
-        <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[2] rounded-full bg-orange-400" />
+        <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[3] rounded-full bg-black/45" />
+        <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[2] rounded-full bg-black/12" />
       </div>
 
-      <dl className="mt-2 divide-y divide-black/5 border-t border-black/5">
+      <dl className="mt-2 divide-y divide-black/8 border-t border-black/8">
         <div className="flex items-center justify-between gap-3 py-2">
           <dt className="flex items-center text-sm text-[var(--ra-ink-secondary)]">
             <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-[var(--ra-violet)]" />
@@ -385,7 +385,7 @@ function EstimatorCard({ cpm }: { cpm: number }) {
         </div>
         <div className="flex items-center justify-between gap-3 py-2">
           <dt className="flex items-center text-sm text-[var(--ra-ink-secondary)]">
-            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-emerald-400" />
+            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-black/45" />
             Clicks
           </dt>
           <dd className="text-sm font-semibold tabular-nums text-[var(--ra-ink)]">
@@ -394,10 +394,10 @@ function EstimatorCard({ cpm }: { cpm: number }) {
         </div>
         <div className="flex items-center justify-between gap-3 py-2">
           <dt className="flex items-center text-sm text-[var(--ra-ink-secondary)]">
-            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-orange-400" />
+            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-black/12" />
             {PLATFORM_FEE_LABEL}
           </dt>
-          <dd className="text-sm font-semibold text-emerald-700">Included</dd>
+          <dd className="text-sm font-semibold text-[var(--ra-ink-secondary)]">Included</dd>
         </div>
       </dl>
       <p className="mt-auto pt-2 text-[11px] leading-4 text-[var(--ra-ink-secondary)]">
@@ -413,28 +413,28 @@ function PublisherStudioCard() {
   return (
     <motion.article
       {...cardMotion(card, 3)}
-      className="flex flex-1 flex-col rounded-3xl border border-violet-200/70 bg-gradient-to-br from-[#F5F3FF] to-[#EDE9FE] p-4"
+      className="flex flex-1 flex-col rounded-3xl border border-black/12 bg-white p-4"
     >
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-violet-800">
-        02 <span aria-hidden="true" className="mx-1 text-violet-300">/</span> Publisher Script Studio
+      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ra-ink)]">
+        02 <span aria-hidden="true" className="mx-1 text-black/45">/</span> Publisher Script Studio
       </p>
       <motion.div
         variants={rise}
-        className="mt-3 rounded-xl border border-white/80 bg-white/80 p-3 shadow-sm"
+        className="mt-3 rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
       >
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="size-1.5 rounded-full bg-rose-300" />
-          <span className="size-1.5 rounded-full bg-amber-300" />
-          <span className="size-1.5 rounded-full bg-emerald-300" />
+          <span className="size-1.5 rounded-full bg-black/45" />
+          <span className="size-1.5 rounded-full bg-black/20" />
+          <span className="size-1.5 rounded-full bg-black/8" />
         </div>
-        <p className="mt-2 font-mono text-[10px] leading-4 text-violet-950">
-          <span className="text-violet-500">&lt;script</span> src=
-          <span className="text-emerald-700">&quot;/publisher.js&quot;</span>
+        <p className="mt-2 font-mono text-[10px] leading-4 text-[var(--ra-ink)]">
+          <span className="text-black/60">&lt;script</span> src=
+          <span className="text-[var(--ra-ink)]">&quot;/publisher.js&quot;</span>
           <br />
-          <span className="text-violet-500">&gt;&lt;/script&gt;</span>
+          <span className="text-black/60">&gt;&lt;/script&gt;</span>
           <span
             aria-hidden="true"
-            className="ml-0.5 inline-block h-2.5 w-px translate-y-0.5 animate-pulse bg-violet-500"
+            className="ml-0.5 inline-block h-2.5 w-px translate-y-0.5 animate-pulse bg-black"
           />
         </p>
       </motion.div>
@@ -443,7 +443,7 @@ function PublisherStudioCard() {
       </p>
       <Link
         href="/publisher/placements"
-        className="group mt-auto inline-flex w-fit items-center gap-2 pt-2 text-sm font-semibold text-violet-900 hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
+        className="group mt-auto inline-flex w-fit items-center gap-2 pt-2 text-sm font-semibold text-[var(--ra-ink)] hover:text-[var(--ra-ink-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
       >
         Open script studio
         <ArrowRight
@@ -464,14 +464,14 @@ function PreFlightCard() {
   return (
     <motion.article
       {...cardMotion(card, 4)}
-      className="flex flex-1 flex-col rounded-3xl border border-emerald-200/70 bg-gradient-to-br from-[#ECFDF5] to-[#D1FAE5] p-4"
+      className="flex flex-1 flex-col rounded-3xl border border-black/12 bg-white p-4"
     >
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-900">
-        03 <span aria-hidden="true" className="mx-1 text-emerald-400">/</span> Pre-Flight Ad Tester
+      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ra-ink)]">
+        03 <span aria-hidden="true" className="mx-1 text-black/45">/</span> Pre-Flight Ad Tester
       </p>
-      <div className="mt-3 rounded-xl border border-white/80 bg-white/80 p-3 shadow-sm">
+      <div className="mt-3 rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
         <div className="flex items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-lg bg-emerald-100 text-emerald-800">
+          <span className="grid size-8 place-items-center rounded-lg bg-black text-white">
             <ShieldCheck size={17} aria-hidden="true" />
           </span>
           <div>
@@ -484,11 +484,11 @@ function PreFlightCard() {
             <motion.li
               key={label}
               variants={rise}
-              className="flex items-center gap-2 text-xs font-medium text-emerald-800"
+              className="flex items-center gap-2 text-xs font-medium text-[var(--ra-ink)]"
             >
               <motion.span
                 variants={pop}
-                className="grid size-4 place-items-center rounded-full bg-emerald-600 text-white"
+                className="grid size-4 place-items-center rounded-full bg-black text-white"
               >
                 <Check size={10} strokeWidth={3} aria-hidden="true" />
               </motion.span>
@@ -502,7 +502,7 @@ function PreFlightCard() {
       </p>
       <Link
         href="/ad-tester"
-        className="group mt-auto inline-flex w-fit items-center gap-2 pt-2 text-sm font-semibold text-emerald-900 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+        className="group mt-auto inline-flex w-fit items-center gap-2 pt-2 text-sm font-semibold text-[var(--ra-ink)] hover:text-[var(--ra-ink-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
       >
         Test an ad
         <ArrowRight

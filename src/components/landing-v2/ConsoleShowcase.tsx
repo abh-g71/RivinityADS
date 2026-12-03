@@ -59,7 +59,7 @@ function WorkflowAccordion() {
     <div
       ref={reveal}
       aria-label={consoleShowcaseContent.accordionLabel}
-      className="divide-y divide-black/10"
+      className="divide-y divide-black/8"
     >
       {consoleShowcaseContent.workflow.map((item, index) => {
         const expanded = openIndex === index
@@ -79,7 +79,7 @@ function WorkflowAccordion() {
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(expanded ? -1 : index)}
                 onKeyDown={(event) => handleKeyDown(event, index)}
-                className="flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left text-base font-semibold text-[var(--ra-ink)] transition-colors hover:text-[var(--ra-violet)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
+                className="flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left text-base font-semibold text-[var(--ra-ink)] transition-colors hover:text-[var(--ra-ink-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
               >
                 <span className="flex items-center gap-3">
                   <span className={`text-xs font-semibold tabular-nums ${expanded ? 'text-[var(--ra-violet)]' : 'text-[var(--ra-ink-secondary)]'}`}>
@@ -126,24 +126,18 @@ function ForecastChart({ regionIndex }: { regionIndex: number }) {
       aria-label={`${consoleShowcaseContent.forecastSeriesLabel} — ${region.name}`}
       className="mt-4 h-48 w-full overflow-visible"
     >
-      <defs>
-        <linearGradient id="forecast-area" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#7C3AED" stopOpacity="0" />
-        </linearGradient>
-      </defs>
       {[48, 96, 144, 192].map((y) => (
-        <line key={y} x1="12" x2="508" y1={y} y2={y} stroke="#E5E7EB" strokeDasharray="3 5" />
+        <line key={y} x1="12" x2="508" y1={y} y2={y} stroke="rgba(0,0,0,0.12)" strokeDasharray="3 5" />
       ))}
       <path
         d={`${smoothPath(region.impressions)} L 508 192 L 12 192 Z`}
-        fill="url(#forecast-area)"
+        fill="none"
         transform="translate(0 6)"
       />
       <path
         d={smoothPath(region.impressions)}
         fill="none"
-        stroke="#7C3AED"
+        stroke="#000000"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -152,7 +146,7 @@ function ForecastChart({ regionIndex }: { regionIndex: number }) {
       <path
         d={smoothPath(region.ecpmTrend)}
         fill="none"
-        stroke="#10B981"
+        stroke="rgba(0,0,0,0.45)"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -164,7 +158,7 @@ function ForecastChart({ regionIndex }: { regionIndex: number }) {
           key={time}
           x={12 + (index * 496) / (consoleShowcaseContent.chartTimes.length - 1)}
           y="207"
-          fill="#6B7280"
+          fill="rgba(0,0,0,0.60)"
           fontSize="10"
           textAnchor="middle"
         >
@@ -193,7 +187,7 @@ function ForecastCard() {
   return (
     <article
       ref={reveal}
-      className="rounded-[1.75rem] border border-black/10 bg-white p-5 shadow-[0_16px_45px_rgba(17,24,39,0.06)] sm:p-6"
+      className="rounded-[1.75rem] border border-black/8 bg-white p-5 shadow-[0_16px_45px_rgba(0,0,0,0.08)] sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -215,7 +209,7 @@ function ForecastCard() {
               type="button"
               aria-pressed={regionIndex === index}
               onClick={() => setRegionIndex(index)}
-              className={`rounded-full px-2.5 py-1.5 text-[10px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] sm:px-3 sm:text-xs ${
+              className={`rounded-full border border-black px-2.5 py-1.5 text-[10px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] sm:px-3 sm:text-xs ${
                 regionIndex === index
                   ? 'bg-[var(--ra-dark)] text-white'
                   : 'text-[var(--ra-ink-secondary)] hover:text-[var(--ra-ink)]'
@@ -230,16 +224,16 @@ function ForecastCard() {
       <ForecastChart regionIndex={regionIndex} />
       <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-[var(--ra-ink-secondary)]">
         <span className="inline-flex items-center gap-2">
-          <span className="size-2 rounded-full bg-violet-600" aria-hidden="true" />
+          <span className="size-2 rounded-full bg-black" aria-hidden="true" />
           {consoleShowcaseContent.impressionsSeriesLabel}
         </span>
         <span className="inline-flex items-center gap-2">
-          <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
+          <span className="size-2 rounded-full bg-black/45" aria-hidden="true" />
           {consoleShowcaseContent.ecpmSeriesLabel}
         </span>
       </div>
 
-      <div className="mt-5 grid gap-3 border-t border-black/10 pt-4 sm:grid-cols-2">
+      <div className="mt-5 grid gap-3 border-t border-black/8 pt-4 sm:grid-cols-2">
         <div>
           <p className="text-xs text-[var(--ra-ink-secondary)]">{consoleShowcaseContent.blendedEcpmLabel}</p>
           <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-[var(--ra-ink)]">
@@ -260,16 +254,16 @@ function ForecastCard() {
           <button
             type="button"
             onClick={copyEmbed}
-            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 text-xs font-semibold text-[var(--ra-ink)] transition-colors hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-black bg-white px-3 text-xs font-semibold text-[var(--ra-ink)] transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
           >
             {copyStatus === 'copied' ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
             {copyStatus === 'copied' ? consoleShowcaseContent.embedCopiedLabel : consoleShowcaseContent.embedCopyLabel}
           </button>
         </div>
-        <pre className="overflow-x-auto whitespace-pre-wrap break-all rounded-xl border border-black/5 bg-white px-3 py-2.5 text-[10px] leading-5 text-[var(--ra-ink-secondary)]">
+        <pre className="overflow-x-auto whitespace-pre-wrap break-all rounded-xl border border-black/8 bg-white px-3 py-2.5 text-[10px] leading-5 text-[var(--ra-ink-secondary)]">
           <code>{consoleShowcaseContent.embedSnippet}</code>
         </pre>
-        <p aria-live="polite" role="status" className={`mt-2 min-h-4 text-xs ${copyStatus === 'error' ? 'text-red-700' : 'text-emerald-800'}`}>
+        <p aria-live="polite" role="status" className="mt-2 min-h-4 text-xs text-[var(--ra-ink)]">
           {copyStatus === 'copied'
             ? consoleShowcaseContent.embedCopyAnnouncement
             : copyStatus === 'error'

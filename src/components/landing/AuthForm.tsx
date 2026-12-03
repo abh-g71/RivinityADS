@@ -98,25 +98,25 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
 
   if (complete) {
     return (
-      <Card className="!rounded-2xl !border-black/10 !bg-white !shadow-[0_16px_40px_-16px_rgba(9,9,11,0.12)] p-8">
-        <p className="text-sm font-semibold text-foreground">{isForgot ? 'Recovery request complete' : 'Password reset preview'}</p>
-        <h1 className="mt-2 text-2xl font-bold text-foreground">{isForgot ? 'Check your inbox' : 'You’re all set'}</h1>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">
+      <Card className="!rounded-2xl !border-black/8 !bg-white !shadow-[0_16px_40px_-16px_rgba(0,0,0,0.12)] p-8">
+        <p className="text-sm font-semibold text-[var(--ra-ink)]">{isForgot ? 'Recovery request complete' : 'Password reset preview'}</p>
+        <h1 className="mt-2 text-2xl font-bold text-[var(--ra-ink)]">{isForgot ? 'Check your inbox' : 'You’re all set'}</h1>
+        <p className="mt-3 text-sm leading-6 text-[var(--ra-ink-secondary)]">
           {isForgot
             ? 'In a full product, recovery instructions would be sent to this address. No email is sent in this preview.'
             : 'This confirmation is simulated. No account password was changed on a server.'}
         </p>
-        <Link href="/login" className="mt-6 inline-flex font-semibold text-foreground hover:underline">Return to sign in</Link>
-        {isForgot && <p className="mt-4 text-sm text-muted-foreground">Continue with the <Link href="/reset-password" className="font-semibold text-foreground hover:underline">password reset preview</Link>.</p>}
+        <Link href="/login" className="mt-6 inline-flex font-semibold text-[var(--ra-ink)] hover:underline">Return to sign in</Link>
+        {isForgot && <p className="mt-4 text-sm text-[var(--ra-ink-secondary)]">Continue with the <Link href="/reset-password" className="font-semibold text-[var(--ra-ink)] hover:underline">password reset preview</Link>.</p>}
       </Card>
     )
   }
 
   return (
-    <Card className="!rounded-2xl !border-black/10 !bg-white !shadow-[0_16px_40px_-16px_rgba(9,9,11,0.12)] p-8">
-      <p className="text-sm font-semibold text-foreground">RivinityADS</p>
-      <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">{heading}</h1>
-      {!isLogin && <p className="mt-2 text-sm leading-6 text-muted-foreground">
+    <Card className="!rounded-2xl !border-black/8 !bg-white !shadow-[0_16px_40px_-16px_rgba(0,0,0,0.12)] p-8">
+      <p className="text-sm font-semibold text-[var(--ra-ink)]">RivinityADS</p>
+      <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--ra-ink)]">{heading}</h1>
+      {!isLogin && <p className="mt-2 text-sm leading-6 text-[var(--ra-ink-secondary)]">
         {isSignup
           ? 'Choose a workspace to explore. No account is created.'
           : isForgot
@@ -132,6 +132,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
             name="name"
             autoComplete="name"
             errorTextClassName="text-sm"
+            className="!border-black/8"
             value={name}
             onBlur={() => markTouched('name')}
             onChange={(event) => setName(event.target.value)}
@@ -146,6 +147,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
           type="email"
           autoComplete="email"
           errorTextClassName="text-sm"
+          className="!border-black/8"
           value={email}
           onBlur={() => markTouched('email')}
           onChange={(event) => setEmail(event.target.value)}
@@ -166,13 +168,13 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
                 onBlur={() => markTouched('password')}
                 onChange={(event) => setPassword(event.target.value)}
                 error={fieldError('password')}
-                className="pr-12"
+                className="!border-black/8 pr-12"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((visible) => !visible)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-2 top-8 rounded-lg p-2 text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="absolute right-2 top-8 rounded-lg p-2 text-[var(--ra-ink-secondary)] hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink)]"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
               </button>
@@ -181,15 +183,15 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
             {(isSignup || isReset) && (
               <div className="mt-3" aria-live="polite">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-medium text-foreground">Password strength</span>
-                  <span className="text-muted-foreground">{['Add a password', 'Weak', 'Fair', 'Good', 'Strong'][getPasswordStrength(password)]}</span>
+                  <span className="font-medium text-[var(--ra-ink)]">Password strength</span>
+                  <span className="text-[var(--ra-ink-secondary)]">{['Add a password', 'Weak', 'Fair', 'Good', 'Strong'][getPasswordStrength(password)]}</span>
                 </div>
                 <div className="mt-2 grid grid-cols-4 gap-1" aria-hidden="true">
                   {[0, 1, 2, 3].map((level) => (
-                    <span key={level} className={`h-1.5 rounded-full ${getPasswordStrength(password) > level ? 'bg-primary' : 'bg-border'}`} />
+                    <span key={level} className={`h-1.5 rounded-full ${getPasswordStrength(password) > level ? 'bg-black' : 'bg-black/12'}`} />
                   ))}
                 </div>
-                <p className="mt-1 text-sm text-muted-foreground">Use 8+ characters with a mix of letters, numbers, and symbols.</p>
+                <p className="mt-1 text-sm text-[var(--ra-ink-secondary)]">Use 8+ characters with a mix of letters, numbers, and symbols.</p>
               </div>
             )}
           </div>
@@ -208,13 +210,13 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
               onBlur={() => markTouched('confirmPassword')}
               onChange={(event) => setConfirmPassword(event.target.value)}
               error={fieldError('confirmPassword')}
-              className="pr-12"
+              className="!border-black/8 pr-12"
             />
             <button
               type="button"
               onClick={() => setShowConfirmPassword((visible) => !visible)}
               aria-label={showConfirmPassword ? 'Hide confirmation password' : 'Show confirmation password'}
-              className="absolute right-2 top-8 rounded-lg p-2 text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="absolute right-2 top-8 rounded-lg p-2 text-[var(--ra-ink-secondary)] hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink)]"
             >
               {showConfirmPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
             </button>
@@ -223,7 +225,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
 
         {(isSignup || isLogin) && (
           <fieldset>
-            <legend className="mb-2 text-sm font-medium text-foreground">{isSignup ? 'Choose your workspace' : 'Continue as'}</legend>
+            <legend className="mb-2 text-sm font-medium text-[var(--ra-ink)]">{isSignup ? 'Choose your workspace' : 'Continue as'}</legend>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {(isLogin ? loginRoles : signupRoles).map((option) => (
                 <label key={option.id} className="cursor-pointer">
@@ -237,38 +239,38 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
                     onChange={() => setRole(option.id)}
                     aria-describedby={fieldError('role') ? 'auth-role-error' : undefined}
                   />
-                  <span className={`block h-full rounded-md border p-3 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-ring ${role === option.id ? 'border-primary bg-secondary' : 'border-border hover:border-accent'}`}>
-                    <span className="block text-sm font-semibold capitalize text-foreground">{option.title}</span>
-                    <span className="mt-1 block text-sm leading-5 text-muted-foreground">{option.description}</span>
+                  <span className={`block h-full rounded-md border p-3 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--ra-ink)] ${role === option.id ? 'border-black bg-black/8' : 'border-black/12 hover:border-black'}`}>
+                    <span className="block text-sm font-semibold capitalize text-[var(--ra-ink)]">{option.title}</span>
+                    <span className="mt-1 block text-sm leading-5 text-[var(--ra-ink-secondary)]">{option.description}</span>
                   </span>
                 </label>
               ))}
             </div>
-            {fieldError('role') && <p id="auth-role-error" className="mt-1 text-sm text-danger-600">{fieldError('role')}</p>}
+            {fieldError('role') && <p id="auth-role-error" className="mt-1 text-sm text-[var(--ra-ink)]">{fieldError('role')}</p>}
           </fieldset>
         )}
 
         {isLogin && (
           <div className="flex justify-end">
-            <Link href="/forgot-password" className="text-sm font-medium text-foreground hover:underline">Forgot password?</Link>
+            <Link href="/forgot-password" className="text-sm font-medium text-[var(--ra-ink)] hover:underline">Forgot password?</Link>
           </div>
         )}
 
-        <Button type="submit" className="!w-full !rounded-[12px] !bg-[#09090B] !text-white hover:!bg-zinc-800" disabled={loading} aria-busy={loading}>
+        <Button type="submit" className="!w-full !rounded-full !bg-black !text-white hover:!bg-black disabled:!opacity-100" disabled={loading} aria-busy={loading}>
           {loading ? 'Please wait…' : isSignup ? 'Create account' : isLogin ? 'Continue to workspace' : isForgot ? 'Preview recovery' : 'Save new password'}
         </Button>
 
         {(isForgot || isReset) && (
-          <p className="text-center text-sm text-muted-foreground">
-            Remember your password? <Link href="/login" className="font-semibold text-foreground hover:underline">Sign in</Link>
+          <p className="text-center text-sm text-[var(--ra-ink-secondary)]">
+            Remember your password? <Link href="/login" className="font-semibold text-[var(--ra-ink)] hover:underline">Sign in</Link>
           </p>
         )}
       </form>
 
       {(isLogin || isSignup) && (
-        <p className="mt-5 text-center text-sm text-muted-foreground">
+        <p className="mt-5 text-center text-sm text-[var(--ra-ink-secondary)]">
           {isSignup ? 'Already have an account?' : 'New to RivinityADS?'}{' '}
-          <Link href={isSignup ? '/login' : '/signup'} className="font-semibold text-foreground hover:underline">
+          <Link href={isSignup ? '/login' : '/signup'} className="font-semibold text-[var(--ra-ink)] hover:underline">
             {isSignup ? 'Sign in' : 'Create an account'}
           </Link>
         </p>

@@ -9,7 +9,7 @@ export function HeroContent() {
     <section
       id="overview"
       aria-labelledby="hero-title"
-      className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-8 lg:pb-24 lg:pt-20"
+      className="mx-auto flex min-h-svh max-w-7xl flex-col items-center justify-start gap-12 px-4 pb-16 pt-24 sm:px-6 sm:pb-20 lg:flex-row lg:justify-between lg:gap-16 lg:px-8 lg:pb-24"
     >
       <div className="max-w-2xl">
         <h1
@@ -17,7 +17,7 @@ export function HeroContent() {
           className="mt-0 max-w-2xl text-[clamp(3rem,4.8vw,4rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--ra-ink)]"
         >
           Reach the right people.
-          <span className="block bg-gradient-to-r from-[#7C3AED] to-[#9333EA] bg-clip-text text-transparent">
+          <span className="block text-[var(--ra-ink-secondary)]">
             Anywhere.
           </span>
         </h1>
@@ -27,15 +27,15 @@ export function HeroContent() {
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
             href="/campaigns/new"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#38BDF8] px-6 text-sm font-bold text-slate-900 transition-transform hover:-translate-y-0.5 hover:bg-[#0EA5E9] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-black px-6 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
           >
             Explore platform <ArrowRight size={17} aria-hidden="true" />
           </Link>
           <Link
             href="/#how-it-works"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full px-4 text-sm font-semibold text-[var(--ra-ink)] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-black bg-white px-4 text-sm font-semibold text-[var(--ra-ink)] transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
           >
-            <span className="grid size-8 place-items-center rounded-full border border-black/10 bg-white">
+            <span className="grid size-8 place-items-center rounded-full border border-black/8 bg-white">
               <Play size={13} fill="currentColor" aria-hidden="true" />
             </span>
             See how it works

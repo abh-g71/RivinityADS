@@ -25,7 +25,7 @@ export function Footer() {
                 aria-label={column.heading}
                 className="min-w-0 text-sm"
               >
-                <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--ra-violet)]">
+                <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--ra-ink)]">
                   {column.heading}
                 </h2>
                 <ul className="grid justify-items-start gap-4 sm:gap-5">
@@ -35,7 +35,7 @@ export function Footer() {
                         href={item.href}
                         className={
                           item.label === 'Get started'
-                            ? 'inline-flex min-h-11 items-center justify-center rounded-full bg-[#38BDF8] px-5 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-[#0EA5E9] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ra-bg)]'
+                            ? 'inline-flex min-h-11 items-center justify-center rounded-full bg-black px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ra-bg)]'
                             : 'relative inline-flex rounded-sm text-[var(--ra-ink-secondary)] transition-colors hover:text-[var(--ra-ink)] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 motion-reduce:after:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ra-bg)]'
                         }
                       >
@@ -48,7 +48,7 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <div className="flex flex-col gap-1 border-t border-black/10 pt-4 text-xs text-[var(--ra-ink-secondary)] sm:flex-row sm:items-center sm:justify-between sm:text-sm">
+        <div className="flex flex-col gap-1 border-t border-black/8 pt-4 text-xs text-[var(--ra-ink-secondary)] sm:flex-row sm:items-center sm:justify-between sm:text-sm">
           <span>{landingFooter.copyright}</span>
           <span>{landingFooter.note}</span>
         </div>

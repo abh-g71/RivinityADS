@@ -73,10 +73,10 @@ export const exchangeArchitectureContent = {
   ],
   publisherSlotsTitle: 'Verified Publisher Slots',
   publisherSlots: [
-    { domain: 'dailynews.com', status: '● Live', tone: 'mint' },
-    { domain: 'techworld.io', status: '✓ Approved', tone: 'mint' },
-    { domain: 'finstack.co', status: '◐ Pending QA', tone: 'violet' },
-    { domain: 'metropulse.net', status: '● Serving', tone: 'mint' },
+    { domain: 'dailynews.com', status: '● Live', tone: 'black' },
+    { domain: 'techworld.io', status: '✓ Approved', tone: 'black' },
+    { domain: 'finstack.co', status: '◐ Pending QA', tone: 'black' },
+    { domain: 'metropulse.net', status: '● Serving', tone: 'black' },
   ],
 } as const
 

@@ -47,11 +47,11 @@ function WalletArt({ active, reduce }: { active: boolean; reduce: boolean }) {
   return (
     <div className="flex h-full flex-col justify-between rounded-2xl bg-[var(--ra-dark)] p-3 text-white">
       <div className="flex items-center justify-between">
-        <span className="text-[10px] font-medium text-white/60">Balance</span>
+        <span className="text-[10px] font-medium text-white">Balance</span>
         <motion.span
           animate={{ scale: active ? 1 : 0, opacity: active ? 1 : 0 }}
           transition={{ type: 'spring', stiffness: 400, damping: 18, delay: active && !reduce ? 0.5 : 0 }}
-          className="grid size-4 place-items-center rounded-full bg-emerald-400 text-slate-900"
+          className="grid size-4 place-items-center rounded-full bg-white text-black"
         >
           <Check size={10} strokeWidth={3} aria-hidden="true" />
         </motion.span>
@@ -63,7 +63,7 @@ function WalletArt({ active, reduce }: { active: boolean; reduce: boolean }) {
             key={method}
             animate={{ opacity: active ? 1 : 0.4, y: active ? 0 : 3 }}
             transition={{ duration: 0.35, delay: active && !reduce ? i * 0.16 : 0 }}
-            className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-medium"
+            className="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-black"
           >
             {method}
           </motion.span>
@@ -76,11 +76,11 @@ function WalletArt({ active, reduce }: { active: boolean; reduce: boolean }) {
 function MapArt({ active, cityIndex, reduce }: { active: boolean; cityIndex: number; reduce: boolean }) {
   const city = CITIES[cityIndex]
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-black/10 bg-slate-50 p-2">
+    <div className="flex h-full flex-col justify-between rounded-2xl border border-black/8 bg-white p-2">
       <div className="relative aspect-[16/9] w-full">
         <svg viewBox={`0 0 ${COLS * 10} ${ROWS * 10}`} aria-hidden="true" className="absolute inset-0 size-full">
           {DOTS.map(({ c, r }) => (
-            <circle key={`${c}-${r}`} cx={c * 10 + 5} cy={r * 10 + 5} r={2} className="fill-slate-300" />
+            <circle key={`${c}-${r}`} cx={c * 10 + 5} cy={r * 10 + 5} r={2} className="fill-black/12" />
           ))}
         </svg>
         {CITIES.map((item, i) => {
@@ -97,12 +97,12 @@ function MapArt({ active, cityIndex, reduce }: { active: boolean; cityIndex: num
                   initial={{ scale: 1, opacity: 0.5 }}
                   animate={{ scale: 4.5, opacity: 0 }}
                   transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }}
-                  className="col-start-1 row-start-1 size-2.5 rounded-full bg-[var(--ra-violet)]"
+                  className="col-start-1 row-start-1 size-2.5 rounded-full bg-transparent"
                 />
               )}
               <span
                 className={`col-start-1 row-start-1 block rounded-full transition-all duration-300 ${
-                  isTarget ? 'size-2.5 bg-[var(--ra-violet)]' : 'size-1.5 bg-slate-400'
+                  isTarget ? 'size-2.5 bg-black' : 'size-1.5 bg-black/45'
                 }`}
               />
               {isTarget && (
@@ -123,13 +123,13 @@ function MapArt({ active, cityIndex, reduce }: { active: boolean; cityIndex: num
 
 function PublisherArt({ active, reduce }: { active: boolean; reduce: boolean }) {
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-black/10 bg-white p-2.5">
+    <div className="flex h-full flex-col rounded-2xl border border-black/8 bg-white p-2.5">
       <div aria-hidden="true" className="space-y-1">
-        <div className="h-2 w-2/3 rounded bg-slate-300" />
-        <div className="h-1.5 w-full rounded bg-slate-200" />
+        <div className="h-2 w-2/3 rounded bg-black/12" />
+        <div className="h-1.5 w-full rounded bg-black/8" />
       </div>
-      <div className="relative mt-2 flex-1 overflow-hidden rounded-lg border border-dashed border-slate-300">
-        <span className="absolute inset-0 grid place-items-center text-[9px] text-slate-400">Ad slot</span>
+      <div className="relative mt-2 flex-1 overflow-hidden rounded-lg border border-dashed border-black/20">
+        <span className="absolute inset-0 grid place-items-center text-[9px] text-black/45">Ad slot</span>
         <motion.div
           animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 0.96 }}
           transition={{ duration: 0.4, delay: active && !reduce ? 0.2 : 0 }}
@@ -145,7 +145,7 @@ function PublisherArt({ active, reduce }: { active: boolean; reduce: boolean }) 
       <motion.p
         animate={{ opacity: active ? 1 : 0.4 }}
         transition={{ duration: 0.3, delay: active && !reduce ? 0.6 : 0 }}
-        className="mt-2 rounded-full bg-[var(--ra-mint)]/50 px-2 py-1 text-center text-[10px] font-semibold text-[var(--ra-ink)]"
+        className="mt-2 rounded-full bg-black/8 px-2 py-1 text-center text-[10px] font-semibold text-[var(--ra-ink)]"
       >
         ₹120 per 1,000 views
       </motion.p>
@@ -158,15 +158,15 @@ function PublisherArt({ active, reduce }: { active: boolean; reduce: boolean }) 
 function Connector({ fire, runKey }: { fire: boolean; runKey: string }) {
   return (
     <div aria-hidden="true" className="relative hidden w-10 items-center @md:flex">
-      <div className="h-px w-full bg-slate-300" />
-      <ChevronRight size={12} className="absolute -right-1 text-slate-400" />
+      <div className="h-px w-full bg-black/12" />
+      <ChevronRight size={12} className="absolute -right-1 text-black/45" />
       {fire && (
         <motion.span
           key={runKey}
           initial={{ left: '0%', opacity: 0 }}
           animate={{ left: '100%', opacity: [0, 1, 1, 0] }}
           transition={{ duration: 0.9, ease: 'easeInOut' }}
-          className="absolute top-1/2 grid size-4 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-amber-400 text-[8px] font-bold text-slate-900 shadow"
+          className="absolute top-1/2 grid size-4 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black text-[8px] font-bold text-white shadow-[0_1px_3px_rgba(0,0,0,0.12)]"
         >
           ₹
         </motion.span>
@@ -193,14 +193,14 @@ function NodeButton({
       aria-label={`Step ${index + 1}: ${STEPS[index].label}`}
       onClick={() => onSelect(index)}
       className={`flex flex-col rounded-2xl p-1.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] ${
-        active ? 'bg-violet-50 ring-1 ring-violet-200' : 'hover:bg-slate-50'
+        active ? 'bg-black/8 ring-1 ring-black/20' : 'hover:bg-black/8'
       }`}
     >
       <div className="h-40 w-full @md:h-44">{children}</div>
       <span className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--ra-ink)]">
         <span
           className={`grid size-4 place-items-center rounded-full text-[10px] font-bold ${
-            active ? 'bg-[var(--ra-ink)] text-white' : 'bg-slate-200 text-slate-600'
+            active ? 'bg-black text-white' : 'bg-black/12 text-black/60'
           }`}
         >
           {index + 1}
@@ -242,7 +242,7 @@ export function HeroComposer() {
       initial={reduce ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="@container mx-auto w-full max-w-[600px] rounded-3xl border border-black/10 bg-white p-4 shadow-[0_16px_45px_rgba(17,24,39,0.08)] sm:p-5"
+      className="@container mx-auto w-full max-w-[600px] rounded-3xl border border-black/8 bg-white p-4 shadow-[0_16px_45px_rgba(0,0,0,0.08)] sm:p-5"
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold text-[var(--ra-ink)]">From wallet to publisher</h2>
@@ -251,7 +251,7 @@ export function HeroComposer() {
             type="button"
             onClick={() => setPlaying((value) => !value)}
             aria-label={playing ? 'Pause animation' : 'Play animation'}
-            className="grid size-7 place-items-center rounded-full border border-black/10 text-[var(--ra-ink-secondary)] transition-colors hover:bg-slate-50 hover:text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
+            className="grid size-7 place-items-center rounded-full border border-black/8 text-[var(--ra-ink-secondary)] transition-colors hover:bg-black/8 hover:text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
           >
             {playing ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
           </button>
@@ -274,7 +274,7 @@ export function HeroComposer() {
 
       <div aria-hidden="true" className="mt-4 flex gap-1.5">
         {STEPS.map((item, i) => (
-          <span key={item.label} className="h-1 flex-1 overflow-hidden rounded-full bg-slate-200">
+          <span key={item.label} className="h-1 flex-1 overflow-hidden rounded-full bg-black/12">
             {i < step || (!auto && i === step) ? (
               <span className="block h-full w-full bg-[var(--ra-violet)]" />
             ) : i === step ? (
