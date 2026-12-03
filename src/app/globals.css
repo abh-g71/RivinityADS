@@ -188,6 +188,9 @@ body {
   --ra-mint: #000000;
   --ra-violet: #000000;
   --ra-dark: #000000;
+  --ra-green: #16A34A;
+  --ra-green-on-dark: #4ADE80;
+  --ra-orange: #EA580C;
   --ra-body-font: var(--font-ra-inter), sans-serif;
   --ra-heading-font: var(--font-ra-jakarta), sans-serif;
   min-height: 100vh;
@@ -205,6 +208,9 @@ body {
   --ra-mint: #000000;
   --ra-violet: #000000;
   --ra-dark: #000000;
+  --ra-green: #16A34A;
+  --ra-green-on-dark: #4ADE80;
+  --ra-orange: #EA580C;
   --ra-cta: #000000;
   --ra-cta-hover: #000000;
   background-color: #FFFFFF;

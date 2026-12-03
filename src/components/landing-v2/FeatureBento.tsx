@@ -144,7 +144,7 @@ function MarketMap({ selected }: { selected: number }) {
             r={active ? 2.7 : 2}
             style={active ? { animationDelay: `${(col % 6) * 140}ms` } : undefined}
             className={`transition-all duration-500 ${
-              active ? 'fill-black' : 'fill-black/12'
+              active ? 'fill-[var(--ra-green)]' : 'fill-black/12'
             }`}
           />
         )
@@ -238,7 +238,7 @@ function WorkspaceCard() {
           variants={draw}
           d="M0 90 C 40 80, 60 40, 100 55 S 170 20, 210 30 S 270 0, 320 10"
           fill="none"
-          stroke="#FFFFFF"
+          stroke="var(--ra-green-on-dark)"
           strokeWidth="2"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
@@ -253,7 +253,7 @@ function WorkspaceCard() {
           <motion.span
             key={word.text}
             variants={rise}
-            className={`inline-block ${word.accent ? 'text-[var(--ra-mint)]' : ''}`}
+            className={`inline-block ${word.accent ? 'text-[var(--ra-green-on-dark)]' : ''}`}
           >
             {word.text}
             {'\u00A0'}
@@ -297,14 +297,14 @@ function EstimatorCard({ cpm }: { cpm: number }) {
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ra-violet)]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ra-green)]">
             Campaign estimator
           </p>
           <h2 id="estimator-title" className="mt-1 text-xl font-semibold text-[var(--ra-ink)]">
             Budget &amp; Yield Estimator
           </h2>
         </div>
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-black/8 text-[var(--ra-violet)]">
+        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-black/8 text-[var(--ra-green)]">
           <MousePointer2 size={17} aria-hidden="true" />
         </span>
       </div>
@@ -368,15 +368,15 @@ function EstimatorCard({ cpm }: { cpm: number }) {
 
       {/* Decorative split bar; grows in once the card is visible. */}
       <div aria-hidden="true" className="mt-2 flex gap-1.5">
-        <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[5] rounded-full bg-[var(--ra-violet)]" />
-        <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[3] rounded-full bg-black/45" />
+        <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[5] rounded-full bg-black" />
+        <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[3] rounded-full bg-[var(--ra-green)]" />
         <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[2] rounded-full bg-black/12" />
       </div>
 
       <dl className="mt-2 divide-y divide-black/8 border-t border-black/8">
         <div className="flex items-center justify-between gap-3 py-2">
-          <dt className="flex items-center text-sm text-[var(--ra-ink-secondary)]">
-            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-[var(--ra-violet)]" />
+          <dt className="flex items-center text-sm text-[var(--ra-green)]">
+            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-black" />
             Impressions
           </dt>
           <dd className="text-sm font-semibold tabular-nums text-[var(--ra-ink)]">
@@ -385,7 +385,7 @@ function EstimatorCard({ cpm }: { cpm: number }) {
         </div>
         <div className="flex items-center justify-between gap-3 py-2">
           <dt className="flex items-center text-sm text-[var(--ra-ink-secondary)]">
-            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-black/45" />
+            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-[var(--ra-green)]" />
             Clicks
           </dt>
           <dd className="text-sm font-semibold tabular-nums text-[var(--ra-ink)]">
@@ -394,10 +394,10 @@ function EstimatorCard({ cpm }: { cpm: number }) {
         </div>
         <div className="flex items-center justify-between gap-3 py-2">
           <dt className="flex items-center text-sm text-[var(--ra-ink-secondary)]">
-            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-black/12" />
+            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-[var(--ra-green)]" />
             {PLATFORM_FEE_LABEL}
           </dt>
-          <dd className="text-sm font-semibold text-[var(--ra-ink-secondary)]">Included</dd>
+          <dd className="text-sm font-semibold text-[var(--ra-green)]">Included</dd>
         </div>
       </dl>
       <p className="mt-auto pt-2 text-[11px] leading-4 text-[var(--ra-ink-secondary)]">
@@ -471,7 +471,7 @@ function PreFlightCard() {
       </p>
       <div className="mt-3 rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
         <div className="flex items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-lg bg-black text-white">
+          <span className="grid size-8 place-items-center rounded-lg bg-[var(--ra-green)] text-white">
             <ShieldCheck size={17} aria-hidden="true" />
           </span>
           <div>
@@ -488,7 +488,7 @@ function PreFlightCard() {
             >
               <motion.span
                 variants={pop}
-                className="grid size-4 place-items-center rounded-full bg-black text-white"
+                className="grid size-4 place-items-center rounded-full bg-[var(--ra-green)] text-white"
               >
                 <Check size={10} strokeWidth={3} aria-hidden="true" />
               </motion.span>

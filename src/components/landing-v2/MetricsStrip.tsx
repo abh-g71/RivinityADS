@@ -88,7 +88,7 @@ export function MetricsStrip() {
 
       <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <span aria-hidden="true" className="mb-4 block h-0.5 w-10 bg-black" />
+          <span aria-hidden="true" className="mb-4 block h-0.5 w-10 bg-[var(--ra-green)]" />
           <p className="max-w-md text-2xl font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--ra-ink)] sm:text-3xl">
             {metricsStripContent.statement}
           </p>
@@ -115,11 +115,11 @@ function Orbit({
   const count = group.items.length
 
   return (
-    <article ref={reveal} className="ms-orbit flex flex-col items-center text-center">
+    <article ref={reveal} className="ms-orbit group flex flex-col items-center text-center">
       <div aria-hidden="true" className="relative h-[180px] w-[180px]">
         <div className="absolute left-6 top-6 h-[132px] w-[132px] rounded-full border border-dashed border-black/20" />
 
-        <p className="absolute inset-0 flex items-center justify-center text-4xl font-semibold tabular-nums text-[var(--ra-ink)]">
+        <p className="absolute inset-0 flex items-center justify-center text-4xl font-semibold tabular-nums text-[var(--ra-ink)] transition-colors group-hover:text-[var(--ra-green)]">
           {group.value}
         </p>
 

@@ -51,7 +51,7 @@ function WalletArt({ active, reduce }: { active: boolean; reduce: boolean }) {
         <motion.span
           animate={{ scale: active ? 1 : 0, opacity: active ? 1 : 0 }}
           transition={{ type: 'spring', stiffness: 400, damping: 18, delay: active && !reduce ? 0.5 : 0 }}
-          className="grid size-4 place-items-center rounded-full bg-white text-black"
+          className="grid size-4 place-items-center rounded-full bg-[var(--ra-green-on-dark)] text-black"
         >
           <Check size={10} strokeWidth={3} aria-hidden="true" />
         </motion.span>
@@ -102,7 +102,7 @@ function MapArt({ active, cityIndex, reduce }: { active: boolean; cityIndex: num
               )}
               <span
                 className={`col-start-1 row-start-1 block rounded-full transition-all duration-300 ${
-                  isTarget ? 'size-2.5 bg-black' : 'size-1.5 bg-black/45'
+                  isTarget ? 'size-2.5 bg-[var(--ra-green)]' : 'size-1.5 bg-black/45'
                 }`}
               />
               {isTarget && (
@@ -135,7 +135,7 @@ function PublisherArt({ active, reduce }: { active: boolean; reduce: boolean }) 
           transition={{ duration: 0.4, delay: active && !reduce ? 0.2 : 0 }}
           className="absolute inset-0 flex items-center gap-2 bg-white p-1.5"
         >
-          <span aria-hidden="true" className="aspect-[1.91/1] h-full shrink-0 rounded bg-[var(--ra-violet)]" />
+          <span aria-hidden="true" className="aspect-[1.91/1] h-full shrink-0 rounded bg-[var(--ra-green)]" />
           <span className="min-w-0">
             <span className="block text-[8px] text-[var(--ra-ink-secondary)]">Sponsored</span>
             <span className="block text-[10px] font-semibold leading-tight text-[var(--ra-ink)]">Your ad</span>
@@ -145,7 +145,7 @@ function PublisherArt({ active, reduce }: { active: boolean; reduce: boolean }) 
       <motion.p
         animate={{ opacity: active ? 1 : 0.4 }}
         transition={{ duration: 0.3, delay: active && !reduce ? 0.6 : 0 }}
-        className="mt-2 rounded-full bg-black/8 px-2 py-1 text-center text-[10px] font-semibold text-[var(--ra-ink)]"
+        className="mt-2 rounded-full bg-black/8 px-2 py-1 text-center text-[10px] font-semibold text-[var(--ra-green)]"
       >
         ₹120 per 1,000 views
       </motion.p>
@@ -276,14 +276,14 @@ export function HeroComposer() {
         {STEPS.map((item, i) => (
           <span key={item.label} className="h-1 flex-1 overflow-hidden rounded-full bg-black/12">
             {i < step || (!auto && i === step) ? (
-              <span className="block h-full w-full bg-[var(--ra-violet)]" />
+              <span className="block h-full w-full bg-[var(--ra-green)]" />
             ) : i === step ? (
               <motion.span
                 key={runKey}
                 initial={{ width: '0%' }}
                 animate={{ width: '100%' }}
                 transition={{ duration: STEP_MS / 1000, ease: 'linear' }}
-                className="block h-full bg-[var(--ra-violet)]"
+                className="block h-full bg-[var(--ra-green)]"
               />
             ) : null}
           </span>
