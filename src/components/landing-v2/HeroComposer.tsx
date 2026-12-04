@@ -129,7 +129,13 @@ function PublisherArt({ active, reduce }: { active: boolean; reduce: boolean }) 
         <div className="h-1.5 w-full rounded bg-black/8" />
       </div>
       <div className="relative mt-2 flex-1 overflow-hidden rounded-lg border border-dashed border-black/20">
-        <span className="absolute inset-0 grid place-items-center text-[9px] text-black/45">Ad slot</span>
+        <motion.span
+          animate={{ opacity: active ? 0 : 1 }}
+          transition={{ duration: reduce ? 0 : 0.4 }}
+          className="absolute inset-0 grid place-items-center text-[9px] text-black/45"
+        >
+          Ad slot
+        </motion.span>
         <motion.div
           animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 0.96 }}
           transition={{ duration: 0.4, delay: active && !reduce ? 0.2 : 0 }}
@@ -141,6 +147,13 @@ function PublisherArt({ active, reduce }: { active: boolean; reduce: boolean }) 
             <span className="block text-[10px] font-semibold leading-tight text-[var(--ra-ink)]">Your ad</span>
           </span>
         </motion.div>
+        <motion.img
+          src="/console-steps/ad-slot.jpg.png"
+          alt="Example ad"
+          animate={{ opacity: active ? 1 : 0 }}
+          transition={{ duration: reduce ? 0 : 0.4 }}
+          className="absolute inset-0 size-full rounded-lg object-cover object-center"
+        />
       </div>
       <motion.p
         animate={{ opacity: active ? 1 : 0.4 }}
