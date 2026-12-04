@@ -1,7 +1,12 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
-import { useScrollReveal } from '@/components/landing-v2/useScrollReveal'
+import { Pause, Play } from 'lucide-react'
+
+const STEP_DURATION = 2600
+const STEP_HEIGHTS = [40, 55, 70, 85] as const
 
 const steps = [
   {
@@ -27,75 +32,145 @@ const steps = [
 ] as const
 
 export function ProcessTimeline() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [currentStep, setCurrentStep] = useState(0)
+  const [inView, setInView] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updateMotionPreference = () => setReducedMotion(mediaQuery.matches)
+    updateMotionPreference()
+    mediaQuery.addEventListener('change', updateMotionPreference)
+    return () => mediaQuery.removeEventListener('change', updateMotionPreference)
+  }, [])
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section || reducedMotion) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.1 },
+    )
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [reducedMotion])
+
+  useEffect(() => {
+    if (!inView || paused || reducedMotion) return
+
+    const timeout = window.setTimeout(() => {
+      setCurrentStep((step) => (step + 1) % steps.length)
+    }, STEP_DURATION)
+
+    return () => window.clearTimeout(timeout)
+  }, [currentStep, inView, paused, reducedMotion])
+
   return (
     <section
+      ref={sectionRef}
       id="how-it-works"
       aria-labelledby="process-timeline-title"
-      className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+      className="flex min-h-svh items-center overflow-x-clip bg-white px-4 py-8 sm:px-6 lg:h-svh lg:min-h-0 lg:px-8"
     >
-      <div className="rounded-[32px] bg-black px-5 py-10 text-white sm:px-8 sm:py-12 lg:px-12">
+      <div className="mx-auto w-full max-w-7xl">
         <h2
           id="process-timeline-title"
-          className="mx-auto max-w-3xl text-center text-3xl font-semibold leading-tight sm:text-4xl"
+          className="mb-4 text-3xl font-medium leading-tight tracking-tight text-[var(--ra-ink)] lg:text-4xl"
         >
           From ad submission to live delivery in 4 steps.
         </h2>
 
-        <ol className="relative mt-10 grid gap-5 lg:grid-cols-4">
-          <div
-            aria-hidden="true"
-            className="absolute bottom-5 left-1/2 top-5 w-px -translate-x-1/2 bg-white lg:hidden"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute left-[12.5%] right-[12.5%] top-5 hidden h-px bg-white lg:block"
-          />
-          {steps.map((step, index) => (
-            <TimelineStep key={step.number} step={step} index={index} />
-          ))}
-        </ol>
+        <div className="lg:relative lg:h-[clamp(380px,48svh,420px)]">
+          <ol className="border-b border-black/20 lg:relative lg:h-full lg:border-0">
+            {steps.map((step, index) => {
+              const isOn = reducedMotion || index <= currentStep
+              const inactiveStroke = '1.2px rgba(0, 0, 0, 0.22)'
 
-        <div className="mt-8 text-center">
+              return (
+                <li
+                  key={step.number}
+                  style={{
+                    '--step-left': `${index * 25}%`,
+                    '--step-height': `${STEP_HEIGHTS[index]}%`,
+                  } as CSSProperties}
+                  className={`relative flex min-h-24 gap-3 border-l border-t-2 px-4 py-4 transition-colors duration-500 motion-reduce:transition-none lg:absolute lg:bottom-0 lg:left-[var(--step-left)] lg:h-[var(--step-height)] lg:w-1/4 lg:min-h-0 lg:flex-col lg:items-start lg:gap-2 lg:px-3 lg:py-2 ${
+                    isOn
+                      ? 'border-t-[var(--ra-green)] border-l-black bg-black/[0.04]'
+                      : 'border-t-black/20 border-l-black/20 bg-transparent'
+                  }`}
+                >
+                  {!reducedMotion && index === currentStep && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-2 top-4 size-3.5 rounded-full bg-[var(--ra-green)] transition-transform duration-500 motion-reduce:transition-none lg:hidden"
+                    />
+                  )}
+                  <span
+                    className={`shrink-0 text-4xl font-medium leading-none transition-colors duration-500 motion-reduce:transition-none lg:text-4xl xl:text-5xl ${
+                      isOn ? 'text-black' : 'text-transparent'
+                    }`}
+                    style={{ WebkitTextStroke: isOn ? '1.2px #000000' : inactiveStroke }}
+                  >
+                    {step.number}
+                  </span>
+                  <div className="min-w-0">
+                    <h3
+                      className={`text-sm font-medium transition-colors duration-500 motion-reduce:transition-none sm:text-base ${
+                        isOn ? 'text-black' : 'text-black/45'
+                      }`}
+                    >
+                      {step.title}
+                    </h3>
+                    <p
+                      className={`mt-1 text-[13px] leading-5 transition-colors duration-500 motion-reduce:transition-none ${
+                        isOn ? 'text-black' : 'text-black/45'
+                      }`}
+                    >
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+
+          {!reducedMotion && (
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute z-10 hidden size-3.5 rounded-full bg-[var(--ra-green)] lg:block ${
+                paused ? '' : 'transition-[left,top] duration-[800ms] ease-[cubic-bezier(0.6,0,0.3,1)]'
+              }`}
+              style={{
+                left: `${currentStep * 25}%`,
+                top: `${100 - STEP_HEIGHTS[currentStep]}%`,
+              }}
+            />
+          )}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between gap-4">
           <Link
             href="/campaigns/new"
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white bg-black px-6 text-sm font-bold text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className="inline-flex min-h-12 items-center rounded-full bg-black px-6 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
           >
             Start your first campaign →
           </Link>
+          {!reducedMotion && (
+            <button
+              type="button"
+              aria-pressed={paused}
+              aria-label={paused ? 'Play animation' : 'Pause animation'}
+              onClick={() => setPaused((value) => !value)}
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-black bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+            >
+              {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+            </button>
+          )}
         </div>
       </div>
     </section>
-  )
-}
-
-function TimelineStep({
-  step,
-  index,
-}: {
-  step: (typeof steps)[number]
-  index: number
-}) {
-  const reveal = useScrollReveal(index)
-
-  return (
-    <li className="relative flex flex-col items-center text-center">
-      <span
-        aria-hidden="true"
-        className="relative z-10 grid size-10 place-items-center rounded-full border border-white bg-black text-xs font-semibold tabular-nums text-white"
-      >
-        {step.number}
-      </span>
-      <article
-        ref={reveal}
-        className="mt-4 w-full rounded-2xl border border-white bg-black p-5"
-      >
-        <h3 className="text-lg font-semibold">
-          {step.number} {step.title}
-        </h3>
-        <p className="mt-3 text-sm leading-6 text-white">
-          {step.description}
-        </p>
-      </article>
-    </li>
   )
 }
