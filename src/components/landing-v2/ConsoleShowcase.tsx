@@ -55,14 +55,14 @@ export function ConsoleShowcase() {
         className={
           staticMode
             ? 'mx-auto max-w-7xl'
-            : 'sticky top-0 h-svh overflow-hidden bg-black px-6 text-white sm:px-10'
+            : 'sticky top-0 flex h-svh flex-col overflow-hidden bg-black px-6 pb-6 pt-[104px] text-white sm:px-10'
         }
       >
         <header
           className={
             staticMode
               ? 'mb-8 max-w-4xl'
-              : 'relative z-10 mx-auto max-w-7xl pt-24'
+              : 'relative z-10 mx-auto w-full max-w-7xl shrink-0'
           }
         >
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
@@ -70,7 +70,7 @@ export function ConsoleShowcase() {
           </p>
           <h2
             id="console-showcase-title"
-            className="mt-2 max-w-[52rem] text-[clamp(1.3rem,3.8vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-white"
+            className="mt-2 line-clamp-2 max-w-[52rem] text-[clamp(1.75rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-white max-sm:text-[clamp(1.125rem,5.5vw,1.75rem)]"
           >
             {consoleShowcaseContent.title}
           </h2>
@@ -80,7 +80,7 @@ export function ConsoleShowcase() {
           className={
             staticMode
               ? 'mx-auto max-w-7xl'
-              : 'absolute inset-x-0 bottom-16 top-[31.25%] mx-auto max-w-7xl'
+              : 'mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col'
           }
         >
           <ArcGallery
@@ -122,7 +122,7 @@ export function ConsoleShowcase() {
           className={
             staticMode
               ? 'hidden'
-              : 'pointer-events-none absolute bottom-8 left-6 right-6 z-20 mx-auto flex max-w-7xl flex-col items-start gap-2 sm:left-10 sm:right-10'
+              : 'relative z-20 mx-auto mt-3 flex w-full max-w-7xl shrink-0 flex-col items-start gap-2'
           }
         >
           <p className="text-xs font-semibold tabular-nums tracking-[0.16em] text-[var(--ra-green-on-dark)]">

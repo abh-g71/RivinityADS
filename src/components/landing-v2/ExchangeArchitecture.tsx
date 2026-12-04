@@ -452,7 +452,7 @@ export function ExchangeArchitecture() {
         </ol>
 
         <p className="mt-4 text-[11px] text-white/60">
-          Sample data. Try it: approve or reject, and a rejection needs a note, as in the admin console.
+          Try it: approve or reject, and a rejection needs a note, as in the admin console.
         </p>
       </div>
     </section>

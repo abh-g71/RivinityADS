@@ -279,6 +279,8 @@ export function ArcGallery({
 
       const resizeObserver = new ResizeObserver(() => wakeRef.current?.())
       resizeObserver.observe(stage)
+      const handleResize = () => wakeRef.current?.()
+      window.addEventListener('resize', handleResize)
       const initializedResources: WebGLResources = {
         program,
         positionBuffer,
@@ -330,10 +332,12 @@ export function ArcGallery({
         const cssCardWidth = window.innerWidth < 640
           ? window.innerWidth * 0.82
           : Math.min(window.innerWidth * 0.5, 760)
-        const cardWidth = cssCardWidth * pixelRatio
-        const panelGap = Math.max(40, window.innerWidth * 0.08) * pixelRatio
+        const panelHeight = Math.min(cssCardWidth / 1.48, Math.max(0, rect.height - 48))
+        const cardWidth = panelHeight * 1.48 * pixelRatio
+        const cardHeight = panelHeight * pixelRatio
+        const panelGap = window.innerWidth * 0.08 * pixelRatio
         const halfWidth = cardWidth / width
-        const halfHeight = (cardWidth / 1.48) / height
+        const halfHeight = cardHeight / height
         gl.uniform2f(sizeLocation, halfWidth, halfHeight)
         gl.uniform1i(imageLocation, 0)
         gl.uniform1f(splitLocation, Math.min(Math.abs(velocity) * 0.012, 0.008) * COLOR_SPLIT)
@@ -383,6 +387,7 @@ export function ArcGallery({
         window.cancelAnimationFrame(frame)
         running = false
         wakeRef.current = null
+        window.removeEventListener('resize', handleResize)
         initializedResources.resizeObserver.disconnect()
         canvas.removeEventListener('webglcontextlost', initializedResources.handleContextLost)
         initializedResources.images.forEach((image) => {
@@ -429,7 +434,10 @@ export function ArcGallery({
   } as CSSProperties
 
   return (
-    <div className={fallback ? 'relative w-full' : 'relative h-full w-full'} style={style}>
+    <div
+      className={fallback ? 'relative w-full' : 'relative flex h-full min-h-0 w-full flex-col'}
+      style={style}
+    >
       {fallback ? (
         <div className="grid gap-8 pb-8">
           {items.map((item, index) => (
@@ -457,7 +465,7 @@ export function ArcGallery({
         <>
           <div
             ref={stageRef}
-            className="absolute inset-x-0 top-0 bottom-0 touch-pan-y"
+            className="relative min-h-0 flex-1 touch-pan-y"
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
@@ -466,12 +474,12 @@ export function ArcGallery({
           >
             <canvas ref={canvasRef} className="block size-full" />
           </div>
-          <div className="pointer-events-none absolute bottom-0 left-6 right-6 z-10 flex min-h-20 items-end justify-between gap-6 sm:left-0 sm:right-0">
-            <div className="max-w-2xl">
-              <h3 className="text-xl font-semibold text-[var(--arc-accent)] sm:text-2xl">
+          <div className="relative z-10 flex shrink-0 items-end justify-between gap-4 pt-2">
+            <div className="min-w-0 flex-1">
+              <h3 className="text-lg font-semibold text-[var(--arc-accent)] sm:text-2xl">
                 {items[activeIndex]?.title}
               </h3>
-              <p className="mt-2 text-sm leading-6 text-[var(--arc-ink)] sm:text-base">
+              <p className="mt-1 line-clamp-2 max-w-[60ch] text-sm leading-5 text-[var(--arc-ink)] sm:text-base sm:leading-6">
                 {items[activeIndex]?.caption}
               </p>
             </div>
