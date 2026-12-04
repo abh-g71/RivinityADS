@@ -33,6 +33,7 @@ export function ConsoleShowcase() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle')
   const [stageSize, setStageSize] = useState({ width: 0, height: 0, viewportWidth: 0 })
+  const [compactViewport, setCompactViewport] = useState(false)
   const reduceMotion = useReducedMotion() ?? false
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -43,6 +44,14 @@ export function ConsoleShowcase() {
     damping: 28,
     bounce: 0,
   })
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-height: 699px)')
+    const update = () => setCompactViewport(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
 
   useEffect(() => {
     const stage = stageRef.current
@@ -86,83 +95,91 @@ export function ConsoleShowcase() {
   const measuredGap = gap || undefined
   const trackDistance = (steps.length - 1) * ((panelWidth || 0) + gap)
   const trackX = useTransform(trackProgress, [0, 1], [0, -trackDistance])
+  const panelPadding = compactViewport ? 'p-6' : 'p-6 sm:p-10 lg:p-12'
 
   return (
     <section
       ref={sectionRef}
       id="exchange-tools"
       aria-labelledby="console-showcase-title"
-      className={reduceMotion ? 'bg-black text-white' : 'relative h-[500svh] bg-black text-white'}
+      className={reduceMotion ? 'w-full py-16' : 'relative h-[500svh] w-full'}
     >
       {reduceMotion ? (
-        <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-[104px] sm:px-6 lg:px-8">
-          <ShowcaseHeader />
-          <div className="space-y-10">
-            {steps.map((step, index) => (
-              <article key={step.title} className="space-y-4">
-                <img
-                  src={step.image}
-                  alt=""
-                  className="mx-auto block h-auto w-full max-w-4xl rounded-[6px] border border-white/15 object-contain"
-                />
-                <div>
-                  <h3 className="text-xl font-semibold text-white">{step.title}</h3>
-                  <p className="mt-1 max-w-[60ch] text-base leading-[1.6] text-white/70 md:text-lg">{step.caption}</p>
-                </div>
-                {index === steps.length - 1 && (
-                  <CopyEmbedAction copyStatus={copyStatus} onCopy={copyEmbed} />
-                )}
-              </article>
-            ))}
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className={`w-full rounded-[32px] bg-black text-white ${panelPadding}`}>
+            <ShowcaseHeader />
+            <div className="space-y-10">
+              {steps.map((step, index) => (
+                <article key={step.title} className="space-y-4">
+                  <img
+                    src={step.image}
+                    alt=""
+                    className="mx-auto block h-auto w-full max-w-4xl rounded-[6px] border border-white/15 object-contain"
+                  />
+                  <div>
+                    <h3 className="text-xl font-semibold text-white">{step.title}</h3>
+                    <p className="mt-1 max-w-[60ch] text-base leading-[1.6] text-white/70 md:text-lg">{step.caption}</p>
+                  </div>
+                  {index === steps.length - 1 && (
+                    <CopyEmbedAction copyStatus={copyStatus} onCopy={copyEmbed} />
+                  )}
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       ) : (
-        <div className="sticky top-0 flex h-svh flex-col overflow-hidden px-4 pb-16 pt-[104px] sm:px-6 lg:px-8">
-          <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col">
-            <ShowcaseHeader />
-            <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
-              {panelWidth > 0 && (
-                <motion.div
-                  className="absolute inset-y-0 flex items-center"
-                  style={{
-                    left: `calc(50% - ${panelWidth / 2}px)`,
-                    x: trackX,
-                    gap: measuredGap,
-                  }}
-                >
-                  {steps.map((step, index) => (
-                    <ShowcasePanel
-                      key={step.title}
-                      progress={trackProgress}
-                      index={index}
-                      width={measuredPanelWidth}
-                      step={step}
-                    />
-                  ))}
-                </motion.div>
-              )}
-            </div>
-            <div className="mt-2 flex shrink-0 items-end justify-between gap-4">
-              <div className="min-w-0 flex-1">
-                <h3 className="text-base font-semibold text-white sm:text-lg">{steps[activeIndex].title}</h3>
-                <p className="line-clamp-2 max-w-[60ch] text-base leading-[1.6] text-white/70 md:text-lg">
-                  {steps[activeIndex].caption}
-                </p>
-                {activeIndex === steps.length - 1 && (
-                  <div className="mt-2">
-                    <CopyEmbedAction copyStatus={copyStatus} onCopy={copyEmbed} />
-                  </div>
+        <div className="mx-auto h-full w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="sticky top-[104px] h-[calc(100svh_-_120px)]">
+            <div className={`flex h-full w-full flex-col overflow-hidden rounded-[32px] bg-black text-white ${panelPadding}`}>
+              <ShowcaseHeader />
+              <div
+                ref={stageRef}
+                className="relative -mx-6 min-h-0 w-[calc(100%+3rem)] flex-1 sm:mx-0 sm:w-full"
+              >
+                {panelWidth > 0 && (
+                  <motion.div
+                    className="absolute inset-y-0 flex items-center"
+                    style={{
+                      left: `calc(50% - ${panelWidth / 2}px)`,
+                      x: trackX,
+                      gap: measuredGap,
+                    }}
+                  >
+                    {steps.map((step, index) => (
+                      <ShowcasePanel
+                        key={step.title}
+                        progress={trackProgress}
+                        index={index}
+                        width={measuredPanelWidth}
+                        step={step}
+                      />
+                    ))}
+                  </motion.div>
                 )}
               </div>
-              <p className="shrink-0 pb-1 text-xs font-semibold tabular-nums tracking-[0.16em] text-[var(--ra-green-on-dark)]">
-                {String(activeIndex + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
-              </p>
-            </div>
-            <div className="mt-2 h-px shrink-0 overflow-hidden bg-white/25">
-              <motion.div
-                className="h-full origin-left bg-[var(--ra-green-on-dark)]"
-                style={{ scaleX: scrollYProgress }}
-              />
+              <div className="mt-2 flex shrink-0 items-end justify-between gap-4">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-base font-semibold text-white sm:text-lg">{steps[activeIndex].title}</h3>
+                  <p className="line-clamp-2 max-w-[60ch] text-base leading-[1.6] text-white/70 md:text-lg">
+                    {steps[activeIndex].caption}
+                  </p>
+                  {activeIndex === steps.length - 1 && (
+                    <div className="mt-2">
+                      <CopyEmbedAction copyStatus={copyStatus} onCopy={copyEmbed} />
+                    </div>
+                  )}
+                </div>
+                <p className="shrink-0 pb-1 text-xs font-semibold tabular-nums tracking-[0.16em] text-[var(--ra-green-on-dark)]">
+                  {String(activeIndex + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
+                </p>
+              </div>
+              <div className="mt-2 h-px shrink-0 overflow-hidden bg-white/25">
+                <motion.div
+                  className="h-full origin-left bg-[var(--ra-green-on-dark)]"
+                  style={{ scaleX: scrollYProgress }}
+                />
+              </div>
             </div>
           </div>
         </div>

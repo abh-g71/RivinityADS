@@ -73,16 +73,16 @@ function SidePanel({
   return (
     <div className="min-w-0">
       {children}
-      <div className="my-3 border-t border-white/25" />
+      <div className="my-3 border-t border-white/25 [@media(max-height:699px)]:my-1.5" />
       <p className="landing-eyebrow text-white/60">{eyebrow}</p>
       <h4 className="mt-0 text-base font-semibold text-white">{title}</h4>
-      <ol className="mt-2 space-y-1.5">
+      <ol className="mt-2 space-y-1.5 [@media(max-height:699px)]:mt-1 [@media(max-height:699px)]:space-y-1">
         {steps.map((step, i) => (
           <li key={step.title} className="flex gap-2">
             <span className="mt-px text-[11px] font-semibold tabular-nums text-white/55">0{i + 1}</span>
             <span className="min-w-0">
               <span className="block text-[11px] font-semibold leading-4 text-white">{step.title}</span>
-              <span className="block text-[11px] leading-4 text-white/55 max-[699px]:hidden">{step.body}</span>
+              <span className="block text-[11px] leading-4 text-white/55 [@media(max-height:699px)]:hidden">{step.body}</span>
             </span>
           </li>
         ))}
@@ -147,7 +147,7 @@ function QueueItem({
       </ul>
 
       {review.decision === 'pending' && !rejecting && (
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 flex gap-2 [@media(max-height:699px)]:mt-2">
           <button
             type="button"
             onClick={onApprove}
@@ -166,7 +166,7 @@ function QueueItem({
       )}
 
       {review.decision === 'pending' && rejecting && (
-        <div className="mt-3">
+        <div className="mt-3 [@media(max-height:699px)]:mt-2">
           <label className="text-[11px] text-black/60">
             Reason for rejection (required)
             <input
@@ -198,7 +198,7 @@ function QueueItem({
       )}
 
       <p
-        className={`mt-3 inline-flex items-center gap-1.5 text-xs font-semibold ${
+        className={`mt-3 inline-flex items-center gap-1.5 text-xs font-semibold [@media(max-height:699px)]:mt-2 ${
           review.decision === 'rejected'
             ? 'rounded-full border border-black/50 px-2 py-1 text-black'
             : review.decision === 'approved'
@@ -315,8 +315,9 @@ export function ExchangeArchitecture() {
   const activeIsCampaign = currentItem === 'campaign'
 
   return (
-    <section ref={ref} aria-labelledby="exchange-title" className="min-h-svh w-full bg-black text-white">
-      <div className="mx-auto flex min-h-svh w-full max-w-7xl flex-col px-4 pb-16 pt-[104px] sm:px-6 lg:px-8">
+    <section ref={ref} aria-labelledby="exchange-title" className="w-full">
+      <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="flex w-full flex-col rounded-[32px] bg-black p-6 text-white sm:p-10 lg:h-[calc(100svh_-_128px)] lg:max-h-[calc(100svh_-_128px)] lg:p-12 [@media(max-height:699px)]:p-6">
         <header className="shrink-0">
           <h2 id="exchange-title" className="text-white">
             Organised like an exchange, not a black box.
@@ -326,7 +327,7 @@ export function ExchangeArchitecture() {
           </p>
         </header>
 
-        <div className="relative mt-10 hidden lg:block" aria-hidden="true">
+        <div className="relative mt-10 hidden lg:block [@media(max-height:699px)]:mt-6" aria-hidden="true">
           <span className="absolute inset-x-0 top-1 h-px bg-white/25" />
           <motion.span
             className="absolute left-0 top-1 h-px bg-[var(--ra-green-on-dark)]"
@@ -340,7 +341,7 @@ export function ExchangeArchitecture() {
           </div>
         </div>
 
-        <div className="mt-4 grid min-h-0 grid-cols-1 gap-7 lg:mt-2 lg:flex-1 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-[18px]">
+        <div className="mt-4 grid min-h-0 grid-cols-1 gap-7 lg:mt-2 lg:flex-1 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-[18px] [@media(max-height:699px)]:gap-4">
           <aside className="order-2 min-w-0 lg:order-1 lg:self-center">
             <SidePanel eyebrow="Advertisers" title="Publish your ads" steps={ADVERTISER_STEPS}>
               <p className="text-sm font-semibold text-white">Your campaign</p>
@@ -359,52 +360,51 @@ export function ExchangeArchitecture() {
           </aside>
 
           <div className="order-1 min-w-0 lg:order-2 lg:self-center">
-            <div className="relative isolate px-2 pb-2 pt-2">
+            <div className="relative isolate px-2 pb-2 pt-2 [@media(max-height:699px)]:p-1">
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-4 -z-10 rounded-lg bg-white/[0.18]" />
-              <div className="rounded-lg bg-white p-3 text-black">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
+              <div className="rounded-lg bg-white p-3 text-black [@media(max-height:699px)]:p-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
                     <p className="landing-eyebrow text-black/60">Rivinity · admin</p>
-                    <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
+                    <div className="flex flex-wrap items-baseline gap-x-2">
                       <h3 className="text-lg font-semibold leading-5 text-black">Admin review</h3>
                       <p className="text-xs text-black/55">Review desk</p>
                     </div>
                   </div>
-                  {!reduce && (
+                  <div className="flex shrink-0 items-center gap-1">
+                    <span className="mr-1 text-[11px] font-semibold tabular-nums text-black/60">
+                      {activeIsCampaign ? '1 of 2' : '2 of 2'}
+                    </span>
                     <button
                       type="button"
-                      onClick={toggleAuto}
-                      aria-label={auto ? 'Pause the demo' : 'Play the demo'}
-                      className="grid size-8 shrink-0 place-items-center rounded-full border border-black/50 text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+                      aria-label="Previous item"
+                      onClick={() => showItem(activeIsCampaign ? 'site' : 'campaign')}
+                      className="grid size-7 place-items-center rounded-full border border-black/30 text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                     >
-                      {auto ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+                      <ChevronLeft size={14} aria-hidden="true" />
                     </button>
-                  )}
+                    <button
+                      type="button"
+                      aria-label="Next item"
+                      onClick={() => showItem(activeIsCampaign ? 'site' : 'campaign')}
+                      className="grid size-7 place-items-center rounded-full border border-black/30 text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+                    >
+                      <ChevronRight size={14} aria-hidden="true" />
+                    </button>
+                    {!reduce && (
+                      <button
+                        type="button"
+                        onClick={toggleAuto}
+                        aria-label={auto ? 'Pause the demo' : 'Play the demo'}
+                        className="ml-1 grid size-7 shrink-0 place-items-center rounded-full border border-black/50 text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+                      >
+                        {auto ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+                      </button>
+                    )}
+                  </div>
                 </div>
 
-                <div className="mt-2 flex items-center justify-end gap-1.5 border-t border-black/15 pt-1.5">
-                  <span className="mr-1 text-[11px] font-semibold tabular-nums text-black/60">
-                    {activeIsCampaign ? '1 of 2' : '2 of 2'}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="Previous item"
-                    onClick={() => showItem(activeIsCampaign ? 'site' : 'campaign')}
-                    className="grid size-7 place-items-center rounded-full border border-black/30 text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-                  >
-                    <ChevronLeft size={14} aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next item"
-                    onClick={() => showItem(activeIsCampaign ? 'site' : 'campaign')}
-                    className="grid size-7 place-items-center rounded-full border border-black/30 text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-                  >
-                    <ChevronRight size={14} aria-hidden="true" />
-                  </button>
-                </div>
-
-                <div className="mt-1 overflow-hidden">
+                <div className="mt-2 border-t border-black/15 pt-2 [@media(max-height:699px)]:mt-1 [@media(max-height:699px)]:pt-1">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={currentItem}
@@ -437,7 +437,7 @@ export function ExchangeArchitecture() {
               </div>
             </div>
 
-            <div className="mt-2 text-center">
+            <div className="mt-2 text-center [@media(max-height:699px)]:mt-1">
               <p aria-live={running ? 'off' : 'polite'} className="text-sm font-semibold text-white">
                 {outcome}
               </p>
@@ -472,6 +472,7 @@ export function ExchangeArchitecture() {
               </p>
             </SidePanel>
           </aside>
+        </div>
         </div>
       </div>
     </section>
