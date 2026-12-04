@@ -4,13 +4,8 @@ import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { cn } from '@/lib/utils'
 import styles from './MotionFooter.module.css'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 type FooterColumn = {
   heading: string
@@ -39,102 +34,57 @@ export function MotionFooter({
   navigationLabel,
 }: MotionFooterProps) {
   const wrapperRef = useRef<HTMLDivElement>(null)
-  const watermarkRef = useRef<HTMLDivElement>(null)
-  const headingRef = useRef<HTMLDivElement>(null)
-  const linksRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const wrapper = wrapperRef.current
-    if (!wrapper) return
+    if (!wrapper || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const magneticElements = Array.from(
       wrapper.querySelectorAll<HTMLElement>('[data-magnetic]'),
     )
-    const cleanups: (() => void)[] = []
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    const context = gsap.context(() => {
-      if (reduceMotion) return
+    const cleanups = magneticElements.map((element) => {
+      const handlePointerMove = (event: PointerEvent) => {
+        if (event.pointerType === 'touch') return
 
-      gsap.fromTo(
-        watermarkRef.current,
-        { y: '8vh', opacity: 0.02 },
-        {
-          y: '0vh',
-          opacity: 0.06,
-          ease: 'power1.out',
-          scrollTrigger: {
-            trigger: wrapper,
-            start: 'top 80%',
-            end: 'bottom bottom',
-            scrub: 1,
-          },
-        },
-      )
-
-      gsap.fromTo(
-        [headingRef.current, linksRef.current],
-        { y: 28, opacity: 1 },
-        {
-          y: 0,
-          opacity: 1,
-          stagger: 0.12,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: wrapper,
-            start: 'top 45%',
-            end: 'bottom bottom',
-            scrub: 1,
-          },
-        },
-      )
-
-      magneticElements.forEach((element) => {
-        const handlePointerMove = (event: PointerEvent) => {
-          if (event.pointerType === 'touch') return
-
-          const rect = element.getBoundingClientRect()
-          const x = event.clientX - rect.left - rect.width / 2
-          const y = event.clientY - rect.top - rect.height / 2
-          gsap.to(element, {
-            x: x * 0.18,
-            y: y * 0.18,
-            rotateX: -y * 0.035,
-            rotateY: x * 0.035,
-            scale: 1.04,
-            duration: 0.35,
-            ease: 'power2.out',
-            overwrite: 'auto',
-          })
-        }
-
-        const handlePointerLeave = () => {
-          gsap.to(element, {
-            x: 0,
-            y: 0,
-            rotateX: 0,
-            rotateY: 0,
-            scale: 1,
-            duration: 0.65,
-            ease: 'elastic.out(1, 0.35)',
-            overwrite: 'auto',
-          })
-        }
-
-        element.addEventListener('pointermove', handlePointerMove)
-        element.addEventListener('pointerleave', handlePointerLeave)
-        cleanups.push(() => {
-          element.removeEventListener('pointermove', handlePointerMove)
-          element.removeEventListener('pointerleave', handlePointerLeave)
-          gsap.killTweensOf(element)
+        const rect = element.getBoundingClientRect()
+        const x = event.clientX - rect.left - rect.width / 2
+        const y = event.clientY - rect.top - rect.height / 2
+        gsap.to(element, {
+          x: x * 0.18,
+          y: y * 0.18,
+          rotateX: -y * 0.035,
+          rotateY: x * 0.035,
+          scale: 1.04,
+          duration: 0.35,
+          ease: 'power2.out',
+          overwrite: 'auto',
         })
-      })
-    }, wrapper)
+      }
 
-    return () => {
-      cleanups.forEach((cleanup) => cleanup())
-      context.revert()
-    }
+      const handlePointerLeave = () => {
+        gsap.to(element, {
+          x: 0,
+          y: 0,
+          rotateX: 0,
+          rotateY: 0,
+          scale: 1,
+          duration: 0.65,
+          ease: 'elastic.out(1, 0.35)',
+          overwrite: 'auto',
+        })
+      }
+
+      element.addEventListener('pointermove', handlePointerMove)
+      element.addEventListener('pointerleave', handlePointerLeave)
+      return () => {
+        element.removeEventListener('pointermove', handlePointerMove)
+        element.removeEventListener('pointerleave', handlePointerLeave)
+        gsap.killTweensOf(element)
+      }
+    })
+
+    return () => cleanups.forEach((cleanup) => cleanup())
   }, [])
 
   const marqueeItems = [brandDescription, ...columns.map(({ heading }) => heading)]
@@ -145,36 +95,37 @@ export function MotionFooter({
       <footer
         className={cn(
           styles.footer,
-          'flex flex-col justify-between overflow-hidden bg-white text-black',
+          'flex w-full flex-col bg-white text-black',
         )}
       >
         <div
-          ref={watermarkRef}
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-[4vh] left-1/2 z-0 -translate-x-1/2 whitespace-nowrap text-[26vw] font-black leading-[0.75] tracking-[-0.05em] text-black/8"
+          className="pointer-events-none absolute bottom-0 left-1/2 z-0 -translate-x-1/2 whitespace-nowrap text-[26vw] font-black leading-[0.75] tracking-[-0.05em] text-black/8 opacity-[0.06]"
         >
           {brand}
         </div>
 
-        <div
-          aria-hidden="true"
-          className={cn(
-            styles.marqueeBand,
-            'absolute left-0 top-10 z-10 w-full -rotate-2 scale-105 overflow-hidden bg-white py-4',
-          )}
-        >
-          <div className={cn(styles.marquee, 'flex w-max text-xs font-bold uppercase tracking-[0.2em] text-black sm:text-sm')}>
-            {[...marqueeItems, ...marqueeItems].map((item, index) => (
-              <span key={`${item}-${index}`} className="flex items-center gap-10 px-6">
-                {item}
-                <span className="text-black/60">✦</span>
-              </span>
-            ))}
+        <div className={styles.marqueeWindow}>
+          <div
+            aria-hidden="true"
+            className={cn(
+              styles.marqueeBand,
+              'relative w-full -rotate-1 scale-[1.02] bg-white py-4',
+            )}
+          >
+            <div className={cn(styles.marquee, 'flex w-max text-xs font-bold uppercase tracking-[0.2em] text-black sm:text-sm')}>
+              {[...marqueeItems, ...marqueeItems].map((item, index) => (
+                <span key={`${item}-${index}`} className="flex items-center gap-10 px-6">
+                  {item}
+                  <span className="text-black/60">✦</span>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center gap-8 px-6 pt-24 text-center sm:px-8">
-          <div ref={headingRef} className="max-w-3xl">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center justify-center gap-8 px-6 py-16 text-center sm:px-8">
+          <div className="max-w-3xl">
             <Link
               href="/"
               aria-label={brandLabel}
@@ -192,7 +143,6 @@ export function MotionFooter({
           </div>
 
           <nav
-            ref={linksRef}
             aria-label={navigationLabel}
             className="flex w-full max-w-4xl flex-wrap items-center justify-center gap-3"
           >

@@ -2,12 +2,12 @@
 @import "tw-animate-css";
 
 :root {
-  --font-sans: var(--font-outfit);
+  --font-sans: var(--font-anek-latin);
   --font-mono: var(--font-outfit);
   color-scheme: light;
-  --background: #7ECBF9;
+  --background: #FFFFFF;
   --foreground: #282828;
-  --page: #7ECBF9;
+  --page: #FFFFFF;
   --radius: 1.25rem;
   --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
   --card: #ffffff;
@@ -84,16 +84,21 @@
   --radius-2xl: 0.75rem;
   --radius-3xl: 0.75rem;
   --radius-4xl: 0.75rem;
-  --font-sans: var(--font-outfit);
+  --font-sans: var(--font-anek-latin);
   --font-mono: var(--font-outfit);
   --shadow-card: var(--card-shadow);
 }
 
 
+html,
 body {
-  background: var(--page);
+  overflow-x: clip;
+  background-color: var(--page);
+}
+
+body {
   color: var(--foreground);
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--font-anek-latin), sans-serif;
   font-size: 14px;
 }
 
@@ -191,8 +196,8 @@ body {
   --ra-green: #16A34A;
   --ra-green-on-dark: #4ADE80;
   --ra-orange: #EA580C;
-  --ra-body-font: var(--font-ra-inter), sans-serif;
-  --ra-heading-font: var(--font-ra-jakarta), sans-serif;
+  --ra-body-font: var(--font-anek-latin), sans-serif;
+  --ra-heading-font: var(--font-anek-latin), sans-serif;
   min-height: 100vh;
   overflow-x: clip;
   background-color: var(--ra-bg);

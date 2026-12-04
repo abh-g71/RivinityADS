@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { Minus, Plus } from 'lucide-react'
 import { PLATFORM_FEE_LABEL } from '@/data/landing'
 
 const questions = [
@@ -31,61 +31,72 @@ export function FaqSection() {
 
   return (
     <section
+      id="faq"
       aria-labelledby="faq-title"
-      className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+      className="flex min-h-svh items-center bg-white px-4 py-10 sm:px-6 lg:h-svh lg:min-h-0 lg:px-8"
     >
-      <h2
-        id="faq-title"
-        className="text-3xl font-semibold text-[var(--ra-ink)] sm:text-4xl"
-      >
-        Questions, answered.
-      </h2>
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
+        <h2
+          id="faq-title"
+          className="text-5xl font-medium leading-none tracking-tight text-[var(--ra-ink)] lg:text-7xl xl:text-8xl"
+        >
+          FAQ
+        </h2>
 
-      <div className="mt-7 divide-y divide-black/8 border-y border-black/8">
-        {questions.map((item, index) => {
-          const expanded = openIndex === index
-          const buttonId = `landing-faq-trigger-${index}`
-          const panelId = `landing-faq-panel-${index}`
+        <div className="divide-y divide-black/20 border-y border-black/20">
+          {questions.map((item, index) => {
+            const expanded = openIndex === index
+            const buttonId = `landing-faq-trigger-${index}`
+            const panelId = `landing-faq-panel-${index}`
 
-          return (
-            <div key={item.question}>
-              <h3>
-                <button
-                  id={buttonId}
-                  type="button"
-                  aria-expanded={expanded}
-                  aria-controls={panelId}
-                  onClick={() => setOpenIndex(expanded ? null : index)}
-                  className="flex min-h-16 w-full items-center justify-between gap-4 py-4 text-left text-base font-semibold text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ra-violet)]"
-                >
-                  {item.question}
-                  <ChevronDown
-                    size={18}
-                    aria-hidden="true"
-                    className={`shrink-0 transition-transform motion-reduce:transition-none ${
-                      expanded ? 'rotate-180' : ''
+            return (
+              <div key={item.question}>
+                <h3>
+                  <button
+                    id={buttonId}
+                    type="button"
+                    aria-expanded={expanded}
+                    aria-controls={panelId}
+                    onClick={() => setOpenIndex(expanded ? null : index)}
+                    className={`flex min-h-16 w-full items-center justify-between gap-4 py-4 text-left text-base font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black ${
+                      expanded ? 'text-[var(--ra-ink)]' : 'text-black/60'
                     }`}
-                  />
-                </button>
-              </h3>
-              <div
-                id={panelId}
-                role="region"
-                aria-labelledby={buttonId}
-                aria-hidden={!expanded}
-                inert={!expanded}
-                className="grid transition-[grid-template-rows] duration-300 ease-in-out motion-reduce:transition-none"
-                style={{ gridTemplateRows: expanded ? '1fr' : '0fr' }}
-              >
-                <div className="overflow-hidden">
-                  <p className="max-w-3xl pb-5 pr-8 text-sm leading-6 text-[var(--ra-ink-secondary)]">
-                    {item.answer}
-                  </p>
+                  >
+                    {item.question}
+                    <span
+                      className={`grid size-6 shrink-0 place-items-center rounded-full border ${
+                        expanded
+                          ? 'border-black bg-black text-white'
+                          : 'border-black/30 bg-white text-black'
+                      }`}
+                    >
+                      {expanded ? (
+                        <Minus size={14} aria-hidden="true" />
+                      ) : (
+                        <Plus size={14} aria-hidden="true" />
+                      )}
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  aria-hidden={!expanded}
+                  inert={!expanded}
+                  className="grid transition-[grid-template-rows] duration-[350ms] ease-in-out motion-reduce:transition-none"
+                  style={{ gridTemplateRows: expanded ? '1fr' : '0fr' }}
+                >
+                  <div className="overflow-hidden">
+                    <p className="max-w-3xl pb-5 pr-10 text-sm leading-6 text-[var(--ra-ink-secondary)]">
+                      {item.answer}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
-          )
-        })}
+            )
+          })}
+        </div>
       </div>
     </section>
   )

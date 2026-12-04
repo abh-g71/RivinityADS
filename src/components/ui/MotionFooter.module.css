@@ -1,16 +1,26 @@
 .revealWindow {
   position: relative;
   width: 100%;
-  height: 100vh;
-  height: 100svh;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .footer {
-  position: fixed;
-  inset: auto 0 0;
-  height: 100vh;
-  height: 100svh;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  background: #FFFFFF;
+  overflow-x: clip;
+}
+
+.marqueeWindow {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: max(7rem, calc(4rem + 2vw));
+  align-items: center;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .marqueeBand {

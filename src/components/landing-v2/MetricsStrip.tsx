@@ -1,6 +1,7 @@
 'use client'
 
 import type { CSSProperties } from 'react'
+import Link from 'next/link'
 import {
   AppWindow,
   Bell,
@@ -17,7 +18,6 @@ import {
   Wallet,
   type LucideIcon,
 } from 'lucide-react'
-import { metricsStripContent } from '@/data/landing'
 import { useScrollReveal } from '@/components/landing-v2/useScrollReveal'
 
 type Item = { name: string; icon?: LucideIcon; text?: string }
@@ -86,12 +86,20 @@ export function MetricsStrip() {
     >
       <style>{orbitCss}</style>
 
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+      <div className="grid items-stretch gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div className="flex flex-col justify-center">
           <span aria-hidden="true" className="mb-4 block h-0.5 w-10 bg-[var(--ra-green)]" />
-          <p className="max-w-md text-2xl font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--ra-ink)] sm:text-3xl">
-            {metricsStripContent.statement}
-          </p>
+          <h2 className="max-w-md text-3xl font-medium leading-[1.1] tracking-tight text-[var(--ra-ink)] lg:text-4xl xl:text-5xl">
+            <span className="block">Plan campaigns across global markets.</span>
+            <span className="block">Target cities and regions.</span>
+            <span className="block">Track delivery alongside publisher earnings.</span>
+          </h2>
+          <Link
+            href="/campaigns/new"
+            className="mt-7 inline-flex min-h-12 self-start items-center rounded-full bg-black px-6 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+          >
+            Start your first campaign →
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2">
