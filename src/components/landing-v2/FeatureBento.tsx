@@ -6,7 +6,7 @@ import { motion, useInView, useReducedMotion } from 'motion/react'
 import type { Variants } from 'motion/react'
 import { ArrowRight, Check, MousePointer2, ShieldCheck } from 'lucide-react'
 import { PLATFORM_FEE_LABEL } from '@/data/landing'
-import { useCountUp } from '@/components/landing-v2/useScrollReveal'
+import { useCountUp, useScrollReveal } from '@/components/landing-v2/useScrollReveal'
 
 const CTR = 0.012 // TODO: verify estimator CTR.
 const MIN_BUDGET = 5_000
@@ -172,10 +172,10 @@ function CampaignCard({
       {...cardMotion(card, 0)}
       className="flex flex-col rounded-3xl border border-black/8 bg-white p-4 shadow-[0_12px_35px_rgba(0,0,0,0.08)]"
     >
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ra-ink-secondary)]">
+      <p className="landing-eyebrow text-black/60">
         01 <span aria-hidden="true" className="mx-1 text-black/20">/</span> Global Campaigns
       </p>
-      <div role="group" aria-label="Choose a campaign region" className="mt-3 flex flex-wrap gap-1.5">
+      <div role="group" aria-label="Choose a campaign region" className="flex flex-wrap gap-1.5">
         {regions.map((item, index) => (
           <button
             key={item.name}
@@ -217,7 +217,8 @@ const HEADLINE_WORDS = [
 ]
 
 function WorkspaceCard() {
-  const { card, rise, draw } = useMotionVariants()
+  const { card, draw } = useMotionVariants()
+  const headingReveal = useScrollReveal(1)
 
   return (
     <motion.article
@@ -245,19 +246,18 @@ function WorkspaceCard() {
         />
       </svg>
 
-      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+      <p className="relative landing-eyebrow text-white/60">
         Advertiser workspace
       </p>
-      <h2 className="relative mt-4 max-w-xs text-xl font-semibold leading-tight">
+      <h2 ref={headingReveal} className="relative max-w-[20ch]">
         {HEADLINE_WORDS.map((word) => (
-          <motion.span
+          <span
             key={word.text}
-            variants={rise}
             className={`inline-block ${word.accent ? 'text-[var(--ra-green-on-dark)]' : ''}`}
           >
             {word.text}
             {'\u00A0'}
-          </motion.span>
+          </span>
         ))}
       </h2>
       <Link
@@ -297,10 +297,10 @@ function EstimatorCard({ cpm }: { cpm: number }) {
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ra-green)]">
+      <p className="landing-eyebrow text-black/60">
             Campaign estimator
           </p>
-          <h2 id="estimator-title" className="mt-1 text-xl font-semibold text-[var(--ra-ink)]">
+          <h2 id="estimator-title" className="max-w-[20ch]">
             Budget &amp; Yield Estimator
           </h2>
         </div>
@@ -415,12 +415,12 @@ function PublisherStudioCard() {
       {...cardMotion(card, 3)}
       className="flex flex-1 flex-col rounded-3xl border border-black/12 bg-white p-4"
     >
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ra-ink)]">
+      <p className="landing-eyebrow text-black/60">
         02 <span aria-hidden="true" className="mx-1 text-black/45">/</span> Publisher Script Studio
       </p>
       <motion.div
         variants={rise}
-        className="mt-3 rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+        className="rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
       >
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="size-1.5 rounded-full bg-black/45" />
@@ -466,10 +466,10 @@ function PreFlightCard() {
       {...cardMotion(card, 4)}
       className="flex flex-1 flex-col rounded-3xl border border-black/12 bg-white p-4"
     >
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ra-ink)]">
+      <p className="landing-eyebrow text-black/60">
         03 <span aria-hidden="true" className="mx-1 text-black/45">/</span> Pre-Flight Ad Tester
       </p>
-      <div className="mt-3 rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+      <div className="rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
         <div className="flex items-center gap-2.5">
           <span className="grid size-8 place-items-center rounded-lg bg-[var(--ra-green)] text-white">
             <ShieldCheck size={17} aria-hidden="true" />
@@ -523,7 +523,7 @@ export function FeatureBento() {
     <section
       id="consoles"
       aria-label="RivinityADS platform tools"
-      className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-12 pt-4 sm:px-6 lg:px-8 lg:pb-14"
+      className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 pb-16 pt-[104px] sm:px-6 lg:px-8"
     >
       <div className="grid items-stretch gap-3 lg:grid-cols-[0.92fr_1.16fr_0.92fr]">
         <div className="flex flex-col gap-3">

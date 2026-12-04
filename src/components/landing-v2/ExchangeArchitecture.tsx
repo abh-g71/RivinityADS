@@ -74,8 +74,8 @@ function SidePanel({
     <div className="min-w-0">
       {children}
       <div className="my-3 border-t border-white/25" />
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/60">{eyebrow}</p>
-      <h4 className="mt-0.5 text-base font-semibold text-white">{title}</h4>
+      <p className="landing-eyebrow text-white/60">{eyebrow}</p>
+      <h4 className="mt-0 text-base font-semibold text-white">{title}</h4>
       <ol className="mt-2 space-y-1.5">
         {steps.map((step, i) => (
           <li key={step.title} className="flex gap-2">
@@ -316,17 +316,17 @@ export function ExchangeArchitecture() {
 
   return (
     <section ref={ref} aria-labelledby="exchange-title" className="min-h-svh w-full bg-black text-white">
-      <div className="mx-auto flex min-h-svh max-w-6xl flex-col px-4 pb-6 pt-[104px] sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-svh w-full max-w-7xl flex-col px-4 pb-16 pt-[104px] sm:px-6 lg:px-8">
         <header className="shrink-0">
-          <h2 id="exchange-title" className="max-w-3xl text-[clamp(1.7rem,3.2vw,2.4rem)] font-semibold leading-tight text-white">
+          <h2 id="exchange-title" className="text-white">
             Organised like an exchange, not a black box.
           </h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-white/60 sm:text-base">
+          <p className="landing-subcopy text-white/60">
             Advertisers publish ads. Publishers list their sites. Rivinity reviews both sides and moves the money.
           </p>
         </header>
 
-        <div className="relative mt-6 hidden lg:block" aria-hidden="true">
+        <div className="relative mt-10 hidden lg:block" aria-hidden="true">
           <span className="absolute inset-x-0 top-1 h-px bg-white/25" />
           <motion.span
             className="absolute left-0 top-1 h-px bg-[var(--ra-green-on-dark)]"
@@ -340,7 +340,7 @@ export function ExchangeArchitecture() {
           </div>
         </div>
 
-        <div className="mt-6 grid min-h-0 grid-cols-1 gap-7 lg:flex-1 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-[18px]">
+        <div className="mt-4 grid min-h-0 grid-cols-1 gap-7 lg:mt-2 lg:flex-1 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-[18px]">
           <aside className="order-2 min-w-0 lg:order-1 lg:self-center">
             <SidePanel eyebrow="Advertisers" title="Publish your ads" steps={ADVERTISER_STEPS}>
               <p className="text-sm font-semibold text-white">Your campaign</p>
@@ -361,10 +361,10 @@ export function ExchangeArchitecture() {
           <div className="order-1 min-w-0 lg:order-2 lg:self-center">
             <div className="relative isolate px-2 pb-2 pt-2">
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-4 -z-10 rounded-lg bg-white/[0.18]" />
-              <div className="rounded-lg bg-white p-4 text-black">
+              <div className="rounded-lg bg-white p-3 text-black">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-black/55">Rivinity · admin</p>
+                    <p className="landing-eyebrow text-black/60">Rivinity · admin</p>
                     <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
                       <h3 className="text-lg font-semibold leading-5 text-black">Admin review</h3>
                       <p className="text-xs text-black/55">Review desk</p>

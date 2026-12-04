@@ -160,15 +160,15 @@ export function DashboardPreview() {
     <section
       ref={sectionRef}
       id="dashboard-preview"
-      className="flex min-h-svh items-center bg-white px-4 py-8 text-[var(--ra-ink)] sm:px-6 lg:h-svh lg:min-h-0 lg:overflow-hidden lg:px-8 lg:py-5"
+      className="flex min-h-svh items-center bg-white pt-[104px] pb-16 text-[var(--ra-ink)] lg:h-svh lg:min-h-0 lg:overflow-hidden"
     >
-      <div className="mx-auto w-full max-w-7xl">
-        <header className="mb-3 flex items-end justify-between gap-3">
-          <h2 className="text-lg font-semibold tracking-tight sm:text-xl">Your campaigns, at a glance</h2>
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header className="mb-10 flex items-end justify-between gap-3">
+          <h2>Your campaigns, at a glance</h2>
           <p className="shrink-0 text-xs text-black/50">Sample data</p>
         </header>
 
-        <div className="overflow-hidden rounded-2xl border border-black/10 bg-white lg:flex lg:h-[min(72svh,660px)]">
+        <div className="overflow-hidden rounded-2xl border border-black/10 bg-white lg:flex lg:h-[min(60svh,calc(100svh_-_252px),540px)]">
           <motion.aside
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: visible ? 1 : 0, y: visible || reducedMotion ? 0 : 12 }}

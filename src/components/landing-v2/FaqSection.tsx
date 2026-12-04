@@ -33,12 +33,12 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="flex min-h-svh items-center bg-white px-4 py-10 sm:px-6 lg:h-svh lg:min-h-0 lg:px-8"
+      className="flex min-h-svh items-center bg-white pt-[104px] pb-16 lg:h-svh lg:min-h-0"
     >
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.9fr] lg:px-8">
         <h2
           id="faq-title"
-          className="text-5xl font-medium leading-none tracking-tight text-[var(--ra-ink)] lg:text-7xl xl:text-8xl"
+          className="text-[var(--ra-ink)]"
         >
           FAQ
         </h2>
@@ -58,7 +58,7 @@ export function FaqSection() {
                     aria-expanded={expanded}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(expanded ? null : index)}
-                    className={`flex min-h-16 w-full items-center justify-between gap-4 py-4 text-left text-base font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black ${
+                    className={`flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left text-base font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black ${
                       expanded ? 'text-[var(--ra-ink)]' : 'text-black/60'
                     }`}
                   >

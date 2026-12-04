@@ -73,17 +73,17 @@ export function ProcessTimeline() {
       ref={sectionRef}
       id="how-it-works"
       aria-labelledby="process-timeline-title"
-      className="flex min-h-svh items-center overflow-x-clip bg-white px-4 py-8 sm:px-6 lg:h-svh lg:min-h-0 lg:px-8"
+      className="flex min-h-svh items-center overflow-x-clip bg-white pt-[104px] pb-16 lg:h-svh lg:min-h-0"
     >
-      <div className="mx-auto w-full max-w-7xl">
+      <div className="mx-auto flex w-full max-w-7xl flex-col px-4 sm:px-6 lg:h-full lg:px-8">
         <h2
           id="process-timeline-title"
-          className="mb-4 text-3xl font-medium leading-tight tracking-tight text-[var(--ra-ink)] lg:text-4xl"
+          className="mb-10 text-[var(--ra-ink)]"
         >
           From ad submission to live delivery in 4 steps.
         </h2>
 
-        <div className="lg:relative lg:h-[clamp(380px,48svh,420px)]">
+        <div className="lg:relative lg:min-h-0 lg:flex-1">
           <ol className="border-b border-black/20 lg:relative lg:h-full lg:border-0">
             {steps.map((step, index) => {
               const isOn = reducedMotion || index <= currentStep

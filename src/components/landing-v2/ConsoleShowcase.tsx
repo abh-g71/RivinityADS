@@ -92,12 +92,12 @@ export function ConsoleShowcase() {
       ref={sectionRef}
       id="exchange-tools"
       aria-labelledby="console-showcase-title"
-      className={reduceMotion ? 'bg-black px-4 py-12 text-white sm:px-6 lg:px-8' : 'relative h-[500svh] bg-black text-white'}
+      className={reduceMotion ? 'bg-black text-white' : 'relative h-[500svh] bg-black text-white'}
     >
       {reduceMotion ? (
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-[104px] sm:px-6 lg:px-8">
           <ShowcaseHeader />
-          <div className="mt-8 space-y-10">
+          <div className="space-y-10">
             {steps.map((step, index) => (
               <article key={step.title} className="space-y-4">
                 <img
@@ -107,7 +107,7 @@ export function ConsoleShowcase() {
                 />
                 <div>
                   <h3 className="text-xl font-semibold text-white">{step.title}</h3>
-                  <p className="mt-1 max-w-3xl text-sm leading-6 text-white/70">{step.caption}</p>
+                  <p className="mt-1 max-w-[60ch] text-base leading-[1.6] text-white/70 md:text-lg">{step.caption}</p>
                 </div>
                 {index === steps.length - 1 && (
                   <CopyEmbedAction copyStatus={copyStatus} onCopy={copyEmbed} />
@@ -117,7 +117,7 @@ export function ConsoleShowcase() {
           </div>
         </div>
       ) : (
-        <div className="sticky top-0 flex h-svh flex-col overflow-hidden px-4 pb-6 pt-[104px] sm:px-6 lg:px-8">
+        <div className="sticky top-0 flex h-svh flex-col overflow-hidden px-4 pb-16 pt-[104px] sm:px-6 lg:px-8">
           <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col">
             <ShowcaseHeader />
             <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
@@ -145,7 +145,7 @@ export function ConsoleShowcase() {
             <div className="mt-2 flex shrink-0 items-end justify-between gap-4">
               <div className="min-w-0 flex-1">
                 <h3 className="text-base font-semibold text-white sm:text-lg">{steps[activeIndex].title}</h3>
-                <p className="line-clamp-2 max-w-[60ch] text-sm leading-5 text-white/70">
+                <p className="line-clamp-2 max-w-[60ch] text-base leading-[1.6] text-white/70 md:text-lg">
                   {steps[activeIndex].caption}
                 </p>
                 {activeIndex === steps.length - 1 && (
@@ -173,13 +173,13 @@ export function ConsoleShowcase() {
 
 function ShowcaseHeader() {
   return (
-    <header className="relative z-10 mx-auto mb-3 w-full max-w-7xl shrink-0 sm:mb-4">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
+    <header className="relative z-10 mx-auto mb-10 w-full max-w-7xl shrink-0">
+      <p className="landing-eyebrow text-white/60">
         {consoleShowcaseContent.eyebrow}
       </p>
       <h2
         id="console-showcase-title"
-        className="mt-2 line-clamp-2 max-w-[52rem] text-[clamp(1.75rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-white max-sm:text-[clamp(1.125rem,5.5vw,1.75rem)]"
+        className="line-clamp-2 max-w-[20ch] text-white"
       >
         {consoleShowcaseContent.title}
       </h2>

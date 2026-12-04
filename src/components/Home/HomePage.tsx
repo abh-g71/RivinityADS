@@ -11,7 +11,7 @@ import { Navbar } from '@/components/landing/Navbar'
 
 export function HomePage() {
   return (
-    <div className="min-h-screen bg-[var(--ra-bg)] text-[var(--ra-ink)]">
+    <div className="ra-home min-h-screen bg-[var(--ra-bg)] text-[var(--ra-ink)]">
       <Navbar />
       <main>
         <Hero />
