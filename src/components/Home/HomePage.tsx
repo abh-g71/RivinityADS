@@ -1,5 +1,6 @@
 import { FeatureBento } from '@/components/landing-v2/FeatureBento'
 import { Hero } from '@/components/landing-v2/Hero'
+import { DashboardPreview } from '@/components/landing-v2/DashboardPreview'
 import { ConsoleShowcase } from '@/components/landing-v2/ConsoleShowcase'
 import { MetricsStrip } from '@/components/landing-v2/MetricsStrip'
 import { ExchangeArchitecture } from '@/components/landing-v2/ExchangeArchitecture'
@@ -14,6 +15,7 @@ export function HomePage() {
       <Navbar />
       <main>
         <Hero />
+        <DashboardPreview />
         <FeatureBento />
         <ExchangeArchitecture />
         <MetricsStrip />
