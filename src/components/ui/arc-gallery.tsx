@@ -465,7 +465,7 @@ export function ArcGallery({
         <>
           <div
             ref={stageRef}
-            className="relative min-h-0 flex-1 touch-pan-y"
+            className="relative min-h-0 flex-1 touch-pan-y overflow-hidden"
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
@@ -474,7 +474,7 @@ export function ArcGallery({
           >
             <canvas ref={canvasRef} className="block size-full" />
           </div>
-          <div className="relative z-10 flex shrink-0 items-end justify-between gap-4 pt-2">
+          <div className="relative z-10 flex min-w-0 shrink-0 items-end justify-between gap-4 pt-2">
             <div className="min-w-0 flex-1">
               <h3 className="text-lg font-semibold text-[var(--arc-accent)] sm:text-2xl">
                 {items[activeIndex]?.title}

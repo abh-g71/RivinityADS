@@ -122,7 +122,7 @@ export function ConsoleShowcase() {
           className={
             staticMode
               ? 'hidden'
-              : 'relative z-20 mx-auto mt-3 flex w-full max-w-7xl shrink-0 flex-col items-start gap-2'
+              : 'relative z-20 mx-auto mt-2 flex w-full max-w-7xl shrink-0 flex-col items-start gap-2'
           }
         >
           <p className="text-xs font-semibold tabular-nums tracking-[0.16em] text-[var(--ra-green-on-dark)]">
