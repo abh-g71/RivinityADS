@@ -26,7 +26,7 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
   return (
     <TooltipProvider>
       <ToastProvider>
-        <div className="flex min-h-screen bg-[#FAF9F6] lg:h-dvh lg:overflow-hidden">
+        <div className="flex min-h-screen bg-[#FFFFFF] lg:h-dvh lg:overflow-hidden">
           <Sidebar
             role={role}
             isOpen={menuOpen}

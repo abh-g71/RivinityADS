@@ -56,7 +56,7 @@ export default function AdminCampaignReviewPage() {
   }
 
   const columns: DataTableColumn<AdminCampaignReview>[] = [
-    { key: 'name', header: 'Campaign', render: (campaign) => <span className="font-medium text-[var(--ra-ink,_#111827)]">{campaign.name}</span> },
+    { key: 'name', header: 'Campaign', render: (campaign) => <span className="font-medium text-[var(--ra-ink,#000000)]">{campaign.name}</span> },
     { key: 'advertiser', header: 'Advertiser', render: (campaign) => campaign.advertiser },
     { key: 'objective', header: 'Objective', render: (campaign) => campaign.objective },
     { key: 'budget', header: 'Budget', render: (campaign) => campaign.budget },
@@ -79,7 +79,7 @@ export default function AdminCampaignReviewPage() {
         breadcrumbs={[{ label: 'Admin', href: '/admin' }, { label: 'Campaign Review' }]}
         title="Campaign Review"
         description="Review mock campaigns and record an approval or rejection reason."
-        action={<Link href="/admin/websites" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">Review websites</Link>}
+        action={<Link href="/admin/websites" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Review websites</Link>}
       />
       <div className="mt-6 max-w-md">
         <Input id="campaign-review-search" label="Search campaigns" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search campaign or advertiser" />
@@ -116,7 +116,7 @@ export default function AdminCampaignReviewPage() {
               rows={3}
             />
             {reasonTouched && decision?.status === 'Rejected' && reasonError && (
-              <p id="decision-reason-error" role="alert" className="text-sm text-red-700">{reasonError}</p>
+              <p id="decision-reason-error" role="alert" className="text-sm text-black/60">{reasonError}</p>
             )}
           </div>
           <DialogFooter>

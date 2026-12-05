@@ -83,22 +83,22 @@ export function PostAdWizard() {
   const isLast = step === stepLabels.length - 1
 
   return (
-    <div className="mx-auto w-full max-w-5xl rounded-lg border border-black/10 bg-[var(--ra-soft,_#F3F1EC)] p-3.5">
+    <div className="mx-auto w-full max-w-5xl rounded-lg border border-black/12 bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-3.5">
       <Card className="p-3.5">
         {finished ? (
              <SuccessScreen data={data} onRestart={restart} />
         ) : (
           <>
             <div className="flex items-center justify-between gap-3">
-              <div><p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Home <span aria-hidden>›</span> Post Ad</p><h1 className="text-xl font-semibold tracking-tight text-[var(--ra-ink,_#111827)]">Post Ad</h1></div>
-              <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Step {step + 1} of {stepLabels.length}</p>
+              <div><p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Home <span aria-hidden>›</span> Post Ad</p><h1 className="text-xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Post Ad</h1></div>
+              <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Step {step + 1} of {stepLabels.length}</p>
             </div>
 
             <div className="mt-3">
               <Stepper steps={stepLabels} current={step} />
             </div>
 
-            <div className="mt-3 rounded-lg border border-black/10 p-3.5">
+            <div className="mt-3 rounded-lg border border-black/12 p-3.5">
               {step === 0 && <Step1Category {...stepProps} />}
               {step === 1 && <Step2Details {...stepProps} />}
               {step === 2 && <Step3Preview {...stepProps} />}

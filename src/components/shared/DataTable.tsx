@@ -18,14 +18,14 @@ export function DataTable<T extends { id: string }>({
   label,
 }: DataTableProps<T>) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-black/10 bg-white">
+    <div className="overflow-x-auto rounded-lg border border-black/12 bg-white">
       <table className="w-full min-w-[640px] text-left text-sm" aria-label={label}>
-        <thead className="border-b border-black/10 bg-white text-xs font-semibold uppercase tracking-wide text-[var(--ra-ink-secondary,_#4B5563)]">
+        <thead className="border-b border-black/12 bg-white text-xs font-semibold uppercase tracking-wide text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
           <tr>
             {columns.map((column) => <th key={column.key} scope="col" className="px-4 py-3">{column.header}</th>)}
           </tr>
         </thead>
-        <tbody className="divide-y divide-black/10 text-[var(--ra-ink,_#111827)]">
+        <tbody className="divide-y divide-black/12 text-[var(--ra-ink,#000000)]">
           {rows.map((row) => (
             <tr key={row.id}>
               {columns.map((column) => <td key={column.key} className="px-4 py-3">{column.render(row)}</td>)}

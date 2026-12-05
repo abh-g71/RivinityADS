@@ -39,8 +39,8 @@ export default function AdminPlatformSettingsPage() {
         {controls.map((control) => (
           <div key={control.key} className="flex items-start justify-between gap-5 py-3 first:pt-0 last:pb-0">
             <div className="space-y-1">
-              <label htmlFor={control.key} className="font-medium text-[var(--ra-ink,_#111827)]">{control.label}</label>
-              <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{control.description}</p>
+              <label htmlFor={control.key} className="font-medium text-[var(--ra-ink,#000000)]">{control.label}</label>
+              <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{control.description}</p>
             </div>
             <Switch
               id={control.key}
@@ -55,8 +55,8 @@ export default function AdminPlatformSettingsPage() {
         ))}
       </Card>
       <EmptyState title="No external integrations connected" description="This prototype has no payment, analytics, or delivery services configured." />
-      <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Saved settings are mock UI state only. Real platform rules, permissions, and persistence require backend enforcement.</p>
-      {saved && <p role="status" className="text-sm text-[var(--ra-ink,_#111827)]">Mock settings saved for this view.</p>}
+      <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Saved settings are mock UI state only. Real platform rules, permissions, and persistence require backend enforcement.</p>
+      {saved && <p role="status" className="text-sm text-[var(--ra-ink,#000000)]">Mock settings saved for this view.</p>}
     </div>
   )
 }

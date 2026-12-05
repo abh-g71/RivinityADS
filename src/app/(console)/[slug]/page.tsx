@@ -16,7 +16,7 @@ export default async function PlaceholderPage({ params }: { params: Promise<{ sl
   return (
     <div>
       <h1 className="text-2xl font-bold">{title}</h1>
-      <Card className="mt-4 p-4 text-center text-[var(--ra-ink-secondary,_#4B5563)]">This page will be built later.</Card>
+      <Card className="mt-4 p-4 text-center text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">This page will be built later.</Card>
     </div>
   )
 }

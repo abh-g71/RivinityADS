@@ -28,7 +28,7 @@ export default function AdminWebsitesPage() {
   }
 
   const columns: DataTableColumn<AdminWebsite>[] = [
-    { key: 'domain', header: 'Website', render: (website) => <span className="font-medium text-[var(--ra-ink,_#111827)]">{website.domain}</span> },
+    { key: 'domain', header: 'Website', render: (website) => <span className="font-medium text-[var(--ra-ink,#000000)]">{website.domain}</span> },
     { key: 'owner', header: 'Publisher', render: (website) => website.owner },
     { key: 'category', header: 'Category', render: (website) => website.category },
     { key: 'submitted', header: 'Submitted', render: (website) => website.submittedAt },
@@ -51,7 +51,7 @@ export default function AdminWebsitesPage() {
         breadcrumbs={[{ label: 'Admin', href: '/admin' }, { label: 'Websites' }]}
         title="Website review"
         description="Approve or reject anonymized mock publisher websites."
-        action={<Link href="/admin/publishers" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">Publishers</Link>}
+        action={<Link href="/admin/publishers" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Publishers</Link>}
       />
       <div className="mt-6 max-w-md">
         <Input id="website-review-search" label="Search websites" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search domain or publisher" />

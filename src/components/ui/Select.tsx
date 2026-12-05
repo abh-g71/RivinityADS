@@ -55,7 +55,7 @@ export function Select({
 
   return (
     <div className={cn('flex flex-col', compact ? 'gap-1' : 'gap-1.5')}>
-      <label htmlFor={selectId} className={cn('text-sm font-medium text-[var(--ra-ink,_#111827)]', labelClassName)}>
+      <label htmlFor={selectId} className={cn('text-sm font-medium text-[var(--ra-ink,#000000)]', labelClassName)}>
         {label}
       </label>
       <PrimitiveSelect
@@ -71,7 +71,7 @@ export function Select({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
           onBlur={onBlur}
-          className={cn(`${compact ? 'h-9 py-1.5' : 'h-11'} w-full rounded-lg border-black/10 bg-white text-[var(--ra-ink,_#111827)] focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-[var(--ra-soft,_#F3F1EC)] disabled:text-[var(--ra-ink-secondary,_#4B5563)]`, className)}
+          className={cn(`${compact ? 'h-9 py-1.5' : 'h-11'} w-full rounded-lg border-black/12 bg-white text-[var(--ra-ink,#000000)] focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-[var(--ra-soft,rgba(0,0,0,0.03))] disabled:text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]`, className)}
         >
           <SelectValue />
         </SelectTrigger>

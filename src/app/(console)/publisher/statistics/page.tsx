@@ -35,9 +35,9 @@ function ImpressionsLineChart({ rows }: { rows: PublisherStatisticsRow[] }) {
         <title>Mock impressions by date</title>
         {[0, 1, 2, 3].map((line) => {
           const y = padding + line * ((height - padding * 2) / 3)
-          return <line key={line} x1={padding} y1={y} x2={width - padding} y2={y} className="stroke-slate-200" />
+          return <line key={line} x1={padding} y1={y} x2={width - padding} y2={y} className="stroke-black/12" />
         })}
-        <line x1={padding} y1={height - padding} x2={width - padding} y2={height - padding} className="stroke-slate-300" />
+        <line x1={padding} y1={height - padding} x2={width - padding} y2={height - padding} className="stroke-black/20" />
         {points.length > 1 && (
           <polyline
             points={points.map(({ x, y }) => `${x},${y}`).join(' ')}
@@ -46,14 +46,14 @@ function ImpressionsLineChart({ rows }: { rows: PublisherStatisticsRow[] }) {
             strokeWidth="3"
             strokeLinejoin="round"
             strokeLinecap="round"
-            className="text-[var(--ra-ink,_#111827)]"
+            className="text-[var(--ra-ink,#000000)]"
           />
         )}
         {points.map(({ x, y, row }) => (
           <g key={row.id}>
             <title>{`${row.date}: ${row.impressions.toLocaleString('en-IN')} mock impressions`}</title>
             <circle cx={x} cy={y} r="5" className="fill-brand-600" />
-            <text x={x} y={height - 8} textAnchor="middle" className="fill-slate-600 text-sm">{row.date}</text>
+            <text x={x} y={height - 8} textAnchor="middle" className="fill-black/60 text-sm">{row.date}</text>
           </g>
         ))}
       </svg>
@@ -102,7 +102,7 @@ export default function PublisherStatisticsPage() {
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Statistics' }]}
         title="Statistics"
         description="Review mock delivery and earnings breakdowns. No real tracking data is shown."
-        action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">View earnings</Link>}
+        action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">View earnings</Link>}
       />
 
       <Card className="grid gap-4 p-4 sm:grid-cols-3 sm:p-5">
@@ -137,10 +137,10 @@ export default function PublisherStatisticsPage() {
       </Card>
 
       <Card className="p-4 sm:p-5">
-        <h2 className="mb-3 text-lg font-semibold text-[var(--ra-ink,_#111827)]">Impressions over time</h2>
+        <h2 className="mb-3 text-lg font-semibold text-[var(--ra-ink,#000000)]">Impressions over time</h2>
         <ImpressionsLineChart rows={rows} />
         {!rows.length && (
-          <p role="status" className="mt-2 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">
+          <p role="status" className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
             No mock time-series data is configured. The chart does not infer or invent data points.
           </p>
         )}

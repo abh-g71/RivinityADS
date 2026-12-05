@@ -27,16 +27,16 @@ function Section({
 }) {
   return (
     <Accordion type="single" collapsible defaultValue={open ? title : undefined}>
-      <AccordionItem value={title} className="rounded-lg border border-black/10 bg-white last:border-b">
+      <AccordionItem value={title} className="rounded-lg border border-black/12 bg-white last:border-b">
       <AccordionTrigger className="px-4 py-3 text-sm font-medium hover:no-underline">
         <span className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ra-soft,_#F3F1EC)] text-[var(--ra-ink,_#111827)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-[var(--ra-ink,#000000)]">
             <Icon className="h-4 w-4" aria-hidden />
           </span>
           {title}
         </span>
       </AccordionTrigger>
-      <AccordionContent className="border-t border-black/10 p-4">{children}</AccordionContent>
+      <AccordionContent className="border-t border-black/12 p-4">{children}</AccordionContent>
       </AccordionItem>
     </Accordion>
   )
@@ -45,7 +45,7 @@ function Section({
 function FieldError({ message }: { message?: string }) {
   if (!message) return null
   return (
-    <p role="alert" className="mt-1 text-sm text-red-600">
+    <p role="alert" className="mt-1 text-sm text-black/60">
       {message}
     </p>
   )
@@ -67,7 +67,7 @@ export function Step2Details({ data, update }: StepProps) {
   return (
     <div>
       <h2 className="text-base font-semibold">Listing details</h2>
-      <p className="mt-1 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Create your ad by entering detailed information.</p>
+      <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Create your ad by entering detailed information.</p>
 
       <div className="mt-3 flex flex-col gap-2">
         <Section title="Contact information" icon={User}>
@@ -117,14 +117,14 @@ export function Step2Details({ data, update }: StepProps) {
         </Section>
 
         <Section title="Ad description" icon={AlignLeft}>
-          <label htmlFor="desc" className="text-sm font-medium text-[var(--ra-ink,_#111827)]">Description</label>
+          <label htmlFor="desc" className="text-sm font-medium text-[var(--ra-ink,#000000)]">Description</label>
           <textarea
             id="desc"
             rows={2}
             value={data.description}
             onChange={(e) => update({ description: e.target.value })}
             placeholder="Describe your ad"
-            className="mt-1 w-full rounded-lg border border-black/10 bg-white px-3 py-1.5 text-sm placeholder:text-[var(--ra-ink-secondary,_#4B5563)] focus:outline-none focus:ring-2 focus:ring-[var(--ra-violet,_#7C3AED)]"
+            className="mt-1 w-full rounded-lg border border-black/12 bg-white px-3 py-1.5 text-sm placeholder:text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] focus:outline-none focus:ring-2 focus:ring-[var(--ra-ink,#000000)]"
           />
         </Section>
 

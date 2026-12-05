@@ -5,20 +5,20 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-[var(--ra-violet,_#7C3AED)]/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20  [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:bg-black/20 disabled:text-black/45 aria-invalid:border-black aria-invalid:ring-black/20  [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-[var(--ra-cta,_#38BDF8)] text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-cta-hover,_#0EA5E9)]",
+        default: "bg-black text-white hover:bg-black/85",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20  ",
+          "border border-black bg-white text-black hover:bg-black/8 focus-visible:ring-black/20",
         outline:
-          "border bg-white shadow-xs hover:bg-[var(--ra-soft,_#F3F1EC)] hover:text-accent-foreground   ",
+          "border border-black bg-white text-black shadow-none hover:bg-black/8",
         secondary:
-          "bg-[var(--ra-soft,_#F3F1EC)] text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)]/80",
+          "border border-black bg-white text-black hover:bg-black/8",
         ghost:
-          "hover:bg-[var(--ra-soft,_#F3F1EC)] hover:text-accent-foreground ",
-        link: "text-primary underline-offset-4 hover:underline",
+          "text-black hover:bg-black/8",
+        link: "text-black underline underline-offset-4 hover:text-[var(--ra-green)]",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

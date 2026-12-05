@@ -15,12 +15,12 @@ export function PageHeader({ breadcrumbs, title, description, action }: PageHead
     <header className="mb-3 flex flex-wrap items-center justify-between gap-3">
       <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 text-sm text-[var(--ra-ink,_#111827)]/75">
+          <ol className="flex flex-wrap items-center gap-2 text-sm text-[var(--ra-ink,#000000)]/75">
             {breadcrumbs.map((crumb, index) => (
               <li key={`${crumb.label}-${index}`} className="flex items-center gap-2">
                 {index > 0 && <span aria-hidden="true">/</span>}
                 {crumb.href ? (
-                  <Link href={crumb.href} className="rounded-sm hover:text-[var(--ra-ink,_#111827)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">
+                  <Link href={crumb.href} className="rounded-sm hover:text-[var(--ra-ink,#000000)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
                     {crumb.label}
                   </Link>
                 ) : (
@@ -30,8 +30,8 @@ export function PageHeader({ breadcrumbs, title, description, action }: PageHead
             ))}
           </ol>
         </nav>
-        <h1 className="text-xl font-semibold tracking-tight text-[var(--ra-ink,_#111827)]">{title}</h1>
-        <p className="min-w-0 truncate text-sm text-[var(--ra-ink,_#111827)]/75">{description}</p>
+        <h1 className="text-xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">{title}</h1>
+        <p className="min-w-0 truncate text-sm text-[var(--ra-ink,#000000)]/75">{description}</p>
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </header>

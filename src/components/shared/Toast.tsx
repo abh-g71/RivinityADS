@@ -38,12 +38,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <section
             key={entry.id}
             role={entry.variant === 'error' ? 'alert' : 'status'}
-            className="pointer-events-auto animate-toast-in rounded-lg border border-black/10 bg-white p-4 text-[var(--ra-ink,_#111827)] shadow-sm"
+            className="pointer-events-auto animate-toast-in rounded-lg border border-black/12 bg-white p-4 text-[var(--ra-ink,#000000)] shadow-sm"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className={`text-sm font-semibold ${entry.variant === 'error' ? 'text-danger-600' : entry.variant === 'success' ? 'text-success-600' : 'text-[var(--ra-ink,_#111827)]'}`}>{entry.title}</h2>
-                {entry.description && <p className="mt-1 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{entry.description}</p>}
+                <h2 className={`text-sm font-semibold ${entry.variant === 'error' ? 'text-danger-600' : entry.variant === 'success' ? 'text-success-600' : 'text-[var(--ra-ink,#000000)]'}`}>{entry.title}</h2>
+                {entry.description && <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{entry.description}</p>}
                 {entry.action && (
                   <button
                     type="button"
@@ -51,13 +51,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                       entry.action?.onClick()
                       dismiss(entry.id)
                     }}
-                    className="mt-2 rounded-md text-sm font-semibold text-[var(--ra-ink,_#111827)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]"
+                    className="mt-2 rounded-md text-sm font-semibold text-[var(--ra-ink,#000000)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]"
                   >
                     {entry.action.label}
                   </button>
                 )}
               </div>
-              <button type="button" onClick={() => dismiss(entry.id)} aria-label="Dismiss notification" className="rounded-lg p-1 text-[var(--ra-ink-secondary,_#4B5563)] transition hover:bg-[var(--ra-soft,_#F3F1EC)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">
+              <button type="button" onClick={() => dismiss(entry.id)} aria-label="Dismiss notification" className="rounded-lg p-1 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] transition hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>

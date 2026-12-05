@@ -181,13 +181,13 @@ function CampaignChoiceCards({
 }) {
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-medium text-[var(--ra-ink,_#111827)]">{label}</legend>
+      <legend className="mb-2 text-sm font-medium text-[var(--ra-ink,#000000)]">{label}</legend>
       <div className={`grid gap-3 ${columns === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
         {options.map((option) => (
           <label
             key={option.value}
-            className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border p-3 text-sm transition-colors focus-within:ring-2 focus-within:ring-[var(--ra-violet,_#7C3AED)] ${
-              value === option.value ? 'border-[var(--ra-violet,_#7C3AED)] bg-[var(--ra-soft,_#F3F1EC)] text-[var(--ra-ink,_#111827)]' : 'border-black/10 bg-white text-[var(--ra-ink,_#111827)]'
+            className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border p-3 text-sm transition-colors focus-within:ring-2 focus-within:ring-[var(--ra-ink,#000000)] ${
+              value === option.value ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-[var(--ra-ink,#000000)]' : 'border-black/12 bg-white text-[var(--ra-ink,#000000)]'
             }`}
           >
             <input
@@ -219,7 +219,7 @@ function SelectableChips({
 }) {
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-medium text-[var(--ra-ink,_#111827)]">{label}</legend>
+      <legend className="mb-2 text-sm font-medium text-[var(--ra-ink,#000000)]">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => {
           const isSelected = selected.includes(option)
@@ -229,8 +229,8 @@ function SelectableChips({
               type="button"
               aria-pressed={isSelected}
               onClick={() => onToggle(option)}
-              className={`rounded-lg border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)] ${
-                isSelected ? 'border-[var(--ra-violet,_#7C3AED)] bg-[var(--ra-soft,_#F3F1EC)] text-[var(--ra-ink,_#111827)]' : 'border-black/10 bg-white text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)]'
+              className={`rounded-lg border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] ${
+                isSelected ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-[var(--ra-ink,#000000)]' : 'border-black/12 bg-white text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]'
               }`}
             >
               {option}
@@ -280,7 +280,7 @@ function TextField({
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
       />
-      {error && <p id={`${id}-error`} className="text-sm text-red-700">{error}</p>}
+      {error && <p id={`${id}-error`} className="text-sm text-black/60">{error}</p>}
     </div>
   )
 }
@@ -288,7 +288,7 @@ function TextField({
 function AdPreview({ draft, mobile }: { draft: CampaignDraft; mobile: boolean }) {
   return (
     <div
-      className={`mx-auto overflow-hidden rounded-lg border border-black/10 bg-white shadow-sm ${mobile ? 'max-w-60' : 'max-w-md'}`}
+      className={`mx-auto overflow-hidden rounded-lg border border-black/12 bg-white shadow-sm ${mobile ? 'max-w-60' : 'max-w-md'}`}
       aria-label={`${mobile ? 'Mobile' : 'Desktop'} ad preview`}
     >
       {draft.imageDataUrl ? (
@@ -301,17 +301,17 @@ function AdPreview({ draft, mobile }: { draft: CampaignDraft; mobile: boolean })
           className="aspect-video w-full object-cover"
         />
       ) : (
-        <div className="flex aspect-video items-center justify-center bg-[var(--ra-soft,_#F3F1EC)] text-sm text-[var(--ra-ink-secondary,_#4B5563)]">
+        <div className="flex aspect-video items-center justify-center bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
           No image uploaded
         </div>
       )}
       <div className="space-y-2 p-4">
-        <p className="text-sm font-medium uppercase tracking-wide text-[var(--ra-ink-secondary,_#4B5563)]">Sponsored preview</p>
-        <h3 className="font-semibold text-[var(--ra-ink,_#111827)]">{draft.headline || 'Headline will appear here'}</h3>
-        <p className="line-clamp-3 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{draft.primaryText || 'Primary text will appear here'}</p>
-        {draft.description && <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{draft.description}</p>}
+        <p className="text-sm font-medium uppercase tracking-wide text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Sponsored preview</p>
+        <h3 className="font-semibold text-[var(--ra-ink,#000000)]">{draft.headline || 'Headline will appear here'}</h3>
+        <p className="line-clamp-3 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{draft.primaryText || 'Primary text will appear here'}</p>
+        {draft.description && <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{draft.description}</p>}
         <Button type="button" size="sm" disabled>{draft.callToAction || 'CTA'}</Button>
-        {draft.landingUrl && <p className="truncate text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{draft.landingUrl}</p>}
+        {draft.landingUrl && <p className="truncate text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{draft.landingUrl}</p>}
       </div>
     </div>
   )
@@ -322,14 +322,14 @@ function LivePreview({ draft }: { draft: CampaignDraft }) {
     <Card className="lg:sticky lg:top-24">
       <CardHeader>
         <CardTitle className="text-lg">Live preview</CardTitle>
-        <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Changes appear here as you fill out the form.</p>
+        <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Changes appear here as you fill out the form.</p>
       </CardHeader>
       <CardContent className="space-y-4">
         <AdPreview draft={draft} mobile={false} />
-        <div className="space-y-2 rounded-lg bg-[var(--ra-soft,_#F3F1EC)] p-4 text-sm">
-          <p className="font-medium text-[var(--ra-ink,_#111827)]">{displayValue(draft.campaignName)}</p>
-          <p className="text-[var(--ra-ink-secondary,_#4B5563)]">{displayValue(draft.objective)} · {displayValue(draft.adUnit)}</p>
-          <p className="text-[var(--ra-ink-secondary,_#4B5563)]">
+        <div className="space-y-2 rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-4 text-sm">
+          <p className="font-medium text-[var(--ra-ink,#000000)]">{displayValue(draft.campaignName)}</p>
+          <p className="text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{displayValue(draft.objective)} · {displayValue(draft.adUnit)}</p>
+          <p className="text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
             {draft.budget && draft.budgetType
               ? `₹${draft.budget} ${draft.budgetType === 'daily' ? 'daily' : 'lifetime'} budget`
               : 'Budget not set'}
@@ -350,16 +350,16 @@ function SummarySection({
   onEdit: () => void
 }) {
   return (
-    <section className="rounded-lg border border-black/10 p-4">
+    <section className="rounded-lg border border-black/12 p-4">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h3 className="font-semibold text-[var(--ra-ink,_#111827)]">{title}</h3>
+        <h3 className="font-semibold text-[var(--ra-ink,#000000)]">{title}</h3>
         <Button type="button" variant="outline" size="sm" onClick={onEdit}>Edit</Button>
       </div>
       <dl className="grid gap-3 sm:grid-cols-2">
         {rows.map((row) => (
           <div key={row.label}>
-            <dt className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{row.label}</dt>
-            <dd className="break-words text-sm text-[var(--ra-ink,_#111827)]">{row.value}</dd>
+            <dt className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{row.label}</dt>
+            <dd className="break-words text-sm text-[var(--ra-ink,#000000)]">{row.value}</dd>
           </div>
         ))}
       </dl>
@@ -616,9 +616,9 @@ export function CreateCampaignForm({
       <div className="mx-auto max-w-3xl space-y-4">
         <Card>
           <CardContent className="space-y-3 p-4">
-            <p className="text-sm font-semibold text-[var(--ra-ink,_#111827)]">Mock action complete</p>
-            <h1 className="text-2xl font-bold text-[var(--ra-ink,_#111827)]">Campaign ready</h1>
-            <p className="text-[var(--ra-ink-secondary,_#4B5563)]">
+            <p className="text-sm font-semibold text-[var(--ra-ink,#000000)]">Mock action complete</p>
+            <h1 className="text-2xl font-bold text-[var(--ra-ink,#000000)]">Campaign ready</h1>
+            <p className="text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
               “{draft.campaignName}” was marked as published in this prototype. No backend, payment, or ad delivery was triggered.
             </p>
             <Button type="button" onClick={() => router.push('/campaigns')}>Back to campaigns</Button>
@@ -632,7 +632,7 @@ export function CreateCampaignForm({
     <Card>
       <CardHeader>
         <CardTitle>Campaign</CardTitle>
-        <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Set the campaign identity and buying preferences.</p>
+        <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Set the campaign identity and buying preferences.</p>
       </CardHeader>
       <CardContent className="space-y-4">
         <TextField
@@ -654,7 +654,7 @@ export function CreateCampaignForm({
           }}
           columns={3}
         />
-        {fieldError('objective') && <p role="alert" className="-mt-4 text-sm text-red-700">{fieldError('objective')}</p>}
+        {fieldError('objective') && <p role="alert" className="-mt-4 text-sm text-black/60">{fieldError('objective')}</p>}
         <CampaignChoiceCards
           label="Buying type"
           options={[{ label: 'Auction', value: 'Auction' }, { label: 'Reservation', value: 'Reservation' }]}
@@ -664,19 +664,19 @@ export function CreateCampaignForm({
             markTouched('buyingType')
           }}
         />
-        {fieldError('buyingType') && <p role="alert" className="-mt-4 text-sm text-red-700">{fieldError('buyingType')}</p>}
-        <div className="space-y-4 rounded-lg border border-black/10 p-4">
+        {fieldError('buyingType') && <p role="alert" className="-mt-4 text-sm text-black/60">{fieldError('buyingType')}</p>}
+        <div className="space-y-4 rounded-lg border border-black/12 p-4">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1">
               <Label htmlFor="special-category">Special ad category</Label>
-              <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Select this if your campaign relates to a regulated category.</p>
+              <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Select this if your campaign relates to a regulated category.</p>
             </div>
             <Switch id="special-category" checked={draft.specialCategory} onCheckedChange={(checked) => toggleSwitch('specialCategory', checked)} />
           </div>
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1">
               <Label htmlFor="ab-test">A/B test</Label>
-              <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Keep this off unless you want to compare creative variants.</p>
+              <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Keep this off unless you want to compare creative variants.</p>
             </div>
             <Switch id="ab-test" checked={draft.abTest} onCheckedChange={(checked) => toggleSwitch('abTest', checked)} />
           </div>
@@ -687,7 +687,7 @@ export function CreateCampaignForm({
     <Card>
       <CardHeader>
         <CardTitle>Ad Set</CardTitle>
-        <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Choose audience, placements, budget, and schedule.</p>
+        <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Choose audience, placements, budget, and schedule.</p>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -725,7 +725,7 @@ export function CreateCampaignForm({
         </div>
         <SelectableChips label="Interests" options={[...campaignInterestOptions]} selected={draft.interests} onToggle={(value) => toggle('interests', value)} />
         <div className="space-y-4">
-          <h3 className="font-semibold text-[var(--ra-ink,_#111827)]">Location</h3>
+          <h3 className="font-semibold text-[var(--ra-ink,#000000)]">Location</h3>
           <div className="space-y-2">
             <Label htmlFor="country">Country</Label>
             <Select value={draft.country} onValueChange={(value) => updateDraft('country', value)}>
@@ -758,7 +758,7 @@ export function CreateCampaignForm({
                 aria-describedby={pinError ? 'pin-code-error' : undefined}
                 placeholder="Add a PIN code"
               />
-              {pinError && <p id="pin-code-error" className="text-sm text-red-700">{pinError}</p>}
+              {pinError && <p id="pin-code-error" className="text-sm text-black/60">{pinError}</p>}
             </div>
             <Button type="button" variant="outline" onClick={addPin}>Add PIN</Button>
           </div>
@@ -766,7 +766,7 @@ export function CreateCampaignForm({
             <ul aria-label="Selected PIN codes" className="flex flex-wrap gap-2">
               {draft.pins.map((pin) => (
                 <li key={pin}>
-                  <button type="button" onClick={() => updateDraft('pins', draft.pins.filter((item) => item !== pin))} className="rounded-lg bg-[var(--ra-soft,_#F3F1EC)] px-3 py-1.5 text-sm text-[var(--ra-ink,_#111827)]">
+                  <button type="button" onClick={() => updateDraft('pins', draft.pins.filter((item) => item !== pin))} className="rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] px-3 py-1.5 text-sm text-[var(--ra-ink,#000000)]">
                     {pin}<span className="ml-2" aria-label={`Remove ${pin}`}>×</span>
                   </button>
                 </li>
@@ -796,8 +796,8 @@ export function CreateCampaignForm({
         <SelectableChips label="Devices" options={advertiserDevices} selected={draft.devices} onToggle={(value) => toggle('devices', value)} />
         <SelectableChips label="Operating systems" options={[...campaignOperatingSystems]} selected={draft.operatingSystems} onToggle={(value) => toggle('operatingSystems', value)} />
         <SelectableChips label="Placements" options={[...campaignPlacementOptions]} selected={draft.placements} onToggle={(value) => toggle('placements', value)} />
-        <div className="space-y-4 rounded-lg border border-black/10 p-4">
-          <h3 className="font-semibold text-[var(--ra-ink,_#111827)]">Budget</h3>
+        <div className="space-y-4 rounded-lg border border-black/12 p-4">
+          <h3 className="font-semibold text-[var(--ra-ink,#000000)]">Budget</h3>
           <CampaignChoiceCards
             label="Budget type"
             options={[{ label: 'Daily budget', value: 'daily' }, { label: 'Lifetime budget', value: 'lifetime' }]}
@@ -807,7 +807,7 @@ export function CreateCampaignForm({
               markTouched('budgetType')
             }}
           />
-          {fieldError('budgetType') && <p role="alert" className="-mt-4 text-sm text-red-700">{fieldError('budgetType')}</p>}
+          {fieldError('budgetType') && <p role="alert" className="-mt-4 text-sm text-black/60">{fieldError('budgetType')}</p>}
           <TextField
             id="budget"
             label="Budget (₹)"
@@ -825,15 +825,15 @@ export function CreateCampaignForm({
           <TextField id="end-date" label="End date" type="date" value={draft.endDate} onChange={(value) => updateDraft('endDate', value)} onBlur={() => markTouched('endDate')} error={fieldError('endDate')} />
         </div>
         <TextField id="frequency-cap" label="Frequency cap (impressions per person)" type="number" min={1} value={draft.frequencyCap} onChange={(value) => updateDraft('frequencyCap', value)} />
-        <section aria-label="Mock audience meter" className="space-y-3 rounded-lg bg-[var(--ra-soft,_#F3F1EC)] p-4">
+        <section aria-label="Mock audience meter" className="space-y-3 rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-semibold text-[var(--ra-ink,_#111827)]">Audience setup</h3>
-            <span className="text-sm text-[var(--ra-ink,_#111827)]">
+            <h3 className="font-semibold text-[var(--ra-ink,#000000)]">Audience setup</h3>
+            <span className="text-sm text-[var(--ra-ink,#000000)]">
               {draft.country && (draft.city || draft.state) && draft.interests.length ? 'Focused configuration' : draft.country || draft.interests.length ? 'Partially configured' : 'Not configured'}
             </span>
           </div>
           <Progress value={draft.country && (draft.city || draft.state) && draft.interests.length ? 100 : draft.country || draft.interests.length ? 50 : 0} aria-label="Mock audience configuration completeness" />
-          <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Mock configuration indicator only. It does not estimate audience size or reach.</p>
+          <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Mock configuration indicator only. It does not estimate audience size or reach.</p>
         </section>
         <Accordion type="single" collapsible value={advancedOpen ? 'advanced' : ''} onValueChange={(value) => setAdvancedOpen(value === 'advanced')}>
           <AccordionItem value="advanced">
@@ -856,12 +856,12 @@ export function CreateCampaignForm({
                 }}
                 columns={3}
               />
-              {fieldError('adUnit') && <p role="alert" className="-mt-4 text-sm text-red-700">{fieldError('adUnit')}</p>}
+              {fieldError('adUnit') && <p role="alert" className="-mt-4 text-sm text-black/60">{fieldError('adUnit')}</p>}
               <TextField id="capping" label="Additional capping notes" value={draft.capping} onChange={(value) => updateDraft('capping', value)} placeholder="Optional delivery cap notes" />
               <TextField id="blacklist" label="Blacklist / whitelist" value={draft.blacklist} onChange={(value) => updateDraft('blacklist', value)} placeholder="Optional domains or categories" />
               <TextField id="ip-range" label="IP range" value={draft.ipRange} onChange={(value) => updateDraft('ipRange', value)} placeholder="Optional CIDR range" />
               <TextField id="custom-bid" label="Custom bid (₹)" type="number" min={0} value={draft.customBid} onChange={(value) => updateDraft('customBid', value)} />
-              <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Delivery, pricing, capping, and targeting rules require real backend enforcement before launch.</p>
+              <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Delivery, pricing, capping, and targeting rules require real backend enforcement before launch.</p>
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -871,7 +871,7 @@ export function CreateCampaignForm({
     <Card>
       <CardHeader>
         <CardTitle>Ad</CardTitle>
-        <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Add creative and preview how the ad may appear.</p>
+        <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Add creative and preview how the ad may appear.</p>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
@@ -884,12 +884,12 @@ export function CreateCampaignForm({
             onChange={handleImageChange}
             aria-describedby={imageError ? 'creative-image-error' : undefined}
           />
-          <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">PNG, JPEG, or WebP up to 2 MB. Stored locally in this browser.</p>
-          {imageError && <p id="creative-image-error" role="alert" className="text-sm text-red-700">{imageError}</p>}
+          <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">PNG, JPEG, or WebP up to 2 MB. Stored locally in this browser.</p>
+          {imageError && <p id="creative-image-error" role="alert" className="text-sm text-black/60">{imageError}</p>}
           {draft.imageDataUrl && (
-            <div className="flex items-center gap-3 rounded-lg border border-black/10 p-3">
+            <div className="flex items-center gap-3 rounded-lg border border-black/12 p-3">
               <Image src={draft.imageDataUrl} alt="Campaign creative thumbnail" width={80} height={56} unoptimized className="h-14 w-20 rounded-lg object-cover" />
-              <p className="min-w-0 flex-1 truncate text-sm text-[var(--ra-ink,_#111827)]">{draft.imageName}</p>
+              <p className="min-w-0 flex-1 truncate text-sm text-[var(--ra-ink,#000000)]">{draft.imageName}</p>
               <Button
                 type="button"
                 variant="outline"
@@ -926,7 +926,7 @@ export function CreateCampaignForm({
             rows={3}
             placeholder="Describe the offer or message"
           />
-          {fieldError('primaryText') && <p id="primary-text-error" className="text-sm text-red-700">{fieldError('primaryText')}</p>}
+          {fieldError('primaryText') && <p id="primary-text-error" className="text-sm text-black/60">{fieldError('primaryText')}</p>}
         </div>
         <div className="space-y-2">
           <Label htmlFor="description">Description</Label>
@@ -946,7 +946,7 @@ export function CreateCampaignForm({
             </SelectTrigger>
             <SelectContent>{campaignCallToActions.map((cta) => <SelectItem key={cta} value={cta}>{cta}</SelectItem>)}</SelectContent>
           </Select>
-          {fieldError('callToAction') && <p role="alert" className="text-sm text-red-700">{fieldError('callToAction')}</p>}
+          {fieldError('callToAction') && <p role="alert" className="text-sm text-black/60">{fieldError('callToAction')}</p>}
         </div>
         <TextField
           id="landing-url"
@@ -981,7 +981,7 @@ export function CreateCampaignForm({
           </div>
         </div>
         {!canPublish && (
-          <p role="status" className="text-sm text-amber-800">
+          <p role="status" className="text-sm text-[var(--ra-orange)]">
             Complete the required fields in the missing-info list before publishing.
           </p>
         )}
@@ -1031,23 +1031,23 @@ export function CreateCampaignForm({
             <Card>
               <CardHeader>
                 <CardTitle>Review campaign</CardTitle>
-                <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Review the values you entered before the mock publish action.</p>
+                <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Review the values you entered before the mock publish action.</p>
               </CardHeader>
               <CardContent className="space-y-5">
-                <p className="rounded-lg bg-[var(--ra-soft,_#F3F1EC)] p-3 text-sm text-[var(--ra-ink,_#111827)]">
+                <p className="rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-3 text-sm text-[var(--ra-ink,#000000)]">
                   Nothing has been filled in automatically. “Not set” means you have not entered a value.
                 </p>
                 {missingRequired.length > 0 && (
-                  <section aria-labelledby="missing-required-title" className="rounded-lg border border-amber-300 bg-amber-50 p-4">
-                    <h3 id="missing-required-title" className="font-semibold text-amber-950">Missing required information</h3>
-                    <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-amber-900">
+                  <section aria-labelledby="missing-required-title" className="rounded-lg border border-[var(--ra-orange)] bg-[var(--ra-orange)] p-4">
+                    <h3 id="missing-required-title" className="font-semibold text-[var(--ra-orange)]">Missing required information</h3>
+                    <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-[var(--ra-orange)]">
                       {missingRequired.map((field) => <li key={field}>{validationErrors[field]}</li>)}
                     </ul>
                   </section>
                 )}
-                <section aria-labelledby="optional-missing-title" className="rounded-lg border border-black/10 p-4">
-                  <h3 id="optional-missing-title" className="font-semibold text-[var(--ra-ink,_#111827)]">Optional information not provided</h3>
-                  <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">
+                <section aria-labelledby="optional-missing-title" className="rounded-lg border border-black/12 p-4">
+                  <h3 id="optional-missing-title" className="font-semibold text-[var(--ra-ink,#000000)]">Optional information not provided</h3>
+                  <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
                     {!draft.country && <li>No country targeting is selected; no location is assumed.</li>}
                     {!draft.interests.length && <li>No interest targeting is selected.</li>}
                     {!draft.imageDataUrl && <li>No creative image is uploaded; the preview shows a placeholder.</li>}

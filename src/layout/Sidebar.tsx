@@ -208,7 +208,7 @@ export function Sidebar({
 }: SidebarProps) {
   return (
     <>
-      <aside className={`console-scrollbar sticky top-0 z-30 hidden h-full shrink-0 overflow-hidden border-r border-black/10 bg-white px-3 py-4 text-sidebar-foreground transition-[width] duration-200 lg:block ${isCollapsed ? 'w-20' : 'w-64'}`}>
+      <aside className={`console-scrollbar sticky top-0 z-30 hidden h-full shrink-0 overflow-hidden border-r border-black/12 bg-white px-3 py-4 text-sidebar-foreground transition-[width] duration-200 lg:block ${isCollapsed ? 'w-20' : 'w-64'}`}>
         <NavigationContent
           role={role}
           onClose={onClose}
@@ -218,7 +218,7 @@ export function Sidebar({
         />
       </aside>
       <Sheet open={isOpen} onOpenChange={(open) => { if (!open) onClose() }}>
-        <SheetContent side="left" className="console-scrollbar w-64 overflow-y-auto border-r border-black/10 bg-white px-3 py-6 text-sidebar-foreground sm:max-w-64">
+        <SheetContent side="left" className="console-scrollbar w-64 overflow-y-auto border-r border-black/12 bg-white px-3 py-6 text-sidebar-foreground sm:max-w-64">
           <SheetTitle className="sr-only">Console navigation</SheetTitle>
           <NavigationContent
             role={role}

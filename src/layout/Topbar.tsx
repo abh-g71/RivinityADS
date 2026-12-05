@@ -79,7 +79,7 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
   }
 
   return (
-    <header className="sticky top-0 z-20 flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border-b border-black/10 bg-white px-3 py-1 sm:px-4 md:h-12 md:flex-nowrap md:py-0">
+    <header className="sticky top-0 z-20 flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border-b border-black/12 bg-white px-3 py-1 sm:px-4 md:h-12 md:flex-nowrap md:py-0">
       <Button
         variant="ghost"
         className="h-9 w-9 shrink-0 px-0"

@@ -7,7 +7,7 @@ import { makePostalLocation } from '@/features/advertiser/locationSuggestions'
 
 const LeafletMap = dynamic(() => import('./LeafletMap'), {
   ssr: false,
-  loading: () => <div className="h-72 rounded-lg border border-black/10 bg-[var(--ra-soft,_#F3F1EC)]" aria-label="Loading map" />,
+  loading: () => <div className="h-72 rounded-lg border border-black/12 bg-[var(--ra-soft,rgba(0,0,0,0.03))]" aria-label="Loading map" />,
 })
 
 type MultiLocationProps = { locations: CampaignTargetLocation[]; onChange: (locations: CampaignTargetLocation[]) => void }

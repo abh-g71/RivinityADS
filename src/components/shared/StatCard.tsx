@@ -22,14 +22,14 @@ export function StatCard({ label, value, detail = 'Mock data' }: StatCardProps) 
     <Card className="p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-[var(--ra-ink-secondary,_#4B5563)]">{label}</p>
-          <p className="mt-2 break-words text-2xl font-semibold tabular-nums text-[var(--ra-ink,_#111827)]">{value}</p>
+          <p className="truncate text-sm font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{label}</p>
+          <p className="mt-2 break-words text-2xl font-semibold tabular-nums text-[var(--ra-ink,#000000)]">{value}</p>
         </div>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ra-soft,_#F3F1EC)] text-[var(--ra-ink-secondary,_#4B5563)]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
           <Icon className="h-4 w-4" aria-hidden="true" />
         </span>
       </div>
-      <p className="mt-2 text-xs text-[var(--ra-ink-secondary,_#4B5563)]">{detail}</p>
+      <p className="mt-2 text-xs text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{detail}</p>
     </Card>
   )
 }

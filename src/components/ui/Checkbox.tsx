@@ -14,10 +14,10 @@ export function Checkbox({ label, id, className = '', ...props }: CheckboxProps)
       <input
         id={checkboxId}
         type="checkbox"
-        className={`mt-0.5 h-4 w-4 cursor-pointer rounded border-black/10 accent-primary ${className}`}
+        className={`mt-0.5 h-4 w-4 cursor-pointer rounded border-black/12 accent-primary ${className}`}
         {...props}
       />
-      <span className="text-sm text-[var(--ra-ink,_#111827)]">{label}</span>
+      <span className="text-sm text-[var(--ra-ink,#000000)]">{label}</span>
     </label>
   )
 }

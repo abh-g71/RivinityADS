@@ -64,7 +64,7 @@ export default function PublisherPlacementsPage() {
   }
 
   const columns: DataTableColumn<PublisherPlacement>[] = [
-    { key: 'name', header: 'Placement', render: (placement) => <span className="font-medium text-[var(--ra-ink,_#111827)]">{placement.name}</span> },
+    { key: 'name', header: 'Placement', render: (placement) => <span className="font-medium text-[var(--ra-ink,#000000)]">{placement.name}</span> },
     { key: 'website', header: 'Website', render: (placement) => placement.website },
     { key: 'format', header: 'Format', render: (placement) => placement.format },
     { key: 'status', header: 'Status', render: (placement) => placement.status },
@@ -76,11 +76,11 @@ export default function PublisherPlacementsPage() {
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Ad Placements' }]}
         title="Ad Placements"
         description="Create a mock placement and preview a placeholder ad snippet."
-        action={<Link href="#create-placement" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,_#38BDF8)] px-4 py-2 text-sm font-semibold text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-cta-hover,_#0EA5E9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">Create placement</Link>}
+        action={<Link href="#create-placement" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Create placement</Link>}
       />
 
       <Card id="create-placement" className="mt-4 p-4">
-        <h2 className="text-lg font-semibold text-[var(--ra-ink,_#111827)]">Create placement</h2>
+        <h2 className="text-lg font-semibold text-[var(--ra-ink,#000000)]">Create placement</h2>
         <form className="mt-5 grid gap-5 lg:grid-cols-2" onSubmit={createPlacement} noValidate>
           <Select
               id="placement-website"
@@ -107,7 +107,7 @@ export default function PublisherPlacementsPage() {
           />
 
           <fieldset className="lg:col-span-2">
-            <legend className="mb-2 text-sm font-medium text-[var(--ra-ink,_#111827)]">Ad format</legend>
+            <legend className="mb-2 text-sm font-medium text-[var(--ra-ink,#000000)]">Ad format</legend>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {publisherAdFormats.map((option) => (
                 <label key={option} className="cursor-pointer">
@@ -121,8 +121,8 @@ export default function PublisherPlacementsPage() {
                     onBlur={() => setTouched((current) => ({ ...current, format: true }))}
                     aria-describedby={touched.format && formatError ? 'placement-format-error' : undefined}
                   />
-                  <Card className={`p-4 text-center text-sm font-medium text-[var(--ra-ink,_#111827)] transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--ra-violet,_#7C3AED)] ${
-                    format === option ? 'border-[var(--ra-violet,_#7C3AED)] bg-[var(--ra-soft,_#F3F1EC)] text-[var(--ra-ink,_#111827)] ring-1 ring-[var(--ra-violet,_#7C3AED)]' : 'hover:border-[var(--ra-violet,_#7C3AED)]'
+                  <Card className={`p-4 text-center text-sm font-medium text-[var(--ra-ink,#000000)] transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--ra-ink,#000000)] ${
+                    format === option ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-[var(--ra-ink,#000000)] ring-1 ring-[var(--ra-ink,#000000)]' : 'hover:border-[var(--ra-ink,#000000)]'
                   }`}>
                     {option}
                   </Card>
@@ -140,20 +140,20 @@ export default function PublisherPlacementsPage() {
         <Card className="mt-4 p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-semibold text-[var(--ra-ink,_#111827)]">Ad code</h2>
-              <p className="mt-1 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Mock snippet only; the reserved .example endpoint does not serve ads.</p>
+              <h2 className="text-lg font-semibold text-[var(--ra-ink,#000000)]">Ad code</h2>
+              <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Mock snippet only; the reserved .example endpoint does not serve ads.</p>
             </div>
             <Button type="button" variant="outline" onClick={copyAdCode}>Copy</Button>
           </div>
           <pre className="mt-4 overflow-x-auto rounded-lg bg-dark-card p-4 text-sm text-white">
             <code>{adCode}</code>
           </pre>
-          {copyMessage && <p className="mt-2 text-sm text-[var(--ra-ink-secondary,_#4B5563)]" role="status">{copyMessage}</p>}
+          {copyMessage && <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]" role="status">{copyMessage}</p>}
         </Card>
       )}
 
       <section aria-labelledby="existing-placements" className="mt-8">
-        <h2 id="existing-placements" className="mb-4 text-lg font-semibold text-[var(--ra-ink,_#111827)]">Existing placements</h2>
+        <h2 id="existing-placements" className="mb-4 text-lg font-semibold text-[var(--ra-ink,#000000)]">Existing placements</h2>
         {placements.length > 0 ? (
           <DataTable label="Ad placements" columns={columns} rows={placements} />
         ) : (

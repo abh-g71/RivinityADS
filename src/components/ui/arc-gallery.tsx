@@ -449,12 +449,12 @@ export function ArcGallery({
                 height={1000}
                 unoptimized
                 loading={index === 0 ? 'eager' : 'lazy'}
-                className="block h-auto w-full border border-white/20"
+                className="block h-auto w-full border border-white"
               />
               <figcaption className="mt-4 flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <h3 className="text-xl font-semibold text-white">{item.title}</h3>
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-white/70">{item.caption}</p>
+                  <p className="mt-2 max-w-2xl text-sm leading-6 text-white">{item.caption}</p>
                 </div>
                 {index === items.length - 1 && footerAction}
               </figcaption>

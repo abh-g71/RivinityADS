@@ -8,7 +8,7 @@ type Event = { who: 'You' | 'Support'; text: string; when: string }
 type Ticket = { id: string; subject: string; category: string; status: Status; files: string[]; events: Event[] }
 
 const CATEGORIES = ['Billing and payments', 'Campaigns', 'Ad review', 'Technical problem', 'Account', 'Other']
-const DOT: Record<Status, string> = { Open: 'bg-[var(--ra-violet,_#7C3AED)]', 'In progress': 'bg-[var(--ra-cta,_#38BDF8)]', Resolved: 'bg-[var(--ra-mint,_#6EE7B7)]' }
+const DOT: Record<Status, string> = { Open: 'bg-[var(--ra-ink,#000000)]', 'In progress': 'bg-[var(--ra-cta,#000000)]', Resolved: 'bg-[var(--ra-green)]' }
 const MAX_FILES = 3
 const MAX_MB = 5
 
@@ -29,7 +29,7 @@ const START: Ticket[] = [
   },
 ]
 
-const field = 'w-full rounded-md border border-black/10 bg-white px-3 py-2 text-sm text-[var(--ra-ink,_#111827)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]'
+const field = 'w-full rounded-md border border-black/12 bg-white px-3 py-2 text-sm text-[var(--ra-ink,#000000)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]'
 
 export default function SupportPage() {
   const [tickets, setTickets] = useState<Ticket[]>(START)
@@ -93,73 +93,73 @@ export default function SupportPage() {
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Support</p>
-        <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,_#111827)]">Support</h1>
-        <p className="mt-1 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Tell us what is wrong. Replies here are sample data; no real support team is connected.</p>
+        <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Support</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Support</h1>
+        <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Tell us what is wrong. Replies here are sample data; no real support team is connected.</p>
       </div>
 
       <div className="grid grid-cols-12 items-start gap-4">
-        <form onSubmit={submit} noValidate className="col-span-12 space-y-3 rounded-lg border border-black/10 bg-white p-4 xl:col-span-5" aria-label="New ticket">
-          <h2 className="text-base font-semibold text-[var(--ra-ink,_#111827)]">New ticket</h2>
-          <label className="block text-sm font-medium text-[var(--ra-ink,_#111827)]">Category
+        <form onSubmit={submit} noValidate className="col-span-12 space-y-3 rounded-lg border border-black/12 bg-white p-4 xl:col-span-5" aria-label="New ticket">
+          <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">New ticket</h2>
+          <label className="block text-sm font-medium text-[var(--ra-ink,#000000)]">Category
             <select value={category} onChange={(e) => setCategory(e.target.value)} className={`${field} mt-1`}>
               {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
             </select>
           </label>
-          <label className="block text-sm font-medium text-[var(--ra-ink,_#111827)]">Subject
+          <label className="block text-sm font-medium text-[var(--ra-ink,#000000)]">Subject
             <input value={subject} onChange={(e) => setSubject(e.target.value)} onBlur={() => setTouched(true)} aria-invalid={subjectBad} placeholder="Short summary" className={`${field} mt-1`} />
-            {subjectBad && <span role="alert" className="text-sm text-red-700">Enter a subject.</span>}
+            {subjectBad && <span role="alert" className="text-sm text-black/60">Enter a subject.</span>}
           </label>
-          <label className="block text-sm font-medium text-[var(--ra-ink,_#111827)]">Description
+          <label className="block text-sm font-medium text-[var(--ra-ink,#000000)]">Description
             <textarea value={description} onChange={(e) => setDescription(e.target.value)} onBlur={() => setTouched(true)} rows={3} aria-invalid={descBad} placeholder="What happened? What did you expect?" className={`${field} mt-1`} />
-            {descBad && <span role="alert" className="text-sm text-red-700">Write at least 10 characters.</span>}
+            {descBad && <span role="alert" className="text-sm text-black/60">Write at least 10 characters.</span>}
           </label>
           <div>
-            <p className="text-sm font-medium text-[var(--ra-ink,_#111827)]">Attachments <span className="font-normal text-[var(--ra-ink-secondary,_#4B5563)]">(optional, up to {MAX_FILES} files, {MAX_MB} MB each)</span></p>
+            <p className="text-sm font-medium text-[var(--ra-ink,#000000)]">Attachments <span className="font-normal text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">(optional, up to {MAX_FILES} files, {MAX_MB} MB each)</span></p>
             <input ref={input} type="file" multiple accept="image/*,.pdf" onChange={(e) => pick(e.target.files)} className="sr-only" id="attach" />
-            <label htmlFor="attach" className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-md border border-black/10 px-3 py-2 text-sm font-medium text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)]">
+            <label htmlFor="attach" className="mt-1 inline-flex cursor-pointer items-center gap-2 rounded-md border border-black/12 px-3 py-2 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">
               <Paperclip className="h-4 w-4" aria-hidden="true" /> Add files
             </label>
-            {fileError && <p role="alert" className="mt-1 text-sm text-red-700">{fileError}</p>}
+            {fileError && <p role="alert" className="mt-1 text-sm text-black/60">{fileError}</p>}
             {files.length > 0 && (
               <ul className="mt-2 space-y-1">
                 {files.map((f, i) => (
-                  <li key={f.name + i} className="flex items-center justify-between gap-2 rounded-md bg-[var(--ra-soft,_#F3F1EC)] px-3 py-1.5 text-sm text-[var(--ra-ink,_#111827)]">
+                  <li key={f.name + i} className="flex items-center justify-between gap-2 rounded-md bg-[var(--ra-soft,rgba(0,0,0,0.03))] px-3 py-1.5 text-sm text-[var(--ra-ink,#000000)]">
                     <span className="truncate">{f.name}</span>
-                    <button type="button" aria-label={`Remove ${f.name}`} onClick={() => setFiles((l) => l.filter((_, j) => j !== i))} className="text-[var(--ra-ink-secondary,_#4B5563)] hover:text-[var(--ra-ink,_#111827)]"><X className="h-4 w-4" aria-hidden="true" /></button>
+                    <button type="button" aria-label={`Remove ${f.name}`} onClick={() => setFiles((l) => l.filter((_, j) => j !== i))} className="text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]"><X className="h-4 w-4" aria-hidden="true" /></button>
                   </li>
                 ))}
               </ul>
             )}
           </div>
-          <button type="submit" className="rounded-md bg-[var(--ra-cta,_#38BDF8)] px-4 py-2 text-sm font-semibold text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-cta-hover,_#0EA5E9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">Submit ticket</button>
-          {sent && <p role="status" className="text-sm text-green-700">{sent}</p>}
+          <button type="submit" className="rounded-md bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Submit ticket</button>
+          {sent && <p role="status" className="text-sm text-[var(--ra-green)]">{sent}</p>}
         </form>
 
         <div className="col-span-12 space-y-4 xl:col-span-7">
-          <section className="rounded-lg border border-black/10 bg-white" aria-label="My tickets">
+          <section className="rounded-lg border border-black/12 bg-white" aria-label="My tickets">
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-              <h2 className="text-base font-semibold text-[var(--ra-ink,_#111827)]">My tickets</h2>
-              <div role="tablist" aria-label="Filter tickets" className="inline-flex rounded-md bg-[var(--ra-soft,_#F3F1EC)] p-0.5">
+              <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">My tickets</h2>
+              <div role="tablist" aria-label="Filter tickets" className="inline-flex rounded-md bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
                 {(['All', 'Open', 'In progress', 'Resolved'] as const).map((f) => (
                   <button key={f} type="button" role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
-                    className={`rounded px-3 py-1.5 text-sm font-medium ${filter === f ? 'bg-[var(--ra-cta,_#38BDF8)] text-[var(--ra-ink,_#111827)]' : 'text-[var(--ra-ink-secondary,_#4B5563)] hover:text-[var(--ra-ink,_#111827)]'}`}>{f}</button>
+                    className={`rounded px-3 py-1.5 text-sm font-medium ${filter === f ? 'bg-[var(--ra-cta,#000000)] text-[var(--ra-ink,#000000)]' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>{f}</button>
                 ))}
               </div>
             </div>
             {shown.length === 0 ? (
-              <p className="border-t border-black/10 p-4 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">No tickets here.</p>
+              <p className="border-t border-black/12 p-4 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">No tickets here.</p>
             ) : (
-              <ul className="divide-y divide-border border-t border-black/10">
+              <ul className="divide-y divide-border border-t border-black/12">
                 {shown.map((t) => (
                   <li key={t.id}>
                     <button type="button" onClick={() => setSelected(t.id)} aria-current={selected === t.id}
-                      className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-[var(--ra-soft,_#F3F1EC)] ${selected === t.id ? 'bg-[var(--ra-soft,_#F3F1EC)]' : ''}`}>
+                      className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] ${selected === t.id ? 'bg-[var(--ra-soft,rgba(0,0,0,0.03))]' : ''}`}>
                       <span className="min-w-0">
-                        <span className="block truncate text-sm font-medium text-[var(--ra-ink,_#111827)]">{t.subject}</span>
-                        <span className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{t.id} · {t.category}</span>
+                        <span className="block truncate text-sm font-medium text-[var(--ra-ink,#000000)]">{t.subject}</span>
+                        <span className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{t.id} · {t.category}</span>
                       </span>
-                      <span className="inline-flex shrink-0 items-center gap-2 text-sm text-[var(--ra-ink,_#111827)]"><span className={`h-2 w-2 rounded-full ${DOT[t.status]}`} aria-hidden="true" />{t.status}</span>
+                      <span className="inline-flex shrink-0 items-center gap-2 text-sm text-[var(--ra-ink,#000000)]"><span className={`h-2 w-2 rounded-full ${DOT[t.status]}`} aria-hidden="true" />{t.status}</span>
                     </button>
                   </li>
                 ))}
@@ -168,29 +168,29 @@ export default function SupportPage() {
           </section>
 
           {ticket && (
-            <section className="rounded-lg border border-black/10 bg-white p-4" aria-label="Ticket history">
+            <section className="rounded-lg border border-black/12 bg-white p-4" aria-label="Ticket history">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-semibold text-[var(--ra-ink,_#111827)]">{ticket.subject}</h2>
-                  <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{ticket.id} · {ticket.category}</p>
+                  <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">{ticket.subject}</h2>
+                  <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{ticket.id} · {ticket.category}</p>
                 </div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-black/10 px-2.5 py-1 text-sm font-medium text-[var(--ra-ink,_#111827)]"><span className={`h-2 w-2 rounded-full ${DOT[ticket.status]}`} aria-hidden="true" />{ticket.status}</span>
+                <span className="inline-flex items-center gap-2 rounded-full border border-black/12 px-2.5 py-1 text-sm font-medium text-[var(--ra-ink,#000000)]"><span className={`h-2 w-2 rounded-full ${DOT[ticket.status]}`} aria-hidden="true" />{ticket.status}</span>
               </div>
               {ticket.files.length > 0 && (
-                <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-[var(--ra-ink-secondary,_#4B5563)]"><Paperclip className="h-3.5 w-3.5" aria-hidden="true" />{ticket.files.join(', ')}</p>
+                <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><Paperclip className="h-3.5 w-3.5" aria-hidden="true" />{ticket.files.join(', ')}</p>
               )}
-              <ol className="mt-4 space-y-3 border-l border-black/10 pl-4">
+              <ol className="mt-4 space-y-3 border-l border-black/12 pl-4">
                 {ticket.events.map((ev, i) => (
                   <li key={i} className="relative">
-                    <span className={`absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full ${ev.who === 'You' ? 'bg-[#4B5563]' : 'bg-[var(--ra-cta,_#38BDF8)]'}`} aria-hidden="true" />
-                    <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]"><span className="font-medium text-[var(--ra-ink,_#111827)]">{ev.who}</span> · {ev.when}</p>
-                    <p className="mt-0.5 whitespace-pre-wrap text-sm text-[var(--ra-ink,_#111827)]">{ev.text}</p>
+                    <span className={`absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full ${ev.who === 'You' ? 'bg-[rgba(0,0,0,0.60)]' : 'bg-[var(--ra-cta,#000000)]'}`} aria-hidden="true" />
+                    <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><span className="font-medium text-[var(--ra-ink,#000000)]">{ev.who}</span> · {ev.when}</p>
+                    <p className="mt-0.5 whitespace-pre-wrap text-sm text-[var(--ra-ink,#000000)]">{ev.text}</p>
                   </li>
                 ))}
               </ol>
               <form onSubmit={sendReply} className="mt-4 flex gap-2">
                 <input value={reply} onChange={(e) => setReply(e.target.value)} placeholder={ticket.status === 'Resolved' ? 'Reply to reopen this ticket' : 'Add a message'} aria-label="Add a message" className={field} />
-                <button type="submit" disabled={!reply.trim()} className="shrink-0 rounded-md border border-black/10 px-4 py-2 text-sm font-medium text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)] disabled:opacity-50">Send</button>
+                <button type="submit" disabled={!reply.trim()} className="shrink-0 rounded-md border border-black/12 px-4 py-2 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] disabled:opacity-50">Send</button>
               </form>
             </section>
           )}

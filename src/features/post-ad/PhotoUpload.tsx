@@ -51,18 +51,18 @@ export function PhotoUpload() {
           addFiles(e.dataTransfer.files)
         }}
         className={`rounded-lg border-2 border-dashed p-3 text-center transition-colors ${
-          dragging ? 'border-[var(--ra-violet,_#7C3AED)] bg-[var(--ra-soft,_#F3F1EC)]' : 'border-black/10'
+          dragging ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-soft,rgba(0,0,0,0.03))]' : 'border-black/12'
         }`}
       >
-        <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Drag photos here, or</p>
+        <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Drag photos here, or</p>
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="mt-2 rounded-lg border border-black/10 px-3 py-1.5 text-sm font-medium hover:bg-[var(--ra-soft,_#F3F1EC)]"
+          className="mt-2 rounded-lg border border-black/12 px-3 py-1.5 text-sm font-medium hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]"
         >
           Choose files
         </button>
-        <p className="mt-2 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Up to 8 images</p>
+        <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Up to 8 images</p>
         <input
           ref={inputRef}
           type="file"
@@ -79,14 +79,14 @@ export function PhotoUpload() {
       {photos.length > 0 && (
         <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
           {photos.map((p) => (
-            <li key={p.id} className="group relative aspect-square overflow-hidden rounded-lg border border-black/10">
+            <li key={p.id} className="group relative aspect-square overflow-hidden rounded-lg border border-black/12">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.url} alt={p.name} className="h-full w-full object-cover" />
               <button
                 type="button"
                 onClick={() => remove(p.id)}
                 aria-label={`Remove ${p.name}`}
-                className="absolute right-1 top-1 h-6 w-6 rounded-full bg-[var(--ra-cta,_#38BDF8)]/80 text-sm text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-cta,_#38BDF8)]"
+                className="absolute right-1 top-1 h-6 w-6 rounded-full bg-[var(--ra-cta,#000000)]/80 text-sm text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta,#000000)]"
               >
                 ✕
               </button>

@@ -27,7 +27,7 @@ function TrafficBarChart({ rows }: { rows: TrafficSample[] }) {
         className="h-56 min-w-[420px] w-full"
       >
         <title>Mock daily impressions by country</title>
-        <line x1="20" y1={plotHeight} x2={chartWidth - 20} y2={plotHeight} className="stroke-slate-300" />
+        <line x1="20" y1={plotHeight} x2={chartWidth - 20} y2={plotHeight} className="stroke-black/20" />
         {rows.map((row, index) => {
           const value = Number(row.dailyImpressions.replaceAll(',', ''))
           const height = Math.max(2, (value / maxValue) * (plotHeight - 22))
@@ -38,7 +38,7 @@ function TrafficBarChart({ rows }: { rows: TrafficSample[] }) {
               <title>{`${row.country}: ${row.dailyImpressions} mock daily impressions`}</title>
               <rect x={x} y={y} width={barWidth} height={height} rx="8" className="fill-brand-600" />
               <text x={x + barWidth / 2} y={y - 7} textAnchor="middle" className="fill-foreground text-sm">{row.dailyImpressions}</text>
-              <text x={x + barWidth / 2} y="196" textAnchor="middle" className="fill-slate-600 text-sm">{row.country}</text>
+              <text x={x + barWidth / 2} y="196" textAnchor="middle" className="fill-black/60 text-sm">{row.country}</text>
             </g>
           )
         })}
@@ -66,7 +66,7 @@ export default function TrafficChartPage() {
       render: (row) => (
         <Link
           href={`/campaigns/new?${new URLSearchParams({ country: row.country, adUnit }).toString()}`}
-          className="font-semibold text-[var(--ra-ink,_#111827)] hover:underline"
+          className="font-semibold text-[var(--ra-ink,#000000)] hover:underline"
         >
           Create campaign
         </Link>
@@ -80,7 +80,7 @@ export default function TrafficChartPage() {
         breadcrumbs={[{ label: 'Advertiser' }, { label: 'Traffic Chart' }]}
         title="Traffic Chart"
         description="Mock sample view only. It does not represent live traffic or pricing."
-        action={<Link href="/campaigns/new" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,_#38BDF8)] px-4 py-2 text-sm font-semibold text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-cta-hover,_#0EA5E9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">Create campaign</Link>}
+        action={<Link href="/campaigns/new" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Create campaign</Link>}
       />
 
       <Card className="mt-6 p-4 sm:p-5">
@@ -91,18 +91,18 @@ export default function TrafficChartPage() {
           <Select label="Country" value={country} onChange={(event) => setCountry(event.target.value)} options={[{ value: '', label: 'Any country' }, ...advertiserCountries.map((value) => ({ value, label: value }))]} />
           <Select label="OS" value={os} onChange={(event) => setOs(event.target.value)} options={[{ value: '', label: 'Any OS' }, ...['Android', 'iOS', 'Windows', 'macOS'].map((value) => ({ value, label: value }))]} />
         </div>
-        <p className="mt-3 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Country narrows this mock sample. Traffic type, device, and OS are illustrative only because those dimensions are not included in the mock data. No live inventory lookup is performed.</p>
+        <p className="mt-3 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Country narrows this mock sample. Traffic type, device, and OS are illustrative only because those dimensions are not included in the mock data. No live inventory lookup is performed.</p>
       </Card>
 
       <section aria-label="Mock traffic samples" className="mt-6">
         {visibleRows.length ? (
           <div className="space-y-5">
             <Card className="p-4 sm:p-5">
-              <h2 className="mb-3 text-lg font-semibold text-[var(--ra-ink,_#111827)]">Daily impressions by country</h2>
+              <h2 className="mb-3 text-lg font-semibold text-[var(--ra-ink,#000000)]">Daily impressions by country</h2>
               <TrafficBarChart rows={visibleRows} />
-              <p className="mt-2 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Illustrative mock figures only; not a forecast or live delivery estimate.</p>
+              <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Illustrative mock figures only; not a forecast or live delivery estimate.</p>
             </Card>
-            {illustrativeFilters && <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Selected illustrative filter values are not applied to the mock rows.</p>}
+            {illustrativeFilters && <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Selected illustrative filter values are not applied to the mock rows.</p>}
             <DataTable label="Mock traffic chart" columns={columns} rows={visibleRows} />
           </div>
         ) : (

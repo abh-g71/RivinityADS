@@ -15,16 +15,16 @@ const SITES: { name: string; status: SiteStatus; impressions: number; clicks: nu
   { name: 'gadgetreviews.example', status: 'In review', impressions: 0, clicks: 0, earnings: 0 },
 ]
 const FORMATS = [
-  { name: 'Native Banner', value: 4180, color: '#7C3AED' },
-  { name: 'Interstitial', value: 2650, color: '#6EE7B7' },
-  { name: 'Social Bar', value: 1920, color: '#4B5563' },
-  { name: 'In-Page Push', value: 1110, color: '#14121D' },
+  { name: 'Native Banner', value: 4180, color: '#000000' },
+  { name: 'Interstitial', value: 2650, color: 'var(--ra-green)' },
+  { name: 'Social Bar', value: 1920, color: 'rgba(0,0,0,0.60)' },
+  { name: 'In-Page Push', value: 1110, color: '#000000' },
 ]
 const COUNTRIES = [
-  { name: 'India', value: 5240, color: '#7C3AED' },
-  { name: 'United States', value: 2310, color: '#7C3AED' },
-  { name: 'United Kingdom', value: 1280, color: '#7C3AED' },
-  { name: 'Canada', value: 1030, color: '#7C3AED' },
+  { name: 'India', value: 5240, color: '#000000' },
+  { name: 'United States', value: 2310, color: '#000000' },
+  { name: 'United Kingdom', value: 1280, color: '#000000' },
+  { name: 'Canada', value: 1030, color: '#000000' },
 ]
 const PAYOUT_MIN = 10000
 const DELTAS: Record<7 | 30, Record<string, number>> = {
@@ -98,12 +98,12 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
 }
 
 /* ---------- Small parts ---------- */
-const CARD = 'rounded-lg border border-black/10 bg-white p-4'
+const CARD = 'rounded-lg border border-black/12 bg-white p-4'
 
 function Trend({ value }: { value: number }) {
   const up = value >= 0
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-sm font-medium ${up ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-sm font-medium ${up ? 'bg-[var(--ra-green)] text-[var(--ra-green)]' : 'bg-black text-black/60'}`}>
       {up ? <ArrowUpRight className="h-3 w-3" aria-hidden="true" /> : <ArrowDownRight className="h-3 w-3" aria-hidden="true" />}
       {Math.abs(value).toFixed(1)}%
     </span>
@@ -111,10 +111,10 @@ function Trend({ value }: { value: number }) {
 }
 function Tabs<T extends string | number>({ items, value, onChange, label }: { items: T[]; value: T; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="tablist" aria-label={label} className="inline-flex rounded-md bg-[var(--ra-soft,_#F3F1EC)] p-0.5">
+    <div role="tablist" aria-label={label} className="inline-flex rounded-md bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
       {items.map((it) => (
         <button key={String(it)} type="button" role="tab" aria-selected={value === it} onClick={() => onChange(it)}
-          className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${value === it ? 'bg-[var(--ra-cta,_#38BDF8)] text-[var(--ra-ink,_#111827)]' : 'text-[var(--ra-ink-secondary,_#4B5563)] hover:text-[var(--ra-ink,_#111827)]'}`}>
+          className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${value === it ? 'bg-[var(--ra-cta,#000000)] text-[var(--ra-ink,#000000)]' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>
           {typeof it === 'number' ? `${it} days` : it}
         </button>
       ))}
@@ -129,10 +129,10 @@ function HBars({ rows }: { rows: { name: string; value: number; color: string }[
       {rows.map((r, i) => (
         <li key={r.name}>
           <div className="flex items-baseline justify-between text-sm">
-            <span className="text-[var(--ra-ink,_#111827)]">{r.name}</span>
-            <span className="tabular-nums text-[var(--ra-ink,_#111827)]">{inr(r.value)}</span>
+            <span className="text-[var(--ra-ink,#000000)]">{r.name}</span>
+            <span className="tabular-nums text-[var(--ra-ink,#000000)]">{inr(r.value)}</span>
           </div>
-          <div className="mt-1.5 h-2 w-full rounded-full bg-[var(--ra-soft,_#F3F1EC)]">
+          <div className="mt-1.5 h-2 w-full rounded-full bg-[var(--ra-soft,rgba(0,0,0,0.03))]">
             <div className="h-2 rounded-full" style={{ width: on ? `${(r.value / max) * 100}%` : '0%', background: r.color, transition: `width 800ms ease-out ${i * 80}ms` }} />
           </div>
         </li>
@@ -153,7 +153,7 @@ function Donut({ parts }: { parts: { name: string; value: number; color: string 
     <div className="flex flex-col items-center gap-5 sm:flex-row">
       <div className="relative h-40 w-40 shrink-0">
         <svg viewBox="0 0 180 180" className="h-full w-full -rotate-90" role="img" aria-label="Earnings by ad format">
-          <circle cx="90" cy="90" r={r} fill="none" stroke="#F3F1EC" strokeWidth="22" />
+          <circle cx="90" cy="90" r={r} fill="none" stroke="rgba(0,0,0,0.03)" strokeWidth="22" />
           {segments.map((s) => (
             <circle
               key={s.name}
@@ -170,15 +170,15 @@ function Donut({ parts }: { parts: { name: string; value: number; color: string 
           ))}
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Total</p>
-          <p className="text-lg font-semibold tabular-nums text-[var(--ra-ink,_#111827)]"><Count value={total} format={inr} /></p>
+          <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Total</p>
+          <p className="text-lg font-semibold tabular-nums text-[var(--ra-ink,#000000)]"><Count value={total} format={inr} /></p>
         </div>
       </div>
       <ul className="w-full min-w-0 space-y-2.5 text-sm">
         {parts.map((p) => (
           <li key={p.name} className="flex items-center justify-between gap-3">
-            <span className="flex min-w-0 items-center gap-2 text-[var(--ra-ink,_#111827)]"><span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: p.color }} aria-hidden="true" /><span className="truncate">{p.name}</span></span>
-            <span className="tabular-nums text-[var(--ra-ink,_#111827)]">{Math.round((p.value / total) * 100)}%</span>
+            <span className="flex min-w-0 items-center gap-2 text-[var(--ra-ink,#000000)]"><span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: p.color }} aria-hidden="true" /><span className="truncate">{p.name}</span></span>
+            <span className="tabular-nums text-[var(--ra-ink,#000000)]">{Math.round((p.value / total) * 100)}%</span>
           </li>
         ))}
       </ul>
@@ -212,21 +212,21 @@ function LineChart({ cur, prev, labels, money }: { cur: number[]; prev: number[]
         const gy = T + (1 - t) * (H - T - B)
         return (
           <g key={t}>
-            <line x1={L} x2={W - Rt} y1={gy} y2={gy} stroke="#E5E1D8" strokeDasharray="3 4" />
-            <text x={L - 8} y={gy + 4} textAnchor="end" fontSize="11" fill="#4B5563">{money ? `${R}${compact(max * t)}` : compact(max * t)}</text>
+            <line x1={L} x2={W - Rt} y1={gy} y2={gy} stroke="rgba(0,0,0,0.12)" strokeDasharray="3 4" />
+            <text x={L - 8} y={gy + 4} textAnchor="end" fontSize="11" fill="rgba(0,0,0,0.60)">{money ? `${R}${compact(max * t)}` : compact(max * t)}</text>
           </g>
         )
       })}
-      <path d={`${smooth(pc)} L${x(n - 1)},${H - B} L${x(0)},${H - B} Z`} fill="#7C3AED" fillOpacity={on ? 0.06 : 0} style={{ transition: 'fill-opacity 900ms ease-out 400ms' }} />
-      <path d={smooth(pp)} fill="none" stroke="#4B5563" strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
-      <path d={smooth(pc)} pathLength={1} fill="none" stroke="#7C3AED" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={1} strokeDashoffset={on ? 0 : 1} style={{ transition: 'stroke-dashoffset 1100ms ease-out' }} />
-      {labels.map((l, i) => (i % step === 0 ? <text key={l + i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="#4B5563">{l}</text> : null))}
-      <line x1={x(idx)} x2={x(idx)} y1={T} y2={H - B} stroke="#4B5563" strokeOpacity="0.5" />
-      <circle cx={x(idx)} cy={y(cur[idx])} r="4.5" fill="white" stroke="#7C3AED" strokeWidth="2.5" />
-      <rect x={bx} y={T - 2} width="160" height="54" rx="6" fill="#14121D" />
-      <text x={bx + 12} y={T + 14} fontSize="10" fill="#E5E7EB">{labels[idx]}</text>
+      <path d={`${smooth(pc)} L${x(n - 1)},${H - B} L${x(0)},${H - B} Z`} fill="#000000" fillOpacity={on ? 0.06 : 0} style={{ transition: 'fill-opacity 900ms ease-out 400ms' }} />
+      <path d={smooth(pp)} fill="none" stroke="rgba(0,0,0,0.60)" strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
+      <path d={smooth(pc)} pathLength={1} fill="none" stroke="#000000" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={1} strokeDashoffset={on ? 0 : 1} style={{ transition: 'stroke-dashoffset 1100ms ease-out' }} />
+      {labels.map((l, i) => (i % step === 0 ? <text key={l + i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="rgba(0,0,0,0.60)">{l}</text> : null))}
+      <line x1={x(idx)} x2={x(idx)} y1={T} y2={H - B} stroke="rgba(0,0,0,0.60)" strokeOpacity="0.5" />
+      <circle cx={x(idx)} cy={y(cur[idx])} r="4.5" fill="white" stroke="#000000" strokeWidth="2.5" />
+      <rect x={bx} y={T - 2} width="160" height="54" rx="6" fill="#000000" />
+      <text x={bx + 12} y={T + 14} fontSize="10" fill="rgba(0,0,0,0.12)">{labels[idx]}</text>
       <text x={bx + 12} y={T + 30} fontSize="12" fill="white">This period {fmt(cur[idx])}</text>
-      <text x={bx + 12} y={T + 46} fontSize="12" fill="#E5E7EB">Previous {fmt(prev[idx])}</text>
+      <text x={bx + 12} y={T + 46} fontSize="12" fill="rgba(0,0,0,0.12)">Previous {fmt(prev[idx])}</text>
     </svg>
   )
 }
@@ -263,12 +263,12 @@ export default function PublisherDashboardPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Publisher / Home</p>
-          <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,_#111827)]">Home</h1>
+          <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Publisher / Home</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Home</h1>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Tabs label="Date range" items={[7, 30] as (7 | 30)[]} value={range} onChange={setRange} />
-          <Link href="/publisher/websites" className="inline-flex items-center gap-2 rounded-md bg-[var(--ra-cta,_#38BDF8)] px-3 py-2 text-sm font-semibold text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-cta-hover,_#0EA5E9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet,_#7C3AED)]">
+          <Link href="/publisher/websites" className="inline-flex items-center gap-2 rounded-md bg-[var(--ra-cta,#000000)] px-3 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
             <Plus className="h-4 w-4" aria-hidden="true" /> Add website
           </Link>
         </div>
@@ -278,9 +278,9 @@ export default function PublisherDashboardPage() {
         {kpis.map((k, i) => (
           <Reveal key={k.label} delay={i * 80}>
             <div className={CARD}>
-              <p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{k.label}</p>
+              <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{k.label}</p>
               <div className="mt-1.5 flex items-center justify-between gap-2">
-                <p className="truncate text-2xl font-semibold tabular-nums text-[var(--ra-ink,_#111827)]"><Count value={k.value} format={k.format} /></p>
+                <p className="truncate text-2xl font-semibold tabular-nums text-[var(--ra-ink,#000000)]"><Count value={k.value} format={k.format} /></p>
                 <Trend value={DELTAS[range][k.label]} />
               </div>
             </div>
@@ -294,12 +294,12 @@ export default function PublisherDashboardPage() {
             <section className={CARD} aria-label={metric}>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <Tabs label="Metric" items={['Earnings', 'Impressions', 'Clicks'] as Metric[]} value={metric} onChange={setMetric} />
-                <div className="flex items-center gap-4 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">
-                  <span className="inline-flex items-center gap-2"><span className="h-0.5 w-4 bg-[var(--ra-violet,_#7C3AED)]" aria-hidden="true" />This period</span>
-                  <span className="inline-flex items-center gap-2"><span className="h-0 w-4 border-t-2 border-dashed border-black/10" aria-hidden="true" />Previous</span>
+                <div className="flex items-center gap-4 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
+                  <span className="inline-flex items-center gap-2"><span className="h-0.5 w-4 bg-[var(--ra-ink,#000000)]" aria-hidden="true" />This period</span>
+                  <span className="inline-flex items-center gap-2"><span className="h-0 w-4 border-t-2 border-dashed border-black/12" aria-hidden="true" />Previous</span>
                 </div>
               </div>
-              <p className="mt-3 text-xl font-semibold tabular-nums text-[var(--ra-ink,_#111827)]">{money ? inr(total) : num(total)} <span className="text-sm font-normal text-[var(--ra-ink-secondary,_#4B5563)]">in the last {range} days</span></p>
+              <p className="mt-3 text-xl font-semibold tabular-nums text-[var(--ra-ink,#000000)]">{money ? inr(total) : num(total)} <span className="text-sm font-normal text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">in the last {range} days</span></p>
               <div className="mt-2"><LineChart key={`${metric}-${range}`} cur={cur} prev={prev} labels={labels} money={money} /></div>
             </section>
           </Reveal>
@@ -309,30 +309,30 @@ export default function PublisherDashboardPage() {
           <Reveal delay={380}>
             <section className={CARD} aria-label="Next payout">
               <div className="flex items-baseline justify-between">
-                <h2 className="text-base font-semibold text-[var(--ra-ink,_#111827)]">Next payout</h2>
-                <p className="text-sm tabular-nums text-[var(--ra-ink,_#111827)]">{inr(totalEarn)} / {inr(PAYOUT_MIN)}</p>
+                <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">Next payout</h2>
+                <p className="text-sm tabular-nums text-[var(--ra-ink,#000000)]">{inr(totalEarn)} / {inr(PAYOUT_MIN)}</p>
               </div>
-              <div className="mt-3 h-1.5 w-full rounded-full bg-[var(--ra-soft,_#F3F1EC)]">
+              <div className="mt-3 h-1.5 w-full rounded-full bg-[var(--ra-soft,rgba(0,0,0,0.03))]">
                 <div className="h-1.5 rounded-full bg-progress" style={{ width: on ? `${payoutPct}%` : '0%', transition: 'width 800ms ease-out' }} />
               </div>
-              <p className="mt-2 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">{payoutPct}% of the minimum payout. {inr(PAYOUT_MIN - totalEarn)} to go.</p>
+              <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{payoutPct}% of the minimum payout. {inr(PAYOUT_MIN - totalEarn)} to go.</p>
             </section>
           </Reveal>
           <Reveal delay={460}>
             <section className={CARD} aria-label="Tasks to complete">
-              <h2 className="text-base font-semibold text-[var(--ra-ink,_#111827)]">Tasks to complete</h2>
+              <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">Tasks to complete</h2>
               <ul className="mt-2 divide-y divide-border">
                 {inReview && (
                   <li className="flex items-center gap-3 py-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--ra-soft,_#F3F1EC)] text-[var(--ra-ink-secondary,_#4B5563)]"><Clock className="h-4 w-4" aria-hidden="true" /></span>
-                    <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium text-[var(--ra-ink,_#111827)]">{inReview.name} is in review</p><p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Usually a day or two</p></div>
-                    <Link href="/publisher/websites" className="shrink-0 rounded-full border border-black/10 px-3 py-1.5 text-sm font-medium text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)]">View</Link>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><Clock className="h-4 w-4" aria-hidden="true" /></span>
+                    <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium text-[var(--ra-ink,#000000)]">{inReview.name} is in review</p><p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Usually a day or two</p></div>
+                    <Link href="/publisher/websites" className="shrink-0 rounded-full border border-black/12 px-3 py-1.5 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">View</Link>
                   </li>
                 )}
                 <li className="flex items-center gap-3 py-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--ra-soft,_#F3F1EC)] text-[var(--ra-ink-secondary,_#4B5563)]"><Wallet className="h-4 w-4" aria-hidden="true" /></span>
-                  <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium text-[var(--ra-ink,_#111827)]">Add a payout method</p><p className="text-sm text-[var(--ra-ink-secondary,_#4B5563)]">Needed to get paid</p></div>
-                  <Link href="/publisher/payments" className="shrink-0 rounded-full border border-black/10 px-3 py-1.5 text-sm font-medium text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)]">Add</Link>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><Wallet className="h-4 w-4" aria-hidden="true" /></span>
+                  <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium text-[var(--ra-ink,#000000)]">Add a payout method</p><p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Needed to get paid</p></div>
+                  <Link href="/publisher/payments" className="shrink-0 rounded-full border border-black/12 px-3 py-1.5 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">Add</Link>
                 </li>
               </ul>
             </section>
@@ -343,28 +343,28 @@ export default function PublisherDashboardPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Reveal delay={540}>
           <section className={`${CARD} h-full`} aria-label="Earnings by ad format">
-            <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,_#111827)]">Earnings by ad format</h2>
+            <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,#000000)]">Earnings by ad format</h2>
             <Donut parts={FORMATS} />
           </section>
         </Reveal>
         <Reveal delay={620}>
           <section className={`${CARD} h-full`} aria-label="Earnings by country">
-            <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,_#111827)]">Earnings by country</h2>
+            <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,#000000)]">Earnings by country</h2>
             <HBars rows={COUNTRIES} />
           </section>
         </Reveal>
       </div>
 
       <Reveal delay={700}>
-        <section className="overflow-hidden rounded-lg border border-black/10 bg-white" aria-label="Websites">
+        <section className="overflow-hidden rounded-lg border border-black/12 bg-white" aria-label="Websites">
           <div className="flex items-center justify-between gap-3 px-4 py-3">
-            <h2 className="text-base font-semibold text-[var(--ra-ink,_#111827)]">Websites</h2>
-            <Link href="/publisher/websites" className="rounded-md border border-black/10 px-3 py-1.5 text-sm font-medium text-[var(--ra-ink,_#111827)] hover:bg-[var(--ra-soft,_#F3F1EC)]">Manage</Link>
+            <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">Websites</h2>
+            <Link href="/publisher/websites" className="rounded-md border border-black/12 px-3 py-1.5 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">Manage</Link>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead>
-                <tr className="border-y border-black/10 text-sm text-[var(--ra-ink-secondary,_#4B5563)]">
+                <tr className="border-y border-black/12 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
                   <th className="px-4 py-3 font-medium">Website</th>
                   <th className="px-3 py-3 font-medium">Status</th>
                   <th className="px-3 py-3 text-right font-medium">Impressions</th>
@@ -374,9 +374,9 @@ export default function PublisherDashboardPage() {
               </thead>
               <tbody>
                 {SITES.map((s) => (
-                  <tr key={s.name} className="border-b border-black/10 last:border-0">
-                    <td className="px-4 py-3 font-medium text-[var(--ra-ink,_#111827)]">{s.name}</td>
-                    <td className="px-3 py-3"><span className="inline-flex items-center gap-2 text-[var(--ra-ink,_#111827)]"><span className={`h-2 w-2 rounded-full ${s.status === 'Approved' ? 'bg-[var(--ra-mint,_#6EE7B7)]' : 'bg-[var(--ra-violet,_#7C3AED)]'}`} aria-hidden="true" />{s.status}</span></td>
+                  <tr key={s.name} className="border-b border-black/12 last:border-0">
+                    <td className="px-4 py-3 font-medium text-[var(--ra-ink,#000000)]">{s.name}</td>
+                    <td className="px-3 py-3"><span className="inline-flex items-center gap-2 text-[var(--ra-ink,#000000)]"><span className={`h-2 w-2 rounded-full ${s.status === 'Approved' ? 'bg-[var(--ra-green)]' : 'bg-[var(--ra-ink,#000000)]'}`} aria-hidden="true" />{s.status}</span></td>
                     <td className="px-3 py-3 text-right tabular-nums">{s.impressions ? num(s.impressions * scale) : '\u2014'}</td>
                     <td className="px-3 py-3 text-right tabular-nums">{s.clicks ? num(s.clicks * scale) : '\u2014'}</td>
                     <td className="px-4 py-3 text-right tabular-nums">{s.earnings ? inr(s.earnings * scale) : '\u2014'}</td>
