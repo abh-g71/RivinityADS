@@ -86,7 +86,7 @@ export function PhotoUpload() {
                 type="button"
                 onClick={() => remove(p.id)}
                 aria-label={`Remove ${p.name}`}
-                className="absolute right-1 top-1 h-6 w-6 rounded-full bg-[var(--ra-cta,#000000)]/80 text-sm text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta,#000000)]"
+                className="absolute right-1 top-1 h-6 w-6 rounded-full bg-[var(--ra-cta,#000000)]/80 text-sm text-[var(--ra-on-ink)] hover:bg-[var(--ra-cta,#000000)]"
               >
                 ✕
               </button>

@@ -1,10 +1,12 @@
 import { BarChart3, CreditCard, Eye, MousePointer2, Percent, Target, type LucideIcon } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
+import { CountUp } from '@/components/shared/CountUp'
 
 type StatCardProps = {
   label: string
   value: string
   detail?: string
+  animate?: boolean
 }
 
 const iconRules: Array<{ pattern: RegExp; icon: LucideIcon }> = [
@@ -15,7 +17,7 @@ const iconRules: Array<{ pattern: RegExp; icon: LucideIcon }> = [
   { pattern: /(conversion|lead|goal)/, icon: Target },
 ]
 
-export function StatCard({ label, value, detail = 'Mock data' }: StatCardProps) {
+export function StatCard({ label, value, detail = 'Mock data', animate = false }: StatCardProps) {
   const Icon = iconRules.find(({ pattern }) => pattern.test(label.toLowerCase()))?.icon ?? BarChart3
 
   return (
@@ -23,7 +25,7 @@ export function StatCard({ label, value, detail = 'Mock data' }: StatCardProps) 
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{label}</p>
-          <p className="mt-2 break-words text-2xl font-semibold tabular-nums text-[var(--ra-ink,#000000)]">{value}</p>
+          <p className="mt-2 break-words text-2xl font-semibold tabular-nums text-[var(--ra-ink,#000000)]">{animate ? <CountUp value={value} /> : value}</p>
         </div>
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
           <Icon className="h-4 w-4" aria-hidden="true" />

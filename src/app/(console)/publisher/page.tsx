@@ -103,7 +103,7 @@ const CARD = 'rounded-lg border border-black/12 bg-white p-4'
 function Trend({ value }: { value: number }) {
   const up = value >= 0
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-sm font-medium ${up ? 'bg-[var(--ra-green)] text-[var(--ra-green)]' : 'bg-black text-black/60'}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-sm font-medium ${up ? 'bg-[var(--ra-green)] text-[var(--ra-green)]' : 'bg-black text-white/70'}`}>
       {up ? <ArrowUpRight className="h-3 w-3" aria-hidden="true" /> : <ArrowDownRight className="h-3 w-3" aria-hidden="true" />}
       {Math.abs(value).toFixed(1)}%
     </span>
@@ -114,7 +114,7 @@ function Tabs<T extends string | number>({ items, value, onChange, label }: { it
     <div role="tablist" aria-label={label} className="inline-flex rounded-md bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
       {items.map((it) => (
         <button key={String(it)} type="button" role="tab" aria-selected={value === it} onClick={() => onChange(it)}
-          className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${value === it ? 'bg-[var(--ra-cta,#000000)] text-[var(--ra-ink,#000000)]' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>
+          className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${value === it ? 'bg-[var(--ra-cta,#000000)] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>
           {typeof it === 'number' ? `${it} days` : it}
         </button>
       ))}
@@ -268,7 +268,7 @@ export default function PublisherDashboardPage() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Tabs label="Date range" items={[7, 30] as (7 | 30)[]} value={range} onChange={setRange} />
-          <Link href="/publisher/websites" className="inline-flex items-center gap-2 rounded-md bg-[var(--ra-cta,#000000)] px-3 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
+          <Link href="/publisher/websites" className="inline-flex items-center gap-2 rounded-md bg-[var(--ra-cta,#000000)] px-3 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
             <Plus className="h-4 w-4" aria-hidden="true" /> Add website
           </Link>
         </div>
@@ -376,7 +376,7 @@ export default function PublisherDashboardPage() {
                 {SITES.map((s) => (
                   <tr key={s.name} className="border-b border-black/12 last:border-0">
                     <td className="px-4 py-3 font-medium text-[var(--ra-ink,#000000)]">{s.name}</td>
-                    <td className="px-3 py-3"><span className="inline-flex items-center gap-2 text-[var(--ra-ink,#000000)]"><span className={`h-2 w-2 rounded-full ${s.status === 'Approved' ? 'bg-[var(--ra-green)]' : 'bg-[var(--ra-ink,#000000)]'}`} aria-hidden="true" />{s.status}</span></td>
+                    <td className="px-3 py-3"><span className="inline-flex items-center gap-2 text-white"><span className={`h-2 w-2 rounded-full ${s.status === 'Approved' ? 'bg-[var(--ra-green)]' : 'bg-[var(--ra-ink,#000000)]'}`} aria-hidden="true" />{s.status}</span></td>
                     <td className="px-3 py-3 text-right tabular-nums">{s.impressions ? num(s.impressions * scale) : '\u2014'}</td>
                     <td className="px-3 py-3 text-right tabular-nums">{s.clicks ? num(s.clicks * scale) : '\u2014'}</td>
                     <td className="px-4 py-3 text-right tabular-nums">{s.earnings ? inr(s.earnings * scale) : '\u2014'}</td>

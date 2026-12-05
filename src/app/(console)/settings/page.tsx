@@ -161,14 +161,14 @@ export default function SettingsPage() {
         title={role === 'admin' ? 'Account settings' : 'Settings'}
         description="Manage prototype account preferences. All values are mock and browser-local."
         action={role === 'admin'
-          ? <Link href="/admin/settings" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Platform settings</Link>
-          : <a href="#profile-settings" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Edit profile</a>}
+          ? <Link href="/admin/settings" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Platform settings</Link>
+          : <a href="#profile-settings" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Edit profile</a>}
       />
 
       {role === 'admin' ? (
         <div className="space-y-4">
           <EmptyState title="Platform settings" description="Admin platform configuration is available in the dedicated settings workspace." />
-          <Link href="/admin/settings" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Open platform settings</Link>
+          <Link href="/admin/settings" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Open platform settings</Link>
         </div>
       ) : (
         <>

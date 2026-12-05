@@ -26,7 +26,7 @@ export function Step5Summary({ data }: StepProps) {
             type="button"
             onClick={() => setTab(t.id)}
             className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-              tab === t.id ? 'bg-[var(--ra-cta,#000000)] text-[var(--ra-ink,#000000)] shadow-sm' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]'
+              tab === t.id ? 'bg-[var(--ra-cta,#000000)] text-[var(--ra-on-ink)] shadow-sm' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]'
             }`}
           >
             {t.label}

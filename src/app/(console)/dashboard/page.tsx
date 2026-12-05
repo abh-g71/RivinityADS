@@ -1,9 +1,10 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { mockAdvertiserCampaigns, type CampaignStatus } from '@/data/advertiser'
+import { CountUp } from '@/components/shared/CountUp'
 
 type Range = 7 | 30 | 90
 type Metric = 'Impressions' | 'Clicks' | 'Spend'
@@ -43,9 +44,23 @@ function makeSeries(base: number, count: number, seed: number) {
   })
 }
 function Sparkline({ values, accent = false }: { values: number[]; accent?: boolean }) {
+  const lineRef = useRef<SVGPolylineElement>(null)
   const max = Math.max(...values)
   const points = values.map((value, index) => `${(index / (values.length - 1)) * 100},${28 - (value / max) * 24}`).join(' ')
-  return <svg viewBox="0 0 100 30" className="h-8 w-20 shrink-0" aria-hidden="true"><polyline points={points} fill="none" stroke={accent ? 'var(--ra-green)' : 'rgba(0,0,0,0.60)'} strokeWidth="1.5" vectorEffect="non-scaling-stroke" /></svg>
+  useEffect(() => {
+    const line = lineRef.current
+    if (!line || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const length = line.getTotalLength()
+    line.style.strokeDasharray = `${length}`
+    line.style.strokeDashoffset = `${length}`
+    const animation = line.animate([{ strokeDashoffset: length }, { strokeDashoffset: 0 }], {
+      duration: 1200,
+      easing: 'cubic-bezier(0, 0, 0.2, 1)',
+      fill: 'forwards',
+    })
+    return () => animation.cancel()
+  }, [])
+  return <svg viewBox="0 0 100 30" className="h-8 w-20 shrink-0" aria-hidden="true"><polyline ref={lineRef} points={points} fill="none" stroke={accent ? 'var(--ra-green)' : 'rgba(0,0,0,0.60)'} strokeWidth="1.5" vectorEffect="non-scaling-stroke" /></svg>
 }
 function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <section className={`min-w-0 rounded-xl border border-black/12 bg-white p-5 shadow-none ${className}`}>{children}</section>
@@ -62,13 +77,14 @@ function RangeBars({ values, range }: { values: number[]; range: Range }) {
       : values.map((_, index) => `W${index + 1}`)
   return <>
     <div className="mt-4 flex h-44 items-end justify-between gap-1.5" role="img" aria-label={`Daily spend for ${range} days`}>
-      {values.map((value, index) => <div key={index} className="group relative flex h-full min-w-0 flex-1 flex-col items-center justify-end" onMouseEnter={() => setHover(index)} onMouseLeave={() => setHover(null)} title={`${labels[index]}: ${inr(value)}`}><span className="mb-1 whitespace-nowrap font-sans text-sm leading-4 tabular-nums text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{inr(value)}</span><span className={`w-3 rounded-full transition-colors group-hover:bg-[var(--ra-green)] ${index === peak ? 'bg-[var(--ra-green)]' : 'bg-black/20'}`} style={{ height: `${Math.max(8, (value / max) * 100)}%` }} />{hover === index && <span className="absolute bottom-[calc(100%-12px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded bg-black px-2 py-1 font-sans text-sm tabular-nums text-white">{inr(value)}</span>}<span className="mt-1 font-sans text-sm leading-4 tabular-nums text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{labels[index]}</span></div>)}
+      {values.map((value, index) => <div key={index} className="group relative flex h-full min-w-0 flex-1 flex-col items-center justify-end" onMouseEnter={() => setHover(index)} onMouseLeave={() => setHover(null)} title={`${labels[index]}: ${inr(value)}`}><span className="mb-1 whitespace-nowrap font-sans text-sm leading-4 tabular-nums text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><CountUp value={inr(value)} delayMs={index * 25} /></span><span data-count-grow="y" className={`w-3 rounded-full transition-colors group-hover:bg-[var(--ra-green)] ${index === peak ? 'bg-[var(--ra-green)]' : 'bg-black/20'}`} style={{ height: `${Math.max(8, (value / max) * 100)}%` }} />{hover === index && <span className="absolute bottom-[calc(100%-12px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded bg-black px-2 py-1 font-sans text-sm tabular-nums text-white"><CountUp value={inr(value)} /></span>}<span className="mt-1 font-sans text-sm leading-4 tabular-nums text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{labels[index]}</span></div>)}
     </div>
-    <div className="mt-3 grid grid-cols-2 gap-3 border-t border-black/8 pt-3"><div><p className="text-sm text-black/45">Peak day</p><p className="mt-0.5 font-sans text-sm font-semibold tabular-nums text-[var(--ra-ink,#000000)]">{inr(max)}</p></div><div><p className="text-sm text-black/45">Avg daily spend</p><p className="mt-0.5 font-sans text-sm font-semibold tabular-nums text-[var(--ra-ink,#000000)]">{inr(avg)}</p></div></div>
+    <div className="mt-3 grid grid-cols-2 gap-3 border-t border-black/8 pt-3"><div><p className="text-sm text-black/45">Peak day</p><p className="mt-0.5 font-sans text-sm font-semibold tabular-nums text-[var(--ra-ink,#000000)]"><CountUp value={inr(max)} /></p></div><div><p className="text-sm text-black/45">Avg daily spend</p><p className="mt-0.5 font-sans text-sm font-semibold tabular-nums text-[var(--ra-ink,#000000)]"><CountUp value={inr(avg)} /></p></div></div>
   </>
 }
 function PerformanceChart({ metric, range, values }: { metric: Metric; range: Range; values: number[] }) {
   const [hover, setHover] = useState<number | null>(null)
+  const lineRef = useRef<SVGPolylineElement>(null)
   const W = 360, H = 164, left = 48, right = 8, top = 10, bottom = 18
   const max = Math.max(...values) * 1.12
   const x = (index: number) => left + index / (values.length - 1) * (W - left - right)
@@ -77,6 +93,19 @@ function PerformanceChart({ metric, range, values }: { metric: Metric; range: Ra
   const area = `${left},${H - bottom} ${line} ${W - right},${H - bottom}`
   const selected = hover ?? values.length - 1
   const valueLabel = (value: number) => metric === 'Spend' ? inr(value) : compact(value)
+  useEffect(() => {
+    const chartLine = lineRef.current
+    if (!chartLine || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const length = chartLine.getTotalLength()
+    chartLine.style.strokeDasharray = `${length}`
+    chartLine.style.strokeDashoffset = `${length}`
+    const animation = chartLine.animate([{ strokeDashoffset: length }, { strokeDashoffset: 0 }], {
+      duration: 1200,
+      easing: 'cubic-bezier(0, 0, 0.2, 1)',
+      fill: 'forwards',
+    })
+    return () => animation.cancel()
+  }, [])
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
@@ -92,13 +121,14 @@ function PerformanceChart({ metric, range, values }: { metric: Metric; range: Ra
       }}
     >
     {[0, 1, 2, 3].map((step) => { const value = Math.round(max * (3 - step) / 3); const gy = top + step / 3 * (H - top - bottom); return <g key={step}><line x1={left} x2={W - right} y1={gy} y2={gy} stroke="rgba(0,0,0,0.12)" /><text x={left - 6} y={gy + 4} textAnchor="end" fontFamily="var(--font-sans)" fontVariant="tabular-nums" fontSize="12" fill="rgba(0,0,0,0.60)">{valueLabel(value)}</text></g> })}
-    <polygon points={area} fill="var(--ra-green)" fillOpacity="0.09" /><polyline points={line} fill="none" stroke="var(--ra-green)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+    <polygon points={area} fill="var(--ra-green)" fillOpacity="0.09" /><polyline ref={lineRef} points={line} fill="none" stroke="var(--ra-green)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
     {hover !== null && <g><line x1={x(selected)} x2={x(selected)} y1={top} y2={H - bottom} stroke="rgba(0,0,0,0.45)" strokeDasharray="3 3" /><circle cx={x(selected)} cy={y(values[selected])} r="3.5" fill="#FFFFFF" stroke="var(--ra-green)" strokeWidth="2" /><rect x={Math.min(W - 74, Math.max(left, x(selected) - 34))} y={Math.max(top, y(values[selected]) - 25)} width="70" height="19" rx="3" fill="#000000" /><text x={Math.min(W - 74, Math.max(left, x(selected) - 34)) + 6} y={Math.max(top, y(values[selected]) - 25) + 13} fontFamily="var(--font-sans)" fontVariant="tabular-nums" fontSize="9" fill="#FFFFFF">{valueLabel(values[selected])}</text></g>}
     </svg>
   )
 }
 
 export default function AdvertiserDashboard() {
+  const dashboardRef = useRef<HTMLElement>(null)
   const [range, setRange] = useState<Range>(30)
   const [metric, setMetric] = useState<Metric>('Impressions')
   const spend = campaigns.reduce((total, campaign) => total + campaign.spend, 0)
@@ -138,10 +168,24 @@ export default function AdvertiserDashboard() {
   ]
   const formatMax = Math.max(1, ...formatSpend.map((format) => format.spend))
 
-  return <main className="space-y-4 text-[var(--ra-ink,#000000)]">
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const bars = dashboardRef.current?.querySelectorAll<HTMLElement>('[data-count-grow]') ?? []
+    const animations = Array.from(bars, (bar) => {
+      const axis = bar.dataset.countGrow === 'y' ? 'Y' : 'X'
+      bar.style.transformOrigin = axis === 'Y' ? 'center bottom' : 'left center'
+      return bar.animate(
+        [{ transform: `scale${axis}(0)` }, { transform: `scale${axis}(1)` }],
+        { duration: 1200, easing: 'cubic-bezier(0, 0, 0.2, 1)', fill: 'forwards' },
+      )
+    })
+    return () => animations.forEach((animation) => animation.cancel())
+  }, [])
+
+  return <main ref={dashboardRef} className="space-y-4 text-[var(--ra-ink,#000000)]">
     <header className="flex flex-wrap items-center justify-between gap-3"><div><h1 className="text-xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Overview</h1><p className="mt-0.5 text-sm text-[var(--ra-ink,#000000)]/75">Advertiser account <span className="mx-1 text-[var(--ra-ink,#000000)]/75">/</span><span className="font-sans tabular-nums">Nov 2026</span></p></div><div className="inline-flex rounded-lg border border-black/12/80 bg-white p-0.5" role="group" aria-label="Date range">{([7, 30, 90] as Range[]).map((days) => <button key={days} type="button" onClick={() => setRange(days)} aria-pressed={range === days} className={`rounded-md px-3 py-1.5 font-sans text-sm tabular-nums ${range === days ? 'bg-[var(--ra-green)] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:bg-black/8'}`}>{days}D</button>)}</div></header>
 
-    <section aria-label="Key performance indicators" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">{kpis.map((kpi) => <Panel key={kpi.label} className="flex flex-col justify-between"><div className="flex items-center justify-between gap-2"><div className="min-w-0"><p className="text-sm font-medium uppercase tracking-wide text-black/45">{kpi.label}</p><div className="mt-1 flex min-w-0 items-baseline gap-2"><p className="truncate font-sans text-2xl font-semibold tabular-nums tracking-tight text-[var(--ra-ink,#000000)]">{kpi.value}</p>{kpi.secondary && <span className="shrink-0 font-sans text-sm font-medium tabular-nums text-black/45">{kpi.secondary}</span>}</div></div><Sparkline values={kpi.values} accent={kpi.accent} /></div><p className="mt-2 text-sm text-black/45"><span className="font-sans tabular-nums text-[var(--ra-green)]">{kpi.delta}</span> <span className="ml-1">vs previous period</span></p></Panel>)}</section>
+    <section aria-label="Key performance indicators" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">{kpis.map((kpi, index) => <Panel key={kpi.label} className="flex flex-col justify-between"><div className="flex items-center justify-between gap-2"><div className="min-w-0"><p className="text-sm font-medium uppercase tracking-wide text-black/45">{kpi.label}</p><div className="mt-1 flex min-w-0 items-baseline gap-2"><p className="truncate font-sans text-2xl font-semibold tabular-nums tracking-tight text-[var(--ra-ink,#000000)]"><CountUp value={kpi.value} delayMs={index * 80} /></p>{kpi.secondary && <span className="shrink-0 font-sans text-sm font-medium tabular-nums text-black/45"><CountUp value={kpi.secondary} delayMs={index * 80} /></span>}</div></div><Sparkline values={kpi.values} accent={kpi.accent} /></div><p className="mt-2 text-sm text-black/45"><span className="font-sans tabular-nums text-[var(--ra-green)]"><CountUp value={kpi.delta} delayMs={index * 80} /></span> <span className="ml-1">vs previous period</span></p></Panel>)}</section>
 
     <section aria-label="Analytics and actions" className="grid grid-cols-1 gap-4 lg:grid-cols-12">
       <Panel className="lg:col-span-4"><div className="flex items-center justify-between"><h2 className="text-sm font-semibold text-[var(--ra-ink,#000000)]">Spend &amp; delivery growth</h2><span className="font-sans text-sm tabular-nums text-black/45">{range}D</span></div><RangeBars values={dailySpend} range={range} /></Panel>
@@ -150,9 +194,9 @@ export default function AdvertiserDashboard() {
     </section>
 
     <section aria-label="Breakdown and operations" className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-      <Panel className="overflow-hidden p-0 lg:col-span-5"><div className="flex items-center justify-between px-4 py-3"><div><h2 className="text-sm font-semibold text-[var(--ra-ink,#000000)]">Active campaigns</h2><p className="mt-0.5 text-sm text-black/45">Campaign delivery snapshot</p></div><Link href="/campaigns" className="text-sm font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-green)]">View all →</Link></div><table className="w-full table-fixed text-left text-sm"><colgroup><col className="w-[37%]" /><col className="w-[18%]" /><col className="w-[19%]" /><col className="w-[13%]" /><col className="w-[13%]" /></colgroup><thead><tr className="border-y border-black/12 bg-white text-sm uppercase tracking-wider text-black/45"><th className="px-1.5 py-2.5 font-medium">Campaign</th><th className="px-1 py-2.5 font-medium">Status</th><th className="px-1 py-2.5 text-right font-medium">Spend</th><th className="px-1 py-2.5 text-right font-medium">CTR</th><th className="px-1.5 py-2.5 text-right font-medium">ROAS</th></tr></thead><tbody>{campaigns.slice(0, 5).map((campaign) => { const rowCtr = campaign.impressions ? campaign.clicks / campaign.impressions * 100 : 0; const rowRoas = campaign.spend ? campaign.conversions * 100 / campaign.spend : 0; return <tr key={campaign.id} className="border-b border-black/8 last:border-0 hover:bg-white"><td className="px-1.5 py-2.5"><Link href={`/campaigns/${campaign.id}`} className="block truncate font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-green)]">{campaign.name}</Link></td><td className="px-1 py-2.5"><span className="inline-flex max-w-full items-center gap-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><i className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusDot[campaign.status]}`} /><span className="truncate">{campaign.status}</span></span></td><td className="whitespace-nowrap px-1 py-2.5 text-right font-sans tabular-nums">{inr(campaign.spend)}</td><td className="whitespace-nowrap px-1 py-2.5 text-right font-sans tabular-nums">{rowCtr.toFixed(2)}%</td><td className="whitespace-nowrap px-1.5 py-2.5 text-right font-sans tabular-nums">{rowRoas.toFixed(2)}x</td></tr> })}</tbody></table></Panel>
-      <Panel className="lg:col-span-4"><div className="flex items-center justify-between"><h2 className="text-sm font-semibold text-[var(--ra-ink,#000000)]">Spend by ad format</h2><span className="font-sans text-sm tabular-nums text-black/45">{inr(spend * scale)}</span></div><ul className="mt-3 space-y-3">{formatSpend.map((format, index) => { const share = spend ? format.spend / spend * 100 : 0; return <li key={format.name}><div className="mb-1 flex items-center justify-between gap-2 text-sm"><span className="text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{format.name}</span><span className="font-sans tabular-nums text-black/45">{inr(format.spend * scale)} <span className="ml-1 text-black/45">{share.toFixed(1)}%</span></span></div><div className="h-2 rounded-full bg-black/8"><div className={`h-full rounded-full ${index === 0 ? 'bg-[var(--ra-green)]' : 'bg-black/45'}`} style={{ width: `${format.spend / formatMax * 100}%` }} /></div></li> })}</ul></Panel>
-      <Panel className="lg:col-span-3"><h2 className="text-sm font-semibold text-[var(--ra-ink,#000000)]">Budget &amp; activity</h2><div className="mt-3 flex items-baseline justify-between gap-2"><span className="text-sm text-black/45">Monthly budget</span><span className="font-sans text-sm tabular-nums text-[var(--ra-ink,#000000)]">{inr(spend)} / {inr(22000)}</span></div><div className="mt-1.5 h-2 rounded-full bg-black/8"><div className="h-full rounded-full bg-[var(--ra-green)]" style={{ width: `${Math.min(100, spend / 22000 * 100)}%` }} /></div><ul className="mt-3 divide-y divide-zinc-100 border-t border-black/8">{activity.map((item) => <li key={item.label} className="flex items-center justify-between gap-2 py-2"><span className="truncate text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{item.label}</span><time className="shrink-0 font-sans text-sm tabular-nums text-black/45">{item.date}</time></li>)}</ul></Panel>
+      <Panel className="overflow-hidden p-0 lg:col-span-5"><div className="flex items-center justify-between px-4 py-3"><div><h2 className="text-sm font-semibold text-[var(--ra-ink,#000000)]">Active campaigns</h2><p className="mt-0.5 text-sm text-black/45">Campaign delivery snapshot</p></div><Link href="/campaigns" className="text-sm font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-green)]">View all →</Link></div><table className="w-full table-fixed text-left text-sm"><colgroup><col className="w-[37%]" /><col className="w-[18%]" /><col className="w-[19%]" /><col className="w-[13%]" /><col className="w-[13%]" /></colgroup><thead><tr className="border-y border-black/12 bg-white text-sm uppercase tracking-wider text-black/45"><th className="px-1.5 py-2.5 font-medium">Campaign</th><th className="px-1 py-2.5 font-medium">Status</th><th className="px-1 py-2.5 text-right font-medium">Spend</th><th className="px-1 py-2.5 text-right font-medium">CTR</th><th className="px-1.5 py-2.5 text-right font-medium">ROAS</th></tr></thead><tbody>{campaigns.slice(0, 5).map((campaign, index) => { const rowCtr = campaign.impressions ? campaign.clicks / campaign.impressions * 100 : 0; const rowRoas = campaign.spend ? campaign.conversions * 100 / campaign.spend : 0; return <tr key={campaign.id} className="border-b border-black/8 last:border-0 hover:bg-white"><td className="px-1.5 py-2.5"><Link href={`/campaigns/${campaign.id}`} className="block truncate font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-green)]">{campaign.name}</Link></td><td className="px-1 py-2.5"><span className="inline-flex max-w-full items-center gap-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><i className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusDot[campaign.status]}`} /><span className="truncate">{campaign.status}</span></span></td><td className="whitespace-nowrap px-1 py-2.5 text-right font-sans tabular-nums"><CountUp value={inr(campaign.spend)} delayMs={index * 80} /></td><td className="whitespace-nowrap px-1 py-2.5 text-right font-sans tabular-nums"><CountUp value={`${rowCtr.toFixed(2)}%`} delayMs={index * 80} /></td><td className="whitespace-nowrap px-1.5 py-2.5 text-right font-sans tabular-nums"><CountUp value={`${rowRoas.toFixed(2)}x`} delayMs={index * 80} /></td></tr> })}</tbody></table></Panel>
+      <Panel className="lg:col-span-4"><div className="flex items-center justify-between"><h2 className="text-sm font-semibold text-[var(--ra-ink,#000000)]">Spend by ad format</h2><span className="font-sans text-sm tabular-nums text-black/45"><CountUp value={inr(spend * scale)} /></span></div><ul className="mt-3 space-y-3">{formatSpend.map((format, index) => { const share = spend ? format.spend / spend * 100 : 0; return <li key={format.name}><div className="mb-1 flex items-center justify-between gap-2 text-sm"><span className="text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{format.name}</span><span className="font-sans tabular-nums text-black/45"><CountUp value={inr(format.spend * scale)} delayMs={index * 80} /> <span className="ml-1 text-black/45"><CountUp value={`${share.toFixed(1)}%`} delayMs={index * 80} /></span></span></div><div className="h-2 rounded-full bg-black/8"><div data-count-grow="x" className={`h-full rounded-full ${index === 0 ? 'bg-[var(--ra-green)]' : 'bg-black/45'}`} style={{ width: `${format.spend / formatMax * 100}%` }} /></div></li> })}</ul></Panel>
+      <Panel className="lg:col-span-3"><h2 className="text-sm font-semibold text-[var(--ra-ink,#000000)]">Budget &amp; activity</h2><div className="mt-3 flex items-baseline justify-between gap-2"><span className="text-sm text-black/45">Monthly budget</span><span className="font-sans text-sm tabular-nums text-[var(--ra-ink,#000000)]"><CountUp value={inr(spend)} /> / <CountUp value={inr(22000)} /></span></div><div className="mt-1.5 h-2 rounded-full bg-black/8"><div data-count-grow="x" className="h-full rounded-full bg-[var(--ra-green)]" style={{ width: `${Math.min(100, spend / 22000 * 100)}%` }} /></div><ul className="mt-3 divide-y divide-zinc-100 border-t border-black/8">{activity.map((item) => <li key={item.label} className="flex items-center justify-between gap-2 py-2"><span className="truncate text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{item.label}</span><time className="shrink-0 font-sans text-sm tabular-nums text-black/45">{item.date}</time></li>)}</ul></Panel>
     </section>
   </main>
 }

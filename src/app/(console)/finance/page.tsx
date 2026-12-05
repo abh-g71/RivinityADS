@@ -20,7 +20,7 @@ export default function FinancePage() {
         breadcrumbs={[{ label: 'Advertiser' }, { label: 'Finance' }]}
         title="Finance"
         description="Mock account overview. No payments or transactions are processed."
-        action={<Link href="/add-funds" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Add funds</Link>}
+        action={<Link href="/add-funds" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Add funds</Link>}
       />
 
       <Card className="mt-4 max-w-md p-4">

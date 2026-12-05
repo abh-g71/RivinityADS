@@ -23,10 +23,10 @@ export function AdPreview({ draft }: { draft: CampaignDraft }) {
       <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Sample preview of your campaign.</p>
     </div>
     {isLead && <div className="flex gap-2" role="tablist" aria-label="Preview type">
-      {(['Ad', 'Form'] as const).map((value) => <button key={value} role="tab" aria-selected={tab === value} type="button" onClick={() => setTab(value)} className={`rounded-lg border px-3 py-2 text-sm font-medium ${tab === value ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-cta,#000000)] text-[var(--ra-ink,#000000)]' : 'border-black/12 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]'}`}>{value}</button>)}
+      {(['Ad', 'Form'] as const).map((value) => <button key={value} role="tab" aria-selected={tab === value} type="button" onClick={() => setTab(value)} className={`rounded-lg border px-3 py-2 text-sm font-medium ${tab === value ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-cta,#000000)] text-[var(--ra-on-ink)]' : 'border-black/12 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]'}`}>{value}</button>)}
     </div>}
     {(!isAwareness || tab === 'Ad') && <div className="flex gap-2" role="group" aria-label="Preview placement">
-      {(['feed', 'story', 'banner'] as const).map((value) => <button key={value} type="button" onClick={() => setPlacement(value)} aria-pressed={placement === value} className={`rounded-lg border px-3 py-2 text-sm capitalize ${placement === value ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-cta,#000000)] text-[var(--ra-ink,#000000)]' : 'border-black/12 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]'}`}>{value}</button>)}
+      {(['feed', 'story', 'banner'] as const).map((value) => <button key={value} type="button" onClick={() => setPlacement(value)} aria-pressed={placement === value} className={`rounded-lg border px-3 py-2 text-sm capitalize ${placement === value ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-cta,#000000)] text-[var(--ra-on-ink)]' : 'border-black/12 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]'}`}>{value}</button>)}
     </div>}
     {isLead && tab === 'Form' && form ? <div className="mx-auto w-full max-w-[300px] rounded-[2rem] border-[6px] border-black/12 bg-white p-4 shadow-sm">
       <p className="text-sm font-semibold uppercase tracking-wide text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{form.name || 'Lead form'}</p>
@@ -35,7 +35,7 @@ export function AdPreview({ draft }: { draft: CampaignDraft }) {
       <div className="mt-4 space-y-2">{form.fields.filter((field) => field.enabled).map((field) => <div key={field.id} className="rounded-lg border border-black/12 px-3 py-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{field.label || 'Your answer'}{field.required ? ' *' : ''}</div>)}</div>
       <p className="mt-3 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{form.consentText}</p>
       <p className="mt-2 break-all text-sm text-[var(--ra-ink,#000000)]">{form.privacyPolicyUrl || 'Privacy policy link'}</p>
-      <button type="button" className="mt-4 w-full rounded-lg bg-[var(--ra-cta,#000000)] py-2 text-sm font-semibold text-[var(--ra-ink,#000000)]">{draft.objectiveDetails.buttonText}</button>
+      <button type="button" className="mt-4 w-full rounded-lg bg-[var(--ra-cta,#000000)] py-2 text-sm font-semibold text-[var(--ra-on-ink)]">{draft.objectiveDetails.buttonText}</button>
       <p className="mt-3 text-center text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">After submit: {form.thankYouMessage || 'Thank you.'}</p>
       {form.thankYouButtonLabel && <p className="mt-1 text-center text-sm text-[var(--ra-ink,#000000)]">{form.thankYouButtonLabel}</p>}
     </div> : <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-lg border border-black/12 bg-white shadow-sm">

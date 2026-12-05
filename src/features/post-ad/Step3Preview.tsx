@@ -88,7 +88,7 @@ export function Step3Preview({ data }: StepProps) {
 
           <button
             type="button"
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--ra-cta,#000000)] py-2.5 text-sm font-medium text-[var(--ra-ink,#000000)]"
+            className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--ra-cta,#000000)] py-2.5 text-sm font-medium text-[var(--ra-on-ink)]"
           >
             <Phone className="h-4 w-4" aria-hidden="true" /> Show phone number
           </button>

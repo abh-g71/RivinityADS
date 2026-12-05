@@ -316,7 +316,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
         <h1 className="mt-2 text-3xl font-bold text-[var(--ra-ink,#000000)]">Your campaign is ready for review</h1>
         <p className="mt-3 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">This demo does not deliver ads. You can view the campaign list or create another draft.</p>
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link href="/campaigns" className="rounded-lg bg-[var(--ra-cta,#000000)] px-5 py-3 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">View campaigns</Link>
+          <Link href="/campaigns" className="rounded-lg bg-[var(--ra-cta,#000000)] px-5 py-3 text-sm font-semibold text-[var(--ra-on-ink)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">View campaigns</Link>
           <button type="button" onClick={() => {
             try { window.localStorage.removeItem(campaignDraftStorageKey) } catch (error) { console.error('Unable to clear campaign draft', error) }
             router.push('/campaigns/new')
@@ -479,7 +479,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
             <div className="sticky bottom-0 z-10 mt-6 -mx-4 border-t border-black/12 bg-white px-4 pb-4 pt-4 sm:-mx-5 sm:px-5">
               <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <button type="button" onClick={() => updateStep(step - 1)} disabled={step === 0} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-black/12 px-4 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] disabled:opacity-40"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Back</button>
-                <button type="button" onClick={advanceStep} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">{step === 3 ? 'Review campaign' : 'Continue'}<ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+                <button type="button" onClick={advanceStep} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-[var(--ra-on-ink)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">{step === 3 ? 'Review campaign' : 'Continue'}<ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
               </div>
             </div>
           </div>
@@ -553,7 +553,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
               <button type="button" onClick={() => { setReview(false); setStep(3) }} className="min-h-11 rounded-lg border border-black/12 px-4 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Back to ad</button>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <button type="button" onClick={saveDraftNow} className="min-h-11 rounded-lg border border-black/12 px-4 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Save draft</button>
-                <button type="button" onClick={() => setConfirming(true)} disabled={!canPublish} className="min-h-11 rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] disabled:cursor-not-allowed disabled:opacity-50">Publish campaign</button>
+                <button type="button" onClick={() => setConfirming(true)} disabled={!canPublish} className="min-h-11 rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-[var(--ra-on-ink)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] disabled:cursor-not-allowed disabled:bg-black/20 disabled:text-black/45">Publish campaign</button>
               </div>
             </div>
           </div>
@@ -567,7 +567,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
             <p className="mt-2 text-sm leading-6 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">This will submit your campaign for review in the demo. No ad will be delivered and no payment will be taken.</p>
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button autoFocus type="button" onClick={() => setConfirming(false)} className="min-h-11 rounded-lg border border-black/12 px-4 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Keep editing</button>
-              <button type="button" onClick={() => { setConfirming(false); setPublished(true) }} className="min-h-11 rounded-lg bg-[var(--ra-cta,#000000)] px-4 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Confirm publish</button>
+              <button type="button" onClick={() => { setConfirming(false); setPublished(true) }} className="min-h-11 rounded-lg bg-[var(--ra-cta,#000000)] px-4 text-sm font-semibold text-[var(--ra-on-ink)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Confirm publish</button>
             </div>
           </section>
         </div>
@@ -579,7 +579,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
             <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">This clears details entered for {draft.objective}. Your location, audience and budget will stay.</p>
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button type="button" onClick={() => setPendingObjective('')} className="min-h-10 rounded-lg border border-black/12 px-4 text-sm font-semibold text-[var(--ra-ink,#000000)]">Keep current goal</button>
-              <button type="button" onClick={() => applyObjective(pendingObjective)} className="min-h-10 rounded-lg bg-[var(--ra-cta,#000000)] px-4 text-sm font-semibold text-[var(--ra-ink,#000000)]">Change goal</button>
+              <button type="button" onClick={() => applyObjective(pendingObjective)} className="min-h-10 rounded-lg bg-[var(--ra-cta,#000000)] px-4 text-sm font-semibold text-[var(--ra-on-ink)]">Change goal</button>
             </div>
           </section>
         </div>

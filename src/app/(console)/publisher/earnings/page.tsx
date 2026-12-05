@@ -73,7 +73,7 @@ export default function PublisherEarningsPage() {
           <TabsTrigger
             key={tab.id}
             value={tab.id}
-            className="rounded-t-xl px-4 py-3 data-[state=active]:bg-[var(--ra-cta,#000000)] data-[state=active]:text-[var(--ra-ink,#000000)] after:bg-[var(--ra-cta,#000000)]"
+            className="rounded-t-xl px-4 py-3 data-[state=active]:bg-[var(--ra-cta,#000000)] data-[state=active]:text-white after:bg-[var(--ra-cta,#000000)]"
           >
             {tab.label}
           </TabsTrigger>

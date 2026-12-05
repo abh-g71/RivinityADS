@@ -48,7 +48,7 @@ export const Stepper = ({ steps, current }: StepperProps) => {
               <span
                 className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 text-sm font-semibold ${
                   done
-                    ? 'border-primary bg-primary text-white'
+                    ? 'border-primary bg-primary text-primary-foreground'
                     : active
                       ? 'border-primary bg-white text-foreground'
                       : 'border-border bg-white text-muted-foreground'

@@ -88,7 +88,7 @@ const CARD = 'rounded-lg border border-black/12 bg-white p-4'
 function Trend({ value }: { value: number }) {
   const up = value >= 0
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-sm font-medium ${up ? 'bg-[var(--ra-green)] text-[var(--ra-green)]' : 'bg-black text-black/60'}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-sm font-medium ${up ? 'bg-[var(--ra-green)] text-[var(--ra-green)]' : 'bg-black text-white/70'}`}>
       {up ? <ArrowUpRight className="h-3 w-3" aria-hidden="true" /> : <ArrowDownRight className="h-3 w-3" aria-hidden="true" />}
       {Math.abs(value).toFixed(1)}%
     </span>
@@ -99,7 +99,7 @@ function Tabs<T extends string | number>({ items, value, onChange, label }: { it
     <div role="tablist" aria-label={label} className="inline-flex rounded-md bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
       {items.map((it) => (
         <button key={String(it)} type="button" role="tab" aria-selected={value === it} onClick={() => onChange(it)}
-          className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${value === it ? 'bg-[var(--ra-cta,#000000)] text-[var(--ra-ink,#000000)]' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>
+          className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${value === it ? 'bg-[var(--ra-cta,#000000)] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>
           {typeof it === 'number' ? `${it} days` : it}
         </button>
       ))}
@@ -273,7 +273,7 @@ export default function AdminDashboardPage() {
                     <td className="px-4 py-3">
                       {q.state === 'Pending' ? (
                         <div className="flex justify-end gap-2">
-                          <button type="button" onClick={() => decide(q.id, 'Approved')} className="inline-flex items-center gap-1 rounded-md bg-[var(--ra-cta,#000000)] px-3 py-1.5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))]"><Check className="h-3.5 w-3.5" aria-hidden="true" />Approve</button>
+                          <button type="button" onClick={() => decide(q.id, 'Approved')} className="inline-flex items-center gap-1 rounded-md bg-[var(--ra-cta,#000000)] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))]"><Check className="h-3.5 w-3.5" aria-hidden="true" />Approve</button>
                           <button type="button" onClick={() => decide(q.id, 'Rejected')} className="inline-flex items-center gap-1 rounded-md border border-black/12 px-3 py-1.5 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]"><X className="h-3.5 w-3.5" aria-hidden="true" />Reject</button>
                         </div>
                       ) : (

@@ -99,7 +99,7 @@ export default function PublisherWebsitesPage() {
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Websites' }]}
         title="Websites"
         description="Add a site and preview mock ownership verification and ad unit code."
-        action={<Link href="rgba(0,0,0,0.20)-website" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Add website</Link>}
+        action={<Link href="rgba(0,0,0,0.20)-website" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Add website</Link>}
       />
 
       {tipsVisible && (

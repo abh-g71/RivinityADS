@@ -91,7 +91,7 @@ export default function CampaignDetailPage() {
           const count = t === 'Ad sets' ? adSets.length : t === 'Ads' ? ads.length : null
           return (
             <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-              className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium ${tab === t ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-cta,#000000)] text-[var(--ra-ink,#000000)]' : 'border-transparent text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>
+              className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium ${tab === t ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-cta,#000000)] text-[var(--ra-on-ink)]' : 'border-transparent text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>
               {t}{count !== null ? ` (${count})` : ''}
             </button>
           )
