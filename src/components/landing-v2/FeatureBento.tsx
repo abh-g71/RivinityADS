@@ -383,9 +383,6 @@ function EstimatorCard({ cpm }: { cpm: number }) {
           </dd>
         </div>
       </dl>
-      <p className="mt-auto pt-2 text-[11px] leading-4 text-[var(--ra-ink-secondary)]">
-        Illustrative estimates based on ₹{cpm} CPM and {(CTR * 100).toFixed(1)}% CTR.
-      </p>
     </motion.article>
   )
 }

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { Check, ChevronRight, Pause, Play } from 'lucide-react'
+import { Check, ChevronRight } from 'lucide-react'
 
 const STEP_MS = 3400
 
@@ -223,8 +223,7 @@ export function HeroComposer() {
   const reduce = useReducedMotion() ?? false
   const [step, setStep] = useState(0)
   const [loop, setLoop] = useState(0)
-  const [playing, setPlaying] = useState(true)
-  const auto = playing && !reduce
+  const auto = !reduce
   const cityIndex = loop % CITIES.length
   const runKey = `${loop}-${step}`
 
@@ -240,7 +239,6 @@ export function HeroComposer() {
 
   function select(index: number) {
     setStep(index)
-    setPlaying(false)
   }
 
   return (
@@ -252,16 +250,6 @@ export function HeroComposer() {
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold text-[var(--ra-ink)]">From wallet to publisher</h2>
-        {!reduce && (
-          <button
-            type="button"
-            onClick={() => setPlaying((value) => !value)}
-            aria-label={playing ? 'Pause animation' : 'Play animation'}
-            className="grid size-7 place-items-center rounded-full border border-black/8 text-[var(--ra-ink-secondary)] transition-colors hover:bg-black/8 hover:text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
-          >
-            {playing ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
-          </button>
-        )}
       </div>
 
       <div className="mt-3 grid grid-cols-3 gap-2 @md:grid-cols-[1fr_auto_1fr_auto_1fr] @md:gap-0">

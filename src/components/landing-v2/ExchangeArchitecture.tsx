@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
-import { Check, ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, X } from 'lucide-react'
 
 type Decision = 'pending' | 'approved' | 'rejected'
 type Review = { decision: Decision; note: string }
@@ -233,9 +233,7 @@ export function ExchangeArchitecture() {
   const [currentItem, setCurrentItem] = useState<Who>('campaign')
   const [rejecting, setRejecting] = useState<Who | null>(null)
   const [draft, setDraft] = useState('')
-  const [auto, setAuto] = useState(true)
-
-  const running = auto && !reduce && inView
+  const running = !reduce && inView
 
   // The demo plays by itself until the visitor takes over.
   useEffect(() => {
@@ -262,7 +260,6 @@ export function ExchangeArchitecture() {
   }, [running, campaign, site])
 
   function decide(who: Who, decision: Decision, note = '') {
-    setAuto(false)
     const value: Review = { decision, note }
     if (who === 'campaign') setCampaign(value)
     else setSite(value)
@@ -272,21 +269,7 @@ export function ExchangeArchitecture() {
     setDraft('')
   }
 
-  function toggleAuto() {
-    if (auto) {
-      setAuto(false)
-    } else {
-      setCampaign(PENDING)
-      setSite(PENDING)
-      setCurrentItem('campaign')
-      setRejecting(null)
-      setDraft('')
-      setAuto(true)
-    }
-  }
-
   function resetReviews() {
-    setAuto(false)
     setCampaign(PENDING)
     setSite(PENDING)
     setCurrentItem('campaign')
@@ -316,7 +299,7 @@ export function ExchangeArchitecture() {
         <div className="flex w-full flex-col rounded-[32px] bg-black p-6 text-white sm:p-10 lg:h-[calc(100svh_-_128px)] lg:max-h-[calc(100svh_-_128px)] lg:p-12 [@media(max-height:699px)]:p-6">
         <header className="shrink-0">
           <h2 id="exchange-title" className="text-white">
-            Organised like an exchange, not a black box.
+            Every ad checked. Every site verified.
           </h2>
         </header>
 
@@ -380,16 +363,6 @@ export function ExchangeArchitecture() {
                     >
                       <ChevronRight size={14} aria-hidden="true" />
                     </button>
-                    {!reduce && (
-                      <button
-                        type="button"
-                        onClick={toggleAuto}
-                        aria-label={auto ? 'Pause' : 'Play'}
-                        className="ml-1 grid size-7 shrink-0 place-items-center rounded-full border border-black/50 text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-                      >
-                        {auto ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
-                      </button>
-                    )}
                   </div>
                 </div>
 
@@ -412,7 +385,6 @@ export function ExchangeArchitecture() {
                         onDraft={setDraft}
                         onApprove={() => decide(currentItem, 'approved')}
                         onStartReject={() => {
-                          setAuto(false)
                           setRejecting(currentItem)
                           setDraft('')
                         }}
@@ -439,9 +411,6 @@ export function ExchangeArchitecture() {
                   Reset
                 </button>
               )}
-              <p className="mt-1 text-[10px] leading-4 text-white/60">
-                Try it: approve or reject, and a rejection needs a note, as in the admin console.
-              </p>
             </div>
           </div>
 
