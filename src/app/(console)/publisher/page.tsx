@@ -5,6 +5,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ArrowDownRight, ArrowUpRight, Clock, Plus, Wallet } from 'lucide-react'
 import { mockPublisherDashboardSites as SITES } from '@/data/publisher'
+import { InkEmptyStateSketch } from '@/components/EditorialInkArt'
 
 /* ---------- Sample data ---------- */
 const R = '\u20B9' // rupee sign written as an escape so file encoding can never garble it
@@ -293,7 +294,14 @@ export default function PublisherDashboardPage() {
                 </div>
               </div>
               <p className="mt-2 text-lg font-semibold tabular-nums text-[var(--ra-ink,#000000)]">{money ? inr(total) : num(total)}</p>
-              <div className="mt-1"><LineChart key={`${metric}-${range}`} cur={cur} prev={prev} labels={labels} money={money} /></div>
+              <div className="mt-1">
+                {SITES.length ? <LineChart key={`${metric}-${range}`} cur={cur} prev={prev} labels={labels} money={money} /> : (
+                  <div className="flex min-h-48 flex-col items-center justify-center text-center">
+                    <InkEmptyStateSketch className="h-28 w-36" />
+                    <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">No publisher activity yet.</p>
+                  </div>
+                )}
+              </div>
             </section>
           </Reveal>
         </div>

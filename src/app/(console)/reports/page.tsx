@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react'
+import { InkEmptyStateSketch } from '@/components/EditorialInkArt'
 
 /* ---------- Sample data ---------- */
 type Campaign = { name: string; objective: string; status: string; spend: number; impressions: number; clicks: number; results: number }
@@ -350,7 +351,12 @@ export default function ReportsPage() {
               </div>
             </div>
             <div className="mt-2 min-h-0 flex-1">
-              <LineChart key={`${template}-${range}`} cur={cur} prev={compare ? prev : null} labels={labels} money={t.money} />
+              {CAMPAIGNS.length ? <LineChart key={`${template}-${range}`} cur={cur} prev={compare ? prev : null} labels={labels} money={t.money} /> : (
+                <div className="flex h-full flex-col items-center justify-center text-center">
+                  <InkEmptyStateSketch className="h-28 w-36" />
+                  <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">No report data yet.</p>
+                </div>
+              )}
             </div>
           </section>
         </Reveal>

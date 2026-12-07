@@ -25,6 +25,7 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { EmptyState } from '@/components/shared/EmptyState'
+import { InkEmptyStateSketch } from '@/components/EditorialInkArt'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { useToast } from '@/components/shared/Toast'
 import { Select } from '@/components/ui/Select'
@@ -852,6 +853,7 @@ export default function CampaignsPage() {
               <EmptyState
                 title="No matching items"
                 description="Adjust the search or filters, or create a campaign to see it in this manager."
+                illustration={<InkEmptyStateSketch className="h-24 w-32" />}
               />
             ) : null}
           </TabsContent>

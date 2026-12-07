@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Button } from '@/components/ui/Button'
+import { InkAdvertiserSketch, InkAiSparkSketch } from '@/components/EditorialInkArt'
 import { advertiserCountries } from '@/data/advertiser'
 
 const manualSteps = ['Mode', 'Campaign', 'Ad Group', 'Ad Creative', 'Review'] as const
@@ -209,7 +210,7 @@ export function GuidedCampaignWizard({ initialCountry = '', onClose }: { initial
           <div key={step} className="min-h-0 flex-1 px-4 py-3 transition-all duration-300 ease-out motion-safe:animate-[campaign-step-in_300ms_ease-out] sm:px-5">
             {step === 0 && <section className="space-y-3" aria-labelledby="mode-step-title">
               <div><h2 id="mode-step-title" className="text-lg font-semibold tracking-tight text-slate-900">How would you like to create your campaign?</h2><p className="mt-1 text-sm text-slate-600">Choose a starting point. You can review every detail before launch.</p></div>
-              <div className="grid gap-3 sm:grid-cols-2">{([{ value: 'ai', title: 'Create with AI', description: 'Generate a campaign draft from your website and offer.' }, { value: 'manual', title: 'Create manually', description: 'Set each campaign detail yourself.' }] as const).map((option) => <button type="button" key={option.value} onClick={() => { setMode(option.value); setError(''); setAiGenerated(false); setStep(1) }} className="min-h-28 rounded-xl border border-slate-200 p-4 text-left transition-all duration-200 hover:border-slate-500 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"><span className="block text-base font-semibold text-slate-900">{option.title}</span><span className="mt-1 block text-sm text-slate-600">{option.description}</span></button>)}</div>
+              <div className="grid gap-3 sm:grid-cols-2">{([{ value: 'ai', title: 'Create with AI', description: 'Generate a campaign draft from your website and offer.' }, { value: 'manual', title: 'Create manually', description: 'Set each campaign detail yourself.' }] as const).map((option) => <button type="button" key={option.value} onClick={() => { setMode(option.value); setError(''); setAiGenerated(false); setStep(1) }} className="relative min-h-28 overflow-hidden rounded-xl border border-slate-200 p-4 text-left transition-all duration-200 hover:border-slate-500 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"><span className="relative z-10 block max-w-[75%] text-base font-semibold text-slate-900">{option.title}</span><span className="relative z-10 mt-1 block max-w-[75%] text-sm text-slate-600">{option.description}</span>{option.value === 'ai' ? <InkAiSparkSketch className="pointer-events-none absolute bottom-1 right-2 h-16 w-20 opacity-80" /> : <InkAdvertiserSketch className="pointer-events-none absolute bottom-1 right-2 h-16 w-20 opacity-80" />}</button>)}</div>
             </section>}
 
             {step === 1 && mode === 'ai' && <section className="space-y-3" aria-labelledby="ai-builder-title">

@@ -6,6 +6,7 @@ import { motion, useInView, useReducedMotion } from 'motion/react'
 import type { Variants } from 'motion/react'
 import { ArrowRight, Check, MousePointer2, ShieldCheck } from 'lucide-react'
 import { useCountUp, useScrollReveal } from '@/components/landing-v2/useScrollReveal'
+import { InkAdvertiserSketch, InkAiSparkSketch, InkEmptyStateSketch } from '@/components/EditorialInkArt'
 
 const CTR = 0.012 // TODO: verify estimator CTR.
 const MIN_BUDGET = 5_000
@@ -169,8 +170,9 @@ function CampaignCard({
   return (
     <motion.article
       {...cardMotion(card, 0)}
-      className="flex flex-col rounded-3xl border border-black/8 bg-white p-4 shadow-[0_12px_35px_rgba(0,0,0,0.08)]"
+      className="relative flex flex-col overflow-hidden rounded-3xl border border-black/8 bg-[#FAF9F6] p-4 shadow-[0_12px_35px_rgba(0,0,0,0.08)]"
     >
+      <InkAdvertiserSketch className="pointer-events-none absolute bottom-1 right-2 h-14 w-16 opacity-80" />
       <div role="group" aria-label="Choose a campaign region" className="flex flex-wrap gap-1.5">
         {regions.map((item, index) => (
           <button
@@ -286,8 +288,9 @@ function EstimatorCard({ cpm }: { cpm: number }) {
       {...cardMotion(card, 2)}
       id="estimator"
       aria-labelledby="estimator-title"
-      className="flex h-full flex-col rounded-3xl border border-black/8 bg-white p-4 shadow-[0_16px_45px_rgba(0,0,0,0.08)]"
+      className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-black/8 bg-[#FAF9F6] p-4 shadow-[0_16px_45px_rgba(0,0,0,0.08)]"
     >
+      <InkAiSparkSketch className="pointer-events-none absolute bottom-1 right-2 h-16 w-20 opacity-80" />
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 id="estimator-title" className="max-w-[20ch]">
@@ -393,8 +396,9 @@ function PublisherStudioCard() {
   return (
     <motion.article
       {...cardMotion(card, 3)}
-      className="flex flex-1 flex-col rounded-3xl border border-black/12 bg-white p-4"
+      className="relative flex flex-1 flex-col overflow-hidden rounded-3xl border border-black/12 bg-[#FAF9F6] p-4"
     >
+      <InkAdvertiserSketch className="pointer-events-none absolute bottom-1 right-2 h-14 w-16 opacity-80" />
       <motion.div
         variants={rise}
         className="rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
@@ -441,8 +445,9 @@ function PreFlightCard() {
   return (
     <motion.article
       {...cardMotion(card, 4)}
-      className="flex flex-1 flex-col rounded-3xl border border-black/12 bg-white p-4"
+      className="relative flex flex-1 flex-col overflow-hidden rounded-3xl border border-black/12 bg-[#FAF9F6] p-4"
     >
+      <InkEmptyStateSketch className="pointer-events-none absolute bottom-1 right-2 h-14 w-16 opacity-80" />
       <div className="rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
         <div className="flex items-center gap-2.5">
           <span className="grid size-8 place-items-center rounded-lg bg-[var(--ra-green)] text-white">
