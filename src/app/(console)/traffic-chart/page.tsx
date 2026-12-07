@@ -24,7 +24,7 @@ function TrafficBarChart({ rows }: { rows: TrafficSample[] }) {
         role="img"
         aria-label="Daily impressions by country"
         viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-        className="h-56 min-w-[420px] w-full"
+        className="h-44 min-w-[420px] w-full"
       >
         <title>Daily impressions by country</title>
         <line x1="20" y1={plotHeight} x2={chartWidth - 20} y2={plotHeight} className="stroke-black/20" />
@@ -66,6 +66,10 @@ export default function TrafficChartPage() {
       render: (row) => (
         <Link
           href={`/campaigns/new?${new URLSearchParams({ country: row.country, adUnit }).toString()}`}
+          onClick={(event) => {
+            event.preventDefault()
+            window.dispatchEvent(new CustomEvent('ra:open-campaign-picker', { detail: { href: `/campaigns/new?${new URLSearchParams({ country: row.country, adUnit }).toString()}` } }))
+          }}
           className="font-semibold text-[var(--ra-ink,#000000)] hover:underline"
         >
           Create campaign
@@ -75,34 +79,33 @@ export default function TrafficChartPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-7xl">
+    <div className="mx-auto max-w-7xl space-y-3">
       <PageHeader
         breadcrumbs={[{ label: 'Advertiser' }, { label: 'Traffic Chart' }]}
         title="Traffic Chart"
-        description="It does not represent live traffic or pricing."
-        action={<Link href="/campaigns/new" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Create campaign</Link>}
+        description=""
+        action={<Link href="/campaigns/new" onClick={(event) => { event.preventDefault(); window.dispatchEvent(new Event('ra:open-campaign-picker')) }} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Create campaign</Link>}
       />
 
-      <Card className="mt-6 p-4 sm:p-5">
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <Card className="p-3">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           <Select label="Ad unit" value={adUnit} onChange={(event) => setAdUnit(event.target.value)} options={[{ value: '', label: 'Any ad unit' }, ...advertiserAdUnits.map((value) => ({ value, label: value }))]} />
           <Select label="Traffic type" value={traffic} onChange={(event) => setTraffic(event.target.value)} options={[{ value: '', label: 'Any traffic type' }, ...advertiserTrafficTypes.map((value) => ({ value, label: value }))]} />
           <Select label="Device format" value={device} onChange={(event) => setDevice(event.target.value)} options={[{ value: '', label: 'Any device' }, ...advertiserDevices.map((value) => ({ value, label: value }))]} />
           <Select label="Country" value={country} onChange={(event) => setCountry(event.target.value)} options={[{ value: '', label: 'Any country' }, ...advertiserCountries.map((value) => ({ value, label: value }))]} />
           <Select label="OS" value={os} onChange={(event) => setOs(event.target.value)} options={[{ value: '', label: 'Any OS' }, ...['Android', 'iOS', 'Windows', 'macOS'].map((value) => ({ value, label: value }))]} />
         </div>
-        <p className="mt-3 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Country narrows this view. Traffic type, device, and OS are unavailable because those dimensions are not included in the data. No live inventory lookup is performed.</p>
+        <p className="mt-2 text-xs text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Only country is applied; the other filters are illustrative.</p>
       </Card>
 
-      <section aria-label="Traffic" className="mt-6">
+      <section aria-label="Traffic">
         {visibleRows.length ? (
-          <div className="space-y-5">
-            <Card className="p-4 sm:p-5">
-              <h2 className="mb-3 text-lg font-semibold text-[var(--ra-ink,#000000)]">Daily impressions by country</h2>
+          <div className="space-y-3">
+            <Card className="p-3">
+              <h2 className="mb-2 text-base font-semibold text-[var(--ra-ink,#000000)]">Daily impressions by country</h2>
               <TrafficBarChart rows={visibleRows} />
-              <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Not a forecast or live delivery estimate.</p>
             </Card>
-            {illustrativeFilters && <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Selected filter values are not applied to the rows.</p>}
+            {illustrativeFilters && <p className="text-xs text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Non-country filter selections are not applied.</p>}
             <DataTable label="Traffic chart" columns={columns} rows={visibleRows} />
           </div>
         ) : (

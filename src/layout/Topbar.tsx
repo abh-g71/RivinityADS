@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Bell, CircleUserRound, LifeBuoy, Menu, Search, Settings } from 'lucide-react'
-import { Button, ButtonLink } from '../components/ui/Button'
+import { Button } from '../components/ui/Button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -61,7 +61,8 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
   }, [])
 
   function go(href: string) {
-    router.push(href)
+    if (role === 'advertiser' && href === '/campaigns/new') window.dispatchEvent(new Event('ra:open-campaign-picker'))
+    else router.push(href)
     setOpen(false)
     setQuery('')
   }
@@ -131,10 +132,10 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
       <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
         {role === 'advertiser' && (
           <>
-            <ButtonLink href="/campaigns/new" aria-label="Create Campaign" className="shrink-0 px-5 text-sm">
+            <Button type="button" aria-label="Create Campaign" className="shrink-0 px-5 text-sm" onClick={() => window.dispatchEvent(new Event('ra:open-campaign-picker'))}>
               <span className="lg:hidden">New</span>
               <span className="hidden lg:inline">Create Campaign</span>
-            </ButtonLink>
+            </Button>
             <Link
               href="/add-funds"
               className="inline-flex h-11 shrink-0 items-center gap-1 rounded-lg border border-border px-5 text-sm font-semibold text-foreground hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './Topbar'
@@ -11,11 +10,13 @@ import { TooltipProvider } from '@/components/primitives/tooltip'
 import { ToastProvider } from '@/components/shared/Toast'
 import { ConsoleRoleProvider } from '@/components/shared/ConsoleRoleContext'
 import { PageTransition } from '@/components/shared/PageTransition'
+import { GuidedCampaignWizard } from '@/features/advertiser/GuidedCampaignWizard'
 
 export function ConsoleLayout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [showCampaignEntry, setShowCampaignEntry] = useState(false)
+  const [campaignInitialCountry, setCampaignInitialCountry] = useState('')
   const pathname = usePathname()
   const router = useRouter()
   const role: ConsoleRole =
@@ -38,6 +39,25 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
       setShowCampaignEntry(true)
     }, 0)
     return () => window.clearTimeout(timer)
+  }, [pathname, role])
+
+  useEffect(() => {
+    const openCampaignPicker = (event: Event) => {
+      if (role !== 'advertiser') return
+      const detail = (event as CustomEvent<{ href?: string }>).detail
+      if (pathname === '/campaigns/new') {
+        window.dispatchEvent(new Event('ra:restart-guided-campaign'))
+        return
+      }
+      let country = ''
+      if (detail?.href) {
+        try { country = new URL(detail.href, window.location.origin).searchParams.get('country') ?? '' } catch { country = '' }
+      }
+      setCampaignInitialCountry(country)
+      setShowCampaignEntry(true)
+    }
+    window.addEventListener('ra:open-campaign-picker', openCampaignPicker)
+    return () => window.removeEventListener('ra:open-campaign-picker', openCampaignPicker)
   }, [pathname, role])
 
   useEffect(() => {
@@ -73,18 +93,7 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
             </main>
           </div>
         </div>
-        {showCampaignEntry && role === 'advertiser' && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowCampaignEntry(false) }}>
-            <section role="dialog" aria-modal="true" aria-labelledby="campaign-entry-title" className="w-full max-w-md rounded-lg border border-black/12 bg-white p-6 shadow-xl">
-              <h2 id="campaign-entry-title" className="text-xl font-semibold text-[var(--ra-ink,#000000)]">Create a campaign</h2>
-              <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Set your objective, audience, and creative in a few guided steps.</p>
-              <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                <button autoFocus type="button" onClick={() => setShowCampaignEntry(false)} className="h-11 rounded-lg border border-black/12 px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black">Maybe later</button>
-                <Link href="/campaigns/new" onClick={() => setShowCampaignEntry(false)} className="inline-flex h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black">Create Campaign</Link>
-              </div>
-            </section>
-          </div>
-        )}
+        {showCampaignEntry && role === 'advertiser' && <GuidedCampaignWizard initialCountry={campaignInitialCountry} onClose={() => setShowCampaignEntry(false)} />}
       </ToastProvider>
     </TooltipProvider>
   )

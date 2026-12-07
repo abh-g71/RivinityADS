@@ -128,12 +128,15 @@ export function Navbar() {
           })}
         </nav>
 
-        <Link
-          href="/campaigns/new"
-          className="hidden min-h-11 items-center gap-2 rounded-full bg-black px-5 text-sm font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2 lg:inline-flex"
-        >
-          {landingNav.cta} <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+        <div className="hidden items-center gap-2 lg:flex">
+          <Link href="/login" className="inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold text-[var(--ra-ink)] transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]">Login</Link>
+          <Link
+            href="/campaigns/new"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-black px-5 text-sm font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+          >
+            Create your website <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
 
         <button
           type="button"
@@ -176,12 +179,13 @@ export function Navbar() {
                 </Link>
               )
             })}
+            <Link href="/login" onClick={() => setOpen(false)} className="mt-1 inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold text-[var(--ra-ink)] hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]">Login</Link>
             <Link
               href="/campaigns/new"
               onClick={() => setOpen(false)}
-              className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-black px-5 text-sm font-bold text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-black px-5 text-sm font-bold text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
             >
-              {landingNav.cta} <ArrowRight size={16} aria-hidden="true" />
+              Create your website <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </motion.nav>
         )}

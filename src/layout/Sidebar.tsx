@@ -169,7 +169,13 @@ function NavigationContent({
     const link = (
       <Link
         href={item.href}
-        onClick={onClose}
+        onClick={(event) => {
+          onClose()
+          if (role === 'advertiser' && item.id === 'create-campaign') {
+            event.preventDefault()
+            window.dispatchEvent(new Event('ra:open-campaign-picker'))
+          }
+        }}
         aria-current={isActive ? 'page' : undefined}
         className={`group relative flex items-center rounded-md border-l-2 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
           isCollapsed ? 'justify-center px-2' : 'gap-3 px-3'

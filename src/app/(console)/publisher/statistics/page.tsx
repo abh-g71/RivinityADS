@@ -30,7 +30,7 @@ function ImpressionsLineChart({ rows }: { rows: PublisherStatisticsRow[] }) {
         role="img"
         aria-label="Impressions by date"
         viewBox={`0 0 ${width} ${height}`}
-        className="h-60 min-w-[560px] w-full"
+        className="h-48 min-w-[560px] w-full"
       >
         <title>Impressions by date</title>
         {[0, 1, 2, 3].map((line) => {
@@ -97,15 +97,15 @@ export default function PublisherStatisticsPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-7xl space-y-4">
+    <div className="mx-auto max-w-7xl space-y-3">
       <PageHeader
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Statistics' }]}
         title="Statistics"
-        description="Review delivery and earnings breakdowns. No real tracking data is shown."
+        description=""
         action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">View earnings</Link>}
       />
 
-      <Card className="grid gap-4 p-4 sm:grid-cols-3 sm:p-5">
+      <Card className="grid gap-3 p-3 sm:grid-cols-3">
         <Select
           label="Date range"
           value={range}
@@ -136,8 +136,8 @@ export default function PublisherStatisticsPage() {
         />
       </Card>
 
-      <Card className="p-4 sm:p-5">
-        <h2 className="mb-3 text-lg font-semibold text-[var(--ra-ink,#000000)]">Impressions over time</h2>
+      <Card className="p-3">
+        <h2 className="mb-2 text-base font-semibold text-[var(--ra-ink,#000000)]">Impressions over time</h2>
         <ImpressionsLineChart rows={rows} />
         {!rows.length && (
           <p role="status" className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">

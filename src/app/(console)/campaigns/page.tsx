@@ -555,24 +555,24 @@ export default function CampaignsPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-fit w-full max-w-7xl flex-col space-y-5 pb-8 pt-3">
+    <div className="mx-auto -my-3 flex h-[calc(100svh-68px)] min-h-0 w-full max-w-7xl flex-col gap-3 overflow-hidden py-2 lg:-my-4">
       <PageHeader
         breadcrumbs={[]}
         title="All campaigns"
-        description="Manage campaign delivery across campaigns, ad sets, and ads."
+        description=""
         className="mb-0"
       />
 
       <Card className="shrink-0 space-y-3 border-black/12 p-3">
         <div className="flex flex-wrap items-end gap-3">
           <label className="relative min-w-[min(100%,16rem)] flex-1">
-            <span className="mb-1.5 block text-sm font-medium text-[var(--ra-ink,#000000)]">Search</span>
-            <Search className="absolute left-3 top-10 h-4 w-4 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]" aria-hidden="true" />
+            <span className="mb-1 block text-xs font-medium text-[var(--ra-ink,#000000)]">Search</span>
+            <Search className="absolute left-3 top-8 h-4 w-4 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]" aria-hidden="true" />
             <input
               value={search}
               onChange={(event) => { setSearch(event.target.value); setPage(1) }}
               placeholder="Search by name or ID"
-              className="h-11 w-full rounded-lg border border-black/12 bg-white pl-9 pr-3 text-sm text-[var(--ra-ink,#000000)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]"
+              className="h-9 w-full rounded-lg border border-black/12 bg-white pl-9 pr-3 text-sm text-[var(--ra-ink,#000000)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]"
             />
           </label>
           <div className="w-full sm:w-48">
@@ -679,27 +679,27 @@ export default function CampaignsPage() {
         </div>
       )}
 
-      <Tabs value={tab} onValueChange={changeTab} className="flex flex-col">
+      <Tabs value={tab} onValueChange={changeTab} className="flex min-h-0 flex-1 flex-col">
         <TabsList aria-label="Campaign hierarchy" className="w-full shrink-0 justify-start gap-1 overflow-x-auto rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
           <TabsTrigger value="campaigns" className="h-11 rounded-lg px-5 text-sm font-semibold text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] data-[state=active]:bg-[#000000] data-[state=active]:text-white">Campaigns</TabsTrigger>
           <TabsTrigger value="ad-sets" className="h-11 rounded-lg px-5 text-sm font-semibold text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] data-[state=active]:bg-[#000000] data-[state=active]:text-white">Ad Sets</TabsTrigger>
           <TabsTrigger value="ads" className="h-11 rounded-lg px-5 text-sm font-semibold text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] data-[state=active]:bg-[#000000] data-[state=active]:text-white">Ads</TabsTrigger>
         </TabsList>
         {(['campaigns', 'ad-sets', 'ads'] as ManagerTab[]).map((currentTab) => (
-          <TabsContent key={currentTab} value={currentTab} className="flex flex-col overflow-visible">
+          <TabsContent key={currentTab} value={currentTab} className="flex min-h-0 flex-1 flex-col overflow-hidden">
             {tab === currentTab && filteredRows.length > 0 && currentTab === 'campaigns' && managerView === 'board' ? (
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+              <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-hidden md:grid-cols-2 xl:grid-cols-4">
                 {lifecycleColumns.map((column) => {
                   const columnItems = filteredRows.filter((item) => statusFor(item) === column.status)
                   return (
-                    <section key={column.status} aria-label={`${column.title} campaigns`} className="flex min-w-0 flex-col">
+                    <section key={column.status} aria-label={`${column.title} campaigns`} className="flex min-h-0 min-w-0 flex-col overflow-hidden">
                       <header className="flex h-11 shrink-0 items-center justify-between rounded-t-xl border border-black/12 bg-white px-4">
                         <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--ra-ink,#000000)]"><span className={`size-2 rounded-full ${column.dotClass}`} />{column.title}</h2>
                         <span className="rounded-full border border-black/12 px-2 py-0.5 font-mono text-sm tabular-nums text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{columnItems.length}</span>
                       </header>
-                      <div className="flex flex-col gap-3 rounded-b-xl border-x border-b border-black/12 bg-white0 p-3">
+                      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-b-xl border-x border-b border-black/12 bg-white0 p-2">
                         {columnItems.map((item) => (
-                          <article key={item.id} onClick={() => openInspector(item)} className="cursor-pointer rounded-xl border border-black/12 bg-white p-4 transition-colors hover:border-black/20">
+                          <article key={item.id} onClick={() => openInspector(item)} className="cursor-pointer rounded-xl border border-black/12 bg-white p-3 transition-colors hover:border-black/20">
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0"><h3 className="truncate text-sm font-semibold text-[var(--ra-ink,#000000)]"><button type="button" onClick={(event) => { event.stopPropagation(); openInspector(item) }} className="text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black">{item.name}</button></h3><p className="mt-1 font-mono text-sm tabular-nums text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{item.id}</p></div>
                               <Badge tone={statusTone(statusFor(item))}>{column.title}</Badge>
@@ -722,8 +722,8 @@ export default function CampaignsPage() {
               </div>
             ) : tab === currentTab && filteredRows.length > 0 ? (
               <>
-                <Card className="flex flex-col">
-                  <div className="overflow-x-auto">
+                <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                  <div className="min-h-0 flex-1 overflow-auto">
                     <table className="w-full min-w-[760px] text-left text-sm" aria-label={`${currentTab} manager`}>
                       <thead className="sticky top-0 z-10 border-b border-black/12 bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-sm font-semibold uppercase tracking-wide text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
                         <tr>

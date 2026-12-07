@@ -380,7 +380,7 @@ export default function ReportsPage() {
       </div>
 
       <Reveal delay={700}>
-        <section className="overflow-hidden rounded-lg border border-black/12 bg-white" aria-label="Campaign breakdown">
+        <section className="rounded-lg border border-black/12 bg-white" aria-label="Campaign breakdown">
           <h2 className="px-4 py-3 text-base font-semibold text-[var(--ra-ink,#000000)]">Campaign breakdown</h2>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
