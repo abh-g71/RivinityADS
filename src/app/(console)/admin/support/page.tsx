@@ -95,7 +95,7 @@ export default function SupportPage() {
       <div>
         <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Support</p>
         <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Support</h1>
-        <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Tell us what is wrong. Replies here are sample data; no real support team is connected.</p>
+        <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Tell us what is wrong. No support team is connected.</p>
       </div>
 
       <div className="grid grid-cols-12 items-start gap-4">

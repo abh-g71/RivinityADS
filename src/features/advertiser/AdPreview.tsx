@@ -20,7 +20,7 @@ export function AdPreview({ draft }: { draft: CampaignDraft }) {
   return <section aria-labelledby="preview-title" className="min-w-0 space-y-4">
     <div>
       <h3 id="preview-title" className="font-semibold text-[var(--ra-ink,#000000)]">Live preview</h3>
-      <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Sample preview of your campaign.</p>
+      <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Preview of your campaign.</p>
     </div>
     {isLead && <div className="flex gap-2" role="tablist" aria-label="Preview type">
       {(['Ad', 'Form'] as const).map((value) => <button key={value} role="tab" aria-selected={tab === value} type="button" onClick={() => setTab(value)} className={`rounded-lg border px-3 py-2 text-sm font-medium ${tab === value ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-cta,#000000)] text-[var(--ra-on-ink)]' : 'border-black/12 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]'}`}>{value}</button>)}
@@ -41,7 +41,7 @@ export function AdPreview({ draft }: { draft: CampaignDraft }) {
     </div> : <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-lg border border-black/12 bg-white shadow-sm">
       <div className={`relative flex items-center justify-center bg-[var(--ra-soft,rgba(0,0,0,0.03))] ${placement === 'story' ? 'aspect-[9/16]' : placement === 'banner' ? 'aspect-[3/1]' : 'aspect-[4/3]'}`}>
         {draft.imageDataUrl && <Image src={draft.imageDataUrl} alt="Campaign preview" fill unoptimized className="object-cover" />}
-        {!draft.imageDataUrl && awarenessDetails && <div className="p-6 text-center"><p className="text-xl font-semibold text-[var(--ra-ink,#000000)]">{awarenessDetails.brandName || 'Your brand'}</p><p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{awarenessDetails.tagline || 'Your tagline'}</p>{awarenessDetails.mediaKind === 'video' && <span className="mt-2 inline-block rounded bg-white px-2 py-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Video sample</span>}</div>}
+        {!draft.imageDataUrl && awarenessDetails && <div className="p-6 text-center"><p className="text-xl font-semibold text-[var(--ra-ink,#000000)]">{awarenessDetails.brandName || 'Your brand'}</p><p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{awarenessDetails.tagline || 'Your tagline'}</p></div>}
         {!draft.imageDataUrl && !isAwareness && <span className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Add an image to preview it here</span>}
       </div>
       <div className="p-4">

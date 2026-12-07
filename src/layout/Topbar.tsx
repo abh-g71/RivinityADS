@@ -69,7 +69,7 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
   function markAllAsRead() {
     if (!unreadCount) return
     setNotifications((current) => current.map((notification) => ({ ...notification, read: true })))
-    toast({ title: 'Notifications marked as read', description: 'All mock notifications are now read.', variant: 'success' })
+    toast({ title: 'Notifications marked as read', description: 'All notifications are now read.', variant: 'success' })
   }
 
   function markNotificationAsRead(notification: ConsoleNotification) {
@@ -138,7 +138,7 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
             <Link
               href="/add-funds"
               className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border px-2 py-1.5 text-sm font-semibold text-foreground hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-3"
-              aria-label={`Mock advertiser balance ${balance}. Add funds`}
+              aria-label={`Advertiser balance ${balance}. Add funds`}
             >
               <span className="hidden lg:inline">{balance}</span>
               <span aria-hidden="true">+</span>
@@ -182,7 +182,7 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
                 />
                 <span className="min-w-0">
                   <span className="block font-medium text-foreground">{notification.title}</span>
-                  <span className="mt-1 block text-sm text-muted-foreground">{notification.description}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">{notification.description.replace(/\b(?:sample|mock)\s+/gi, '')}</span>
                   <span className="mt-1 block text-sm text-muted-foreground">{notification.time}</span>
                 </span>
               </DropdownMenuItem>

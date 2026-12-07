@@ -1,5 +1,3 @@
-export const PLATFORM_FEE_LABEL = '₹0.00 platform fee' // TODO: verify
-
 export const landingNav = {
   links: [
     { label: 'Overview', href: '/#overview' },
@@ -36,7 +34,6 @@ export const metricsStripContent = {
     { value: '190+', label: 'Countries & regions' }, // TODO: verify
     { value: '<38ms', label: 'Global edge latency' }, // TODO: verify
     { value: '1.2B+', label: 'Monthly impressions' }, // TODO: verify
-    { value: PLATFORM_FEE_LABEL, label: '' },
   ],
   partnersLabel: 'Compatible with global creator & publisher ecosystems',
 } as const
@@ -50,7 +47,6 @@ export const exchangeArchitectureContent = {
   walletTitle: 'Advertiser Wallet',
   activeBudgetLabel: 'Active budget',
   activeBudget: '₹1,50,000', // TODO: verify displayed budget.
-  platformFeeLabel: PLATFORM_FEE_LABEL,
   walletDescription:
     'Direct Card / UPI balance · 100% allocated to verified media bids.',
   campaignsTitle: 'Active Campaigns',
@@ -172,6 +168,6 @@ export const landingFooter = {
     },
   ],
   copyright: '© 2026 RivinityADS',
-  note: '₹0.00 Platform Fee · Built for brands & publishers worldwide',
+  note: 'Built for brands & publishers worldwide.',
   navigationLabel: 'Footer navigation',
 } as const

@@ -48,14 +48,14 @@ export default function PublisherPlacementsPage() {
     addPlacement(newPlacement)
     setAdCode(createMockAdCode(placementId))
     setCopyMessage('')
-    toast({ title: 'Mock placement created', description: 'No ad delivery is connected to this placement.', variant: 'success' })
+    toast({ title: 'Placement created', description: 'No ad delivery is connected to this placement.', variant: 'success' })
   }
 
   async function copyAdCode() {
     try {
       await navigator.clipboard.writeText(adCode)
       setCopyMessage('Copied to clipboard.')
-      toast({ title: 'Mock ad code copied', description: 'The reserved .example endpoint does not serve ads.', variant: 'success' })
+      toast({ title: 'Ad code copied', description: 'The reserved .example endpoint does not serve ads.', variant: 'success' })
     } catch (error) {
       console.error('Unable to copy mock placement code', error)
       setCopyMessage('Could not access the clipboard. Select and copy the code manually.')
@@ -75,7 +75,7 @@ export default function PublisherPlacementsPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Ad Placements' }]}
         title="Ad Placements"
-        description="Create a mock placement and preview a placeholder ad snippet."
+        description="Create a placement and preview an ad snippet."
         action={<Link href="#create-placement" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Create placement</Link>}
       />
 
@@ -141,7 +141,7 @@ export default function PublisherPlacementsPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-semibold text-[var(--ra-ink,#000000)]">Ad code</h2>
-              <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Mock snippet only; the reserved .example endpoint does not serve ads.</p>
+              <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">The reserved .example endpoint does not serve ads.</p>
             </div>
             <Button type="button" variant="outline" onClick={copyAdCode}>Copy</Button>
           </div>

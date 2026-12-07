@@ -2,13 +2,8 @@
 
 import { useState } from 'react'
 import { Minus, Plus } from 'lucide-react'
-import { PLATFORM_FEE_LABEL } from '@/data/landing'
 
 const questions = [
-  {
-    question: 'How does the ₹0.00 platform fee work?',
-    answer: `${PLATFORM_FEE_LABEL} is the platform charge shown for campaigns. Card, wallet, or payment-provider charges may apply separately.`,
-  },
   {
     question: 'Can I target audiences outside India?',
     answer:

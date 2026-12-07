@@ -27,7 +27,7 @@ export type ObjectiveConfig = {
 
 const commonHeadline: ObjectiveField = { id: 'headline', kind: 'headline', label: 'Headline', helper: 'Keep it clear and under 40 characters.', required: true }
 const commonText: ObjectiveField = { id: 'text', kind: 'text', label: 'Short text', helper: 'One helpful sentence is a good place to start.', required: true }
-const imageField: ObjectiveField = { id: 'image', kind: 'image', label: 'Image', helper: 'Add a clear image. It is optional for this sample campaign.' }
+const imageField: ObjectiveField = { id: 'image', kind: 'image', label: 'Image', helper: 'Add a clear image. It is optional for this campaign.' }
 
 export const campaignObjectiveConfigs: Record<CampaignObjective, ObjectiveConfig> = {
   'Get website visits': {
@@ -35,7 +35,7 @@ export const campaignObjectiveConfigs: Record<CampaignObjective, ObjectiveConfig
     hint: 'Bring more people to your website.',
     locationHint: 'Choose a place and audience likely to visit your website.',
     budgetTitle: 'Estimate website visits',
-    budgetDescription: 'A sample range based on your daily budget.',
+    budgetDescription: 'A range based on your daily budget.',
     estimateLabels: ['Estimated visits'],
     previewType: 'website',
     adTitle: 'Write an ad that brings people to your site',
@@ -43,7 +43,7 @@ export const campaignObjectiveConfigs: Record<CampaignObjective, ObjectiveConfig
     fields: [commonHeadline, commonText, imageField,
       { id: 'website', kind: 'website', label: 'Website URL', helper: 'Use a secure https:// address.', required: true },
       { id: 'button', kind: 'button', label: 'Button text', helper: 'Choose the next action.', required: true },
-      { id: 'tracking', kind: 'tracking', label: 'Add tracking tags', helper: 'Mock option. No tracking is installed.' }],
+      { id: 'tracking', kind: 'tracking', label: 'Add tracking tags', helper: 'No tracking is installed.' }],
     buttonOptions: ['Learn more', 'Shop now', 'Visit site'],
     requiredChecks: ['location', 'headline', 'adText', 'website'],
   },
@@ -52,7 +52,7 @@ export const campaignObjectiveConfigs: Record<CampaignObjective, ObjectiveConfig
     hint: 'Collect contact details from interested people.',
     locationHint: 'Choose where to find people who may want to hear from you.',
     budgetTitle: 'Estimate new leads',
-    budgetDescription: 'Sample lead volume and cost based on your daily budget.',
+    budgetDescription: 'Lead volume and cost based on your daily budget.',
     estimateLabels: ['Estimated leads', 'Cost per lead'],
     previewType: 'lead',
     adTitle: 'Invite people to share their details',
@@ -67,7 +67,7 @@ export const campaignObjectiveConfigs: Record<CampaignObjective, ObjectiveConfig
     hint: 'Show an offer and help people buy your product.',
     locationHint: 'Choose where likely customers live or shop.',
     budgetTitle: 'Estimate sales and return',
-    budgetDescription: 'Sample results based on your daily budget.',
+    budgetDescription: 'Results based on your daily budget.',
     estimateLabels: ['Estimated sales', 'Return on ad spend'],
     previewType: 'product',
     adTitle: 'Show your product and offer',
@@ -89,7 +89,7 @@ export const campaignObjectiveConfigs: Record<CampaignObjective, ObjectiveConfig
     hint: 'Introduce your brand to more people.',
     locationHint: 'Choose an audience that should see your brand.',
     budgetTitle: 'Estimate people reached',
-    budgetDescription: 'Sample reach and frequency based on your daily budget.',
+    budgetDescription: 'Reach and frequency based on your daily budget.',
     estimateLabels: ['Estimated reach', 'Average frequency'],
     previewType: 'brand',
     adTitle: 'Introduce your brand',
@@ -97,7 +97,7 @@ export const campaignObjectiveConfigs: Record<CampaignObjective, ObjectiveConfig
     fields: [
       { id: 'brand-name', kind: 'brand-name', label: 'Brand name', helper: 'Use the name people should remember.', required: true },
       { id: 'tagline', kind: 'tagline', label: 'Tagline', helper: 'A short line that describes your brand.', required: true },
-      { ...imageField, kind: 'video-image', helper: 'Add an image or video. Video is shown as a sample thumbnail.' },
+      { ...imageField, kind: 'video-image', helper: 'Add an image or video. Video is shown as a thumbnail.' },
       { id: 'website', kind: 'website', label: 'Website (optional)', helper: 'Add a secure https:// address if you have one.' },
     ],
     buttonOptions: ['Learn more', 'Visit site'],

@@ -20,7 +20,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             </div>
           </div>
         </div>
-        <p className="text-center text-sm text-[var(--ra-ink-secondary)]">Authentication and displayed data are simulated; nothing is sent to a server.</p>
+        <p className="text-center text-sm text-[var(--ra-ink-secondary)]">Nothing is sent to a server.</p>
       </section>
     </main>
   )

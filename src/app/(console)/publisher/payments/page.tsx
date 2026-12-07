@@ -29,7 +29,7 @@ export default function PublisherPaymentsPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Payments' }]}
         title="Payments"
-        description="Mock payout settings and history."
+        description="Payout settings and history."
         action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">View earnings</Link>}
       />
 
@@ -37,7 +37,7 @@ export default function PublisherPaymentsPage() {
         <Card className="p-4">
           <p className="text-sm font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Available balance</p>
           <p className="mt-2 text-3xl font-bold text-[var(--ra-ink,#000000)]">{mockPublisherBalance}</p>
-          <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Mock balance only. Minimum payout is set by platform.</p>
+          <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Minimum payout is set by platform.</p>
         </Card>
         <Card className="p-4">
           <Select
@@ -55,14 +55,14 @@ export default function PublisherPaymentsPage() {
               variant="outline"
               onClick={() => {
                 setSaved(true)
-                toast({ title: 'Mock payout preference saved', description: 'This selection is not sent to a payment provider.', variant: 'success' })
+                toast({ title: 'Payout preference saved', description: 'This selection is not sent to a payment provider.', variant: 'success' })
               }}
             >
               Save preference
             </Button>
             {saved && <span role="status" className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Saved for this view only.</span>}
           </div>
-          <p className="mt-3 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Demo selection only; no payment details are collected or saved.</p>
+          <p className="mt-3 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">No payment details are collected or saved.</p>
         </Card>
       </div>
 

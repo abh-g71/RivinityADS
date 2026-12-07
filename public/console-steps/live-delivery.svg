@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1000" viewBox="0 0 1480 1000" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
-  <title id="title">Live Delivery sample screen</title>
-  <desc id="description">Sample impressions and eCPM data for North America with a blended eCPM of 84 rupees and 20 paise.</desc>
+  <title id="title">Live Delivery screen</title>
+  <desc id="description">Impressions and eCPM for North America with a blended eCPM of 84 rupees and 20 paise.</desc>
   <rect width="1480" height="1000" fill="none"/>
   <rect width="1480" height="1000" rx="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-opacity=".15" stroke-width="1"/>
   <text x="88" y="112" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#000000">Live delivery</text>

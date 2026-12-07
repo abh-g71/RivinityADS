@@ -10,10 +10,10 @@ import { useToast } from '@/components/shared/Toast'
 import { mockAdminPlatformSettings } from '@/data/admin'
 
 const controls = [
-  { key: 'websiteReviewRequired', label: 'Require website review', description: 'Keep new mock websites pending until they are reviewed.' },
-  { key: 'campaignReviewRequired', label: 'Require campaign review', description: 'Keep new mock campaigns in the review queue.' },
-  { key: 'advertiserRegistrationEnabled', label: 'Advertiser registration', description: 'Allow advertiser signup in the mock interface.' },
-  { key: 'publisherRegistrationEnabled', label: 'Publisher registration', description: 'Allow publisher signup in the mock interface.' },
+  { key: 'websiteReviewRequired', label: 'Require website review', description: 'Keep new websites pending until they are reviewed.' },
+  { key: 'campaignReviewRequired', label: 'Require campaign review', description: 'Keep new campaigns in the review queue.' },
+  { key: 'advertiserRegistrationEnabled', label: 'Advertiser registration', description: 'Allow advertiser signup in this interface.' },
+  { key: 'publisherRegistrationEnabled', label: 'Publisher registration', description: 'Allow publisher signup in this interface.' },
 ] as const
 
 export default function AdminPlatformSettingsPage() {
@@ -24,7 +24,7 @@ export default function AdminPlatformSettingsPage() {
   function saveSettings() {
     // Platform configuration and permission enforcement must be persisted and enforced by a backend.
     setSaved(true)
-    toast({ title: 'Mock settings saved', description: 'Changes are only held in this page state.', variant: 'success' })
+    toast({ title: 'Settings saved', description: 'Changes are only held in this page state.', variant: 'success' })
   }
 
   return (
@@ -55,8 +55,8 @@ export default function AdminPlatformSettingsPage() {
         ))}
       </Card>
       <EmptyState title="No external integrations connected" description="This prototype has no payment, analytics, or delivery services configured." />
-      <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Saved settings are mock UI state only. Real platform rules, permissions, and persistence require backend enforcement.</p>
-      {saved && <p role="status" className="text-sm text-[var(--ra-ink,#000000)]">Mock settings saved for this view.</p>}
+      <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Real platform rules, permissions, and persistence require backend enforcement.</p>
+      {saved && <p role="status" className="text-sm text-[var(--ra-ink,#000000)]">Settings saved for this view.</p>}
     </div>
   )
 }

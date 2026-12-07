@@ -158,7 +158,7 @@ export function ConsoleShowcase() {
                   </motion.div>
                 )}
               </div>
-              <div className="mt-2 flex shrink-0 items-end justify-between gap-4">
+              <div className="mt-2 flex shrink-0 items-end">
                 <div className="min-w-0 flex-1">
                   <h3 className="text-base font-semibold text-white sm:text-lg">{steps[activeIndex].title}</h3>
                   <p className="line-clamp-2 max-w-[60ch] text-base leading-[1.6] text-white/70 md:text-lg">
@@ -170,9 +170,6 @@ export function ConsoleShowcase() {
                     </div>
                   )}
                 </div>
-                <p className="shrink-0 pb-1 text-xs font-semibold tabular-nums tracking-[0.16em] text-[var(--ra-green-on-dark)]">
-                  {String(activeIndex + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
-                </p>
               </div>
               <div className="mt-2 h-px shrink-0 overflow-hidden bg-white/25">
                 <motion.div

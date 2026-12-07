@@ -152,7 +152,7 @@ function NavigationContent({
           {!isCollapsed && (
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold">{roleLabel(role)} workspace</p>
-              <p className="truncate text-sm text-muted-foreground">Simulated workspace</p>
+              <p className="truncate text-sm text-muted-foreground">Workspace</p>
             </div>
           )}
         </div>

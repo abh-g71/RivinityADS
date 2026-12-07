@@ -575,11 +575,11 @@ export function CreateCampaignForm({
       window.localStorage.removeItem(DRAFT_KEY)
     } catch (error) {
       console.error('Unable to clear published campaign draft', error)
-      toast({ title: 'Draft cleanup failed', description: 'The mock campaign is ready, but the local draft could not be cleared.', variant: 'error' })
+      toast({ title: 'Draft cleanup failed', description: 'The campaign is ready, but the local draft could not be cleared.', variant: 'error' })
     }
     setIsDirty(false)
     setPublished(true)
-    toast({ title: 'Mock campaign published', description: 'No campaign has been sent to an ad platform.' })
+    toast({ title: 'Campaign published', description: 'No campaign has been sent to an ad platform.' })
   }
 
   const campaignRows = [
@@ -616,7 +616,6 @@ export function CreateCampaignForm({
       <div className="mx-auto max-w-3xl space-y-4">
         <Card>
           <CardContent className="space-y-3 p-4">
-            <p className="text-sm font-semibold text-[var(--ra-ink,#000000)]">Mock action complete</p>
             <h1 className="text-2xl font-bold text-[var(--ra-ink,#000000)]">Campaign ready</h1>
             <p className="text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
               “{draft.campaignName}” was marked as published in this prototype. No backend, payment, or ad delivery was triggered.
@@ -825,15 +824,15 @@ export function CreateCampaignForm({
           <TextField id="end-date" label="End date" type="date" value={draft.endDate} onChange={(value) => updateDraft('endDate', value)} onBlur={() => markTouched('endDate')} error={fieldError('endDate')} />
         </div>
         <TextField id="frequency-cap" label="Frequency cap (impressions per person)" type="number" min={1} value={draft.frequencyCap} onChange={(value) => updateDraft('frequencyCap', value)} />
-        <section aria-label="Mock audience meter" className="space-y-3 rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-4">
+        <section aria-label="Audience meter" className="space-y-3 rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-semibold text-[var(--ra-ink,#000000)]">Audience setup</h3>
             <span className="text-sm text-[var(--ra-ink,#000000)]">
               {draft.country && (draft.city || draft.state) && draft.interests.length ? 'Focused configuration' : draft.country || draft.interests.length ? 'Partially configured' : 'Not configured'}
             </span>
           </div>
-          <Progress value={draft.country && (draft.city || draft.state) && draft.interests.length ? 100 : draft.country || draft.interests.length ? 50 : 0} aria-label="Mock audience configuration completeness" />
-          <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Mock configuration indicator only. It does not estimate audience size or reach.</p>
+          <Progress value={draft.country && (draft.city || draft.state) && draft.interests.length ? 100 : draft.country || draft.interests.length ? 50 : 0} aria-label="Audience configuration completeness" />
+          <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">It does not estimate audience size or reach.</p>
         </section>
         <Accordion type="single" collapsible value={advancedOpen ? 'advanced' : ''} onValueChange={(value) => setAdvancedOpen(value === 'advanced')}>
           <AccordionItem value="advanced">
@@ -1031,7 +1030,7 @@ export function CreateCampaignForm({
             <Card>
               <CardHeader>
                 <CardTitle>Review campaign</CardTitle>
-                <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Review the values you entered before the mock publish action.</p>
+                <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Review the values you entered before the publish action.</p>
               </CardHeader>
               <CardContent className="space-y-5">
                 <p className="rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-3 text-sm text-[var(--ra-ink,#000000)]">

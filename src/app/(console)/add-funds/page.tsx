@@ -32,9 +32,9 @@ export default function AddFundsPage() {
   function addFunds() {
     setTouched(true)
     if (!method || emailError || amountError) return
-    const message = `Mock request created for ₹${Number(amount).toLocaleString('en-IN')} via ${method}. No payment was made.`
+    const message = `Request created for ₹${Number(amount).toLocaleString('en-IN')} via ${method}. No payment was made.`
     setSuccess(message)
-    toast({ title: 'Mock funding request ready', description: 'No payment was initiated.', variant: 'success' })
+    toast({ title: 'Funding request ready', description: 'No payment was initiated.', variant: 'success' })
   }
 
   return (
@@ -42,7 +42,7 @@ export default function AddFundsPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Advertiser' }, { label: 'Add Funds' }]}
         title="Add Funds"
-        description="This demo does not connect to payment providers or move money."
+        description="This page does not connect to payment providers or move money."
         action={<Link href="/finance" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">View finance</Link>}
       />
 
@@ -110,7 +110,7 @@ export default function AddFundsPage() {
         <div className="space-y-4 lg:sticky lg:top-20">
           <Card className="p-4">
             <h2 className="text-lg font-semibold text-[var(--ra-ink,#000000)]">Account details</h2>
-            <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Editable demo information for invoice preview only.</p>
+            <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Editable information for invoice preview only.</p>
             <div className="mt-3 space-y-3">
               <Select
                 id="invoice-account-type"
@@ -129,7 +129,7 @@ export default function AddFundsPage() {
           <Card className="flex items-center justify-between gap-4 p-4">
             <div>
               <h2 className="font-semibold text-[var(--ra-ink,#000000)]">Verification</h2>
-              <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Mock account status</p>
+              <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Account status</p>
             </div>
             <Badge tone="warning">Not verified</Badge>
           </Card>

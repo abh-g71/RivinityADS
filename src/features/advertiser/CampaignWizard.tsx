@@ -314,7 +314,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--ra-green)] text-[var(--ra-green)]"><Check className="h-7 w-7" aria-hidden="true" /></span>
         <p className="mt-5 text-sm font-semibold text-[var(--ra-green)]">Campaign submitted</p>
         <h1 className="mt-2 text-3xl font-bold text-[var(--ra-ink,#000000)]">Your campaign is ready for review</h1>
-        <p className="mt-3 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">This demo does not deliver ads. You can view the campaign list or create another draft.</p>
+        <p className="mt-3 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">This does not deliver ads. You can view the campaign list or create another draft.</p>
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/campaigns" className="rounded-lg bg-[var(--ra-cta,#000000)] px-5 py-3 text-sm font-semibold text-[var(--ra-on-ink)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">View campaigns</Link>
           <button type="button" onClick={() => {
@@ -455,10 +455,9 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
                 <div className="mt-5 rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-4">
                   <p className="text-sm font-semibold text-[var(--ra-ink,#000000)]">{campaignObjectives.find((item) => item.title === draft.objective)?.estimateLabels[0] ?? 'Estimated results'}</p>
                   <p className="mt-1 text-sm text-[var(--ra-ink,#000000)]">{draft.objective === 'Get leads' ? `${Math.max(1, Math.round(draft.dailyBudget / 250))}–${Math.max(2, Math.round(draft.dailyBudget / 100))} leads · Cost per lead ₹${Math.max(50, Math.round(draft.dailyBudget / 5))}` : draft.objective === 'Get sales' ? `${Math.max(1, Math.round(draft.dailyBudget / 500))}–${Math.max(2, Math.round(draft.dailyBudget / 200))} sales · Return on ad spend 1.8×` : draft.objective === 'Build awareness' ? `${Math.round(draft.dailyBudget * 20 * reachMultiplier).toLocaleString('en-IN')}–${Math.round(draft.dailyBudget * 45 * reachMultiplier).toLocaleString('en-IN')} people · ${draft.objectiveDetails.objective === 'Build awareness' ? draft.objectiveDetails.frequency : 3} times each` : `${(draft.dailyBudget * 2).toLocaleString('en-IN')}–${(draft.dailyBudget * 5).toLocaleString('en-IN')} visits`}</p>
-                  <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Estimated, sample data</p>
                 </div>
                 {draft.objective === 'Build awareness' && draft.objectiveDetails.objective === 'Build awareness' && <label className="mt-4 block text-sm font-medium text-[var(--ra-ink,#000000)]">Average frequency: {draft.objectiveDetails.frequency}<input aria-label="Average frequency" type="range" min="1" max="8" value={draft.objectiveDetails.frequency} onChange={(event) => updateDraft((current) => current.objectiveDetails.objective === 'Build awareness' ? { ...current, objectiveDetails: { ...current.objectiveDetails, frequency: Number(event.target.value) } } : current)} className="mt-2 w-full accent-primary" /></label>}
-                {draft.objective === 'Get sales' && <p className="mt-4 rounded-lg border border-black/12 p-3 text-sm text-[var(--ra-ink,#000000)]">Conversion tracking: Mock status · ready to configure</p>}
+                {draft.objective === 'Get sales' && <p className="mt-4 rounded-lg border border-black/12 p-3 text-sm text-[var(--ra-ink,#000000)]">Conversion tracking: ready to configure</p>}
                 <fieldset className="mt-5">
                   <legend className="text-sm font-semibold text-[var(--ra-ink,#000000)]">How long should it run?</legend>
                   <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Choose a run time or keep the campaign running.</p>
@@ -531,7 +530,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
             {draft.objectiveDetails.objective === 'Get sales' && <section className="mt-4 rounded-lg border border-black/12 p-4"><h2 className="text-sm font-semibold text-[var(--ra-ink,#000000)]">Product details</h2><p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{draft.objectiveDetails.productName || 'Product name'} · ₹{draft.objectiveDetails.offerPrice || draft.objectiveDetails.price || '0'}{draft.objectiveDetails.offerPrice ? ` (regular ₹${draft.objectiveDetails.price})` : ''}</p></section>}
             {draft.objectiveDetails.objective === 'Build awareness' && <section className="mt-4 rounded-lg border border-black/12 p-4"><h2 className="text-sm font-semibold text-[var(--ra-ink,#000000)]">Brand details</h2><p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{draft.objectiveDetails.brandName || 'Brand name'} · {draft.objectiveDetails.tagline || 'Tagline'} · Frequency {draft.objectiveDetails.frequency}</p></section>}
             <p className="mt-4 rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-3 text-sm text-[var(--ra-ink,#000000)]">
-              {totalBudget === null ? `Daily cap: ₹${draft.dailyBudget.toLocaleString('en-IN')} · no end date` : `Total budget: ₹${totalBudget.toLocaleString('en-IN')} (${draft.duration} days)`}. Estimated results are a mock range, not a forecast.
+              {totalBudget === null ? `Daily cap: ₹${draft.dailyBudget.toLocaleString('en-IN')} · no end date` : `Total budget: ₹${totalBudget.toLocaleString('en-IN')} (${draft.duration} days)`}. Estimated results are a range, not a forecast.
             </p>
           </div>
           <div className="rounded-lg border border-black/12 bg-white p-4 shadow-sm sm:p-5 lg:overflow-y-auto">
@@ -564,7 +563,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
         <div className="fixed inset-0 z-[120] flex items-end justify-center bg-foreground/50 p-0 sm:items-center sm:p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setConfirming(false) }}>
           <section role="dialog" aria-modal="true" aria-labelledby="confirm-title" className="w-full max-w-md rounded-t-xl bg-white p-5 shadow-sm sm:rounded-lg sm:p-6">
             <h2 id="confirm-title" className="text-xl font-bold text-[var(--ra-ink,#000000)]">Publish this campaign?</h2>
-            <p className="mt-2 text-sm leading-6 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">This will submit your campaign for review in the demo. No ad will be delivered and no payment will be taken.</p>
+            <p className="mt-2 text-sm leading-6 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">This will submit your campaign for review. No ad will be delivered and no payment will be taken.</p>
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button autoFocus type="button" onClick={() => setConfirming(false)} className="min-h-11 rounded-lg border border-black/12 px-4 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Keep editing</button>
               <button type="button" onClick={() => { setConfirming(false); setPublished(true) }} className="min-h-11 rounded-lg bg-[var(--ra-cta,#000000)] px-4 text-sm font-semibold text-[var(--ra-on-ink)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Confirm publish</button>

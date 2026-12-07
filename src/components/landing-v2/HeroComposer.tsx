@@ -211,13 +211,6 @@ function NodeButton({
     >
       <div className="h-40 w-full @md:h-44">{children}</div>
       <span className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--ra-ink)]">
-        <span
-          className={`grid size-4 place-items-center rounded-full text-[10px] font-bold ${
-            active ? 'bg-black text-white' : 'bg-black/12 text-black/60'
-          }`}
-        >
-          {index + 1}
-        </span>
         {STEPS[index].label}
       </span>
     </button>

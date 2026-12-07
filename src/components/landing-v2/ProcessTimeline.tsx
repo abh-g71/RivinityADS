@@ -9,22 +9,18 @@ const STEP_HEIGHTS = [40, 55, 70, 85] as const
 
 const steps = [
   {
-    number: '01',
     title: 'Fund and Target',
     description: 'Fund your wallet, target a city or region, and select placements.',
   },
   {
-    number: '02',
     title: 'Pre-flight Ad Tester',
     description: 'Preview creative formats and check the destination before submission.',
   },
   {
-    number: '03',
     title: 'Admin Approval',
     description: 'Campaign details and creative are reviewed before delivery.',
   },
   {
-    number: '04',
     title: 'Live Delivery',
     description: 'Track impressions and delivery across publisher inventory worldwide.',
   },
@@ -44,11 +40,10 @@ export function ProcessTimeline() {
               <ol className="flex h-full flex-col border-b border-black/20 lg:relative lg:block lg:border-0">
                 {steps.map((step, index) => {
                   const reached = index <= activeIndex
-                  const inactiveStroke = '1.2px rgba(0, 0, 0, 0.22)'
 
                   return (
                     <li
-                      key={step.number}
+                      key={step.title}
                       style={{
                         '--step-left': `${index * 25}%`,
                         '--step-height': `${STEP_HEIGHTS[index]}%`,
@@ -65,14 +60,6 @@ export function ProcessTimeline() {
                           className="absolute -left-2 top-4 size-3.5 rounded-full bg-[var(--ra-green)] transition-transform duration-500 motion-reduce:transition-none lg:hidden"
                         />
                       )}
-                      <span
-                        className={`shrink-0 text-4xl font-medium leading-none transition-colors duration-500 motion-reduce:transition-none lg:text-4xl xl:text-5xl ${
-                          reached ? 'text-black' : 'text-transparent'
-                        }`}
-                        style={{ WebkitTextStroke: reached ? '1.2px #000000' : inactiveStroke }}
-                      >
-                        {step.number}
-                      </span>
                       <div className="min-w-0">
                         <h3
                           className={`text-sm font-medium transition-colors duration-500 motion-reduce:transition-none sm:text-base ${
@@ -111,9 +98,6 @@ export function ProcessTimeline() {
               >
                 Start your first campaign →
               </Link>
-              <span className="shrink-0 text-xs font-semibold tabular-nums tracking-[0.16em] text-[var(--ra-ink)]">
-                {String(activeIndex + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
-              </span>
             </div>
             <div className="mt-2 h-px shrink-0 overflow-hidden bg-black/15">
               <motion.div className="h-full origin-left bg-[var(--ra-green)]" style={{ scaleX: progress }} />

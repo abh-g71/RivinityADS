@@ -17,7 +17,7 @@ const iconRules: Array<{ pattern: RegExp; icon: LucideIcon }> = [
   { pattern: /(conversion|lead|goal)/, icon: Target },
 ]
 
-export function StatCard({ label, value, detail = 'Mock data', animate = false }: StatCardProps) {
+export function StatCard({ label, value, detail, animate = false }: StatCardProps) {
   const Icon = iconRules.find(({ pattern }) => pattern.test(label.toLowerCase()))?.icon ?? BarChart3
 
   return (
@@ -31,7 +31,7 @@ export function StatCard({ label, value, detail = 'Mock data', animate = false }
           <Icon className="h-4 w-4" aria-hidden="true" />
         </span>
       </div>
-      <p className="mt-2 text-xs text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{detail}</p>
+      {detail && <p className="mt-2 text-xs text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{detail}</p>}
     </Card>
   )
 }

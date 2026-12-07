@@ -22,11 +22,11 @@ export default function AdminBillingPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Admin', href: '/admin' }, { label: 'Billing' }]}
         title="Billing"
-        description="Review mock billing records only. No payments, invoices, or balance changes are processed."
+        description="Review billing records only. No payments, invoices, or balance changes are processed."
         action={<Link href="/admin/settings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Billing settings</Link>}
       />
       <StaggerGrid aria-label="Billing summary" className="mt-6 grid gap-4 sm:grid-cols-2">
-        <StatCard label="Mock billing records" value={String(mockAdminBillingRows.length)} detail="Count of local fixture rows" />
+        <StatCard label="Billing records" value={String(mockAdminBillingRows.length)} detail="Count of local rows" />
         <Card className="p-5">
           <p className="text-sm font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Payment processing</p>
           <p className="mt-2 text-lg font-semibold text-[var(--ra-ink,#000000)]">Not connected</p>
@@ -36,7 +36,7 @@ export default function AdminBillingPage() {
       <section aria-label="Billing records" className="mt-6">
         {mockAdminBillingRows.length
           ? <DataTable label="Admin billing records" columns={columns} rows={mockAdminBillingRows} />
-          : <EmptyState title="No billing records" description="No mock billing records have been provided." />}
+          : <EmptyState title="No billing records" description="No billing records have been provided." />}
       </section>
     </div>
   )

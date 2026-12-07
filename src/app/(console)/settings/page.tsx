@@ -82,7 +82,7 @@ export default function SettingsPage() {
     const storedValues = [
       ['profile', profileState.error],
       ['notification preferences', notificationsState.error],
-      ['mock API key', apiKeyState.error],
+      ['API key', apiKeyState.error],
     ] as const
     storedValues.forEach(([label, error]) => {
       if (error) {
@@ -104,7 +104,7 @@ export default function SettingsPage() {
       }
       profileState.setValue(savedProfile)
       setProfileDraft(null)
-      toast({ title: 'Profile saved', description: 'This mock profile is stored in this browser only.', variant: 'success' })
+      toast({ title: 'Profile saved', description: 'This profile is stored in this browser only.', variant: 'success' })
     } catch (error) {
       console.error('Unable to save profile settings', error)
       toast({ title: 'Profile could not be saved', description: 'Browser storage is unavailable or full.', variant: 'error' })
@@ -119,7 +119,7 @@ export default function SettingsPage() {
     setNewPassword('')
     setConfirmPassword('')
     setPasswordTouched({ current: false, next: false, confirm: false })
-    toast({ title: 'Mock password updated', description: 'No password was sent to or stored by a backend.', variant: 'success' })
+    toast({ title: 'Password updated', description: 'No password was sent to or stored by a backend.', variant: 'success' })
   }
 
   function saveNotifications() {
@@ -136,7 +136,7 @@ export default function SettingsPage() {
   async function copyApiKey() {
     try {
       await navigator.clipboard.writeText(apiKey)
-      toast({ title: 'Mock key copied', description: 'This demo key is not a real credential.', variant: 'success' })
+      toast({ title: 'Key copied', description: 'This key is not a real credential.', variant: 'success' })
     } catch (error) {
       console.error('Unable to copy the mock API key', error)
       toast({ title: 'Key could not be copied', description: 'Clipboard access is unavailable in this browser.', variant: 'error' })
@@ -147,7 +147,7 @@ export default function SettingsPage() {
     const nextKey = createMockApiKey()
     try {
       apiKeyState.setValue(nextKey)
-      toast({ title: 'Demo key regenerated', description: 'The new mock value is local-only and cannot authenticate requests.', variant: 'success' })
+      toast({ title: 'Key regenerated', description: 'The new value is local-only and cannot authenticate requests.', variant: 'success' })
     } catch (error) {
       console.error('Unable to regenerate the mock API key', error)
       toast({ title: 'Key could not be regenerated', description: 'Browser storage is unavailable or full.', variant: 'error' })
@@ -159,7 +159,7 @@ export default function SettingsPage() {
       <PageHeader
         breadcrumbs={[{ label: role[0].toUpperCase() + role.slice(1) }, { label: 'Settings' }]}
         title={role === 'admin' ? 'Account settings' : 'Settings'}
-        description="Manage prototype account preferences. All values are mock and browser-local."
+        description="Manage prototype account preferences. All values are stored in this browser."
         action={role === 'admin'
           ? <Link href="/admin/settings" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Platform settings</Link>
           : <a href="#profile-settings" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Edit profile</a>}
@@ -176,7 +176,7 @@ export default function SettingsPage() {
             <form className="grid gap-4 sm:grid-cols-2" onSubmit={saveProfile} noValidate>
               <div className="sm:col-span-2">
                 <h2 className="text-lg font-semibold text-[var(--ra-ink,#000000)]">Profile</h2>
-                <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Update the demo name and email shown in this prototype.</p>
+                <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Update the name and email shown here.</p>
               </div>
               <Input
                 id="settings-name"
@@ -207,7 +207,7 @@ export default function SettingsPage() {
             <form className="grid gap-4 sm:grid-cols-3" onSubmit={savePassword} noValidate>
               <div className="sm:col-span-3">
                 <h2 className="text-lg font-semibold text-[var(--ra-ink,#000000)]">Password</h2>
-                <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">This form demonstrates validation only; credentials are never stored.</p>
+                <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">This form checks validation only; credentials are never stored.</p>
               </div>
               <Input
                 id="settings-current-password"
@@ -240,7 +240,7 @@ export default function SettingsPage() {
                 error={confirmPasswordError}
               />
               <div className="sm:col-span-3">
-                <Button type="submit">Update mock password</Button>
+              <Button type="submit">Update password</Button>
               </div>
             </form>
           </Card>
@@ -248,7 +248,7 @@ export default function SettingsPage() {
           <Card className="space-y-4 p-4">
             <div>
               <h2 className="text-lg font-semibold text-[var(--ra-ink,#000000)]">Notifications</h2>
-              <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Choose which mock account notifications you want to see.</p>
+              <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Choose which account notifications you want to see.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               {([
@@ -272,9 +272,9 @@ export default function SettingsPage() {
           <Card className="space-y-3 p-4">
             <div>
               <h2 className="text-lg font-semibold text-[var(--ra-ink,#000000)]">API key</h2>
-              <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">The displayed key is a fake demo string. It cannot authorize API requests.</p>
+              <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">The displayed key cannot authorize API requests.</p>
             </div>
-            <Label htmlFor="settings-api-key" className="sr-only">Fake demo API key</Label>
+            <Label htmlFor="settings-api-key" className="sr-only">API key</Label>
             <div className="flex min-w-0 flex-col gap-3 sm:flex-row">
               <input
                 id="settings-api-key"
@@ -283,7 +283,7 @@ export default function SettingsPage() {
                 className="h-11 min-w-0 flex-1 rounded-lg border border-black/12 bg-[var(--ra-soft,rgba(0,0,0,0.03))] px-3 font-mono text-sm text-[var(--ra-ink,#000000)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]"
               />
               <Button type="button" variant="outline" onClick={copyApiKey} className="shrink-0"><Copy className="h-4 w-4" aria-hidden="true" />Copy</Button>
-              <Button type="button" variant="outline" onClick={regenerateApiKey} className="shrink-0"><RefreshCw className="h-4 w-4" aria-hidden="true" />Regenerate demo key</Button>
+              <Button type="button" variant="outline" onClick={regenerateApiKey} className="shrink-0"><RefreshCw className="h-4 w-4" aria-hidden="true" />Regenerate key</Button>
             </div>
             <p className="flex items-start gap-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />Never paste a real secret into this prototype.</p>
           </Card>

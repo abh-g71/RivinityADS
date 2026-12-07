@@ -97,7 +97,7 @@ export function CampaignAiAssistant() {
     <main className="mx-auto flex w-full max-w-5xl flex-col px-4 py-6 sm:px-6 sm:py-10 lg:h-[calc(100vh-9rem)] lg:min-h-0 lg:py-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/campaigns/new" className="inline-flex min-h-10 items-center gap-2 rounded-lg text-sm font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Back</Link>
-        <span className="rounded-full bg-[var(--ra-soft,rgba(0,0,0,0.03))] px-3 py-1 text-sm font-semibold text-[var(--ra-ink,#000000)]">AI assistant (demo)</span>
+        <span className="rounded-full bg-[var(--ra-soft,rgba(0,0,0,0.03))] px-3 py-1 text-sm font-semibold text-[var(--ra-ink,#000000)]">AI assistant</span>
       </div>
       <header className="mt-4 lg:mt-3">
         <h1 className="text-2xl font-bold text-[var(--ra-ink,#000000)] sm:text-3xl">Let’s put your campaign together</h1>

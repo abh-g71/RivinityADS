@@ -30,7 +30,7 @@ export function AdminAccountList({ role }: { role: Extract<AdminRole, 'Advertise
       <PageHeader
         breadcrumbs={[{ label: 'Admin', href: '/admin' }, { label: title }]}
         title={title}
-        description={`Review ${title.toLowerCase()} from anonymized mock fixtures only.`}
+        description={`Review ${title.toLowerCase()} from anonymized fixtures only.`}
         action={<Link href="/admin/users" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">All users</Link>}
       />
       <div className="mt-6 max-w-md">
@@ -46,7 +46,7 @@ export function AdminAccountList({ role }: { role: Extract<AdminRole, 'Advertise
       <section aria-label={title} className="mt-5">
         {rows.length
           ? <DataTable label={title} columns={columns} rows={rows} />
-          : <EmptyState title={`No ${title.toLowerCase()} found`} description="Try another search or check the mock user fixture list." />}
+          : <EmptyState title={`No ${title.toLowerCase()} found`} description="Try another search or check the user fixture list." />}
       </section>
     </div>
   )

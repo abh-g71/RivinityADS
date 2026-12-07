@@ -42,12 +42,9 @@ export function InfoPage({ title, description, benefits, steps }: InfoPageProps)
           How it works
         </h2>
         <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, index) => (
+          {steps.map((step) => (
             <li key={step}>
-              <Card className="!border-black/8 flex h-full items-center gap-3 p-5">
-                <Badge tone="brand" aria-label={`Step ${index + 1}`}>
-                  {index + 1}
-                </Badge>
+              <Card className="!border-black/8 flex h-full p-5">
                 <span className="text-sm font-medium text-[var(--ra-ink)]">{step}</span>
               </Card>
             </li>

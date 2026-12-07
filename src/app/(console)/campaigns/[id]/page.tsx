@@ -75,7 +75,7 @@ export default function CampaignDetailPage() {
                 <span className={`h-2 w-2 rounded-full ${DOT[status]}`} aria-hidden="true" />{status}
               </span>
             </div>
-            <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{campaign.campaignType} · {campaign.country} · Sample data</p>
+            <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{campaign.campaignType} · {campaign.country}</p>
           </div>
           {canToggle && (
             <button type="button" onClick={() => setPaused((p) => !p)} className="inline-flex items-center gap-2 rounded-md border border-black/12 bg-white px-3 py-2 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">

@@ -117,7 +117,7 @@ export default function SupportPage() {
     setSelectedId(created.id)
     setFilter('All')
     setSubject(''); setCategory(''); setMessage(''); setFiles([]); setFileError(''); setTouched(false)
-    toast({ title: 'Mock support ticket created', description: 'Saved in this browser only. Attached files are not uploaded.', variant: 'success' })
+    toast({ title: 'Support ticket created', description: 'Saved in this browser only. Attached files are not uploaded.', variant: 'success' })
   }
 
   function sendReply(event: FormEvent<HTMLFormElement>) {

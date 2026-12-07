@@ -104,7 +104,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         <p className="mt-3 text-sm leading-6 text-[var(--ra-ink-secondary)]">
           {isForgot
             ? 'In a full product, recovery instructions would be sent to this address. No email is sent in this preview.'
-            : 'This confirmation is simulated. No account password was changed on a server.'}
+            : 'No account password was changed on a server.'}
         </p>
         <Link href="/login" className="mt-6 inline-flex font-semibold text-[var(--ra-ink)] hover:underline">Return to sign in</Link>
         {isForgot && <p className="mt-4 text-sm text-[var(--ra-ink-secondary)]">Continue with the <Link href="/reset-password" className="font-semibold text-[var(--ra-ink)] hover:underline">password reset preview</Link>.</p>}

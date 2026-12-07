@@ -24,7 +24,7 @@ export default function AdminWebsitesPage() {
   function decideWebsite(id: string, status: Exclude<AdminWebsiteStatus, 'Pending'>) {
     // Website ownership and approval permissions must be enforced by the backend in production.
     setWebsites((current) => current.map((website) => website.id === id ? { ...website, status } : website))
-    toast({ title: `Mock website ${status.toLowerCase()}`, description: 'No site was contacted or approved on a real platform.', variant: 'success' })
+    toast({ title: `Website ${status.toLowerCase()}`, description: 'No site was contacted or approved on a real platform.', variant: 'success' })
   }
 
   const columns: DataTableColumn<AdminWebsite>[] = [
@@ -50,7 +50,7 @@ export default function AdminWebsitesPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Admin', href: '/admin' }, { label: 'Websites' }]}
         title="Website review"
-        description="Approve or reject anonymized mock publisher websites."
+        description="Approve or reject anonymized publisher websites."
         action={<Link href="/admin/publishers" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Publishers</Link>}
       />
       <div className="mt-6 max-w-md">
@@ -59,7 +59,7 @@ export default function AdminWebsitesPage() {
       <section aria-label="Website review queue" className="mt-5">
         {rows.length
           ? <DataTable label="Website review queue" columns={columns} rows={rows} />
-          : <EmptyState title="No websites in this view" description="No mock websites match this search." />}
+          : <EmptyState title="No websites in this view" description="No websites match this search." />}
       </section>
     </div>
   )

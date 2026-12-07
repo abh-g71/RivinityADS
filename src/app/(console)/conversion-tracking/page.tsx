@@ -19,13 +19,13 @@ export default function ConversionTrackingPage() {
   function generatePostback() {
     setPostbackUrl(mockPostbackTemplate)
     setTestResult('')
-    toast({ title: 'Mock postback generated', description: 'This reserved .example URL is not connected to a tracking service.', variant: 'success' })
+    toast({ title: 'Postback generated', description: 'This reserved .example URL is not connected to a tracking service.', variant: 'success' })
   }
 
   function runMockTest() {
     // Any real event validation or ingestion must be authorized and enforced by a backend.
     setTestResult(`Local preview complete with ${selectedEvents.length} placeholder event label(s). No request was sent and no conversion was recorded.`)
-    toast({ title: 'Mock test complete', description: 'No network request or conversion tracking occurred.' })
+    toast({ title: 'Test complete', description: 'No network request or conversion tracking occurred.' })
   }
 
   return (
@@ -33,7 +33,7 @@ export default function ConversionTrackingPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Advertiser' }, { label: 'Conversion Tracking' }]}
         title="Conversion Tracking"
-        description="Mock tools only; this page does not collect or transmit conversion data."
+        description="This page does not collect or transmit conversion data."
         action={<Button type="button" onClick={generatePostback}>Generate postback</Button>}
       />
 
@@ -47,7 +47,7 @@ export default function ConversionTrackingPage() {
           </div>
           {postbackUrl && (
             <div className="mt-5">
-              <CodeBox title="Mock postback URL" code={postbackUrl} note="The .example address is reserved and does not receive events." />
+              <CodeBox title="Postback URL" code={postbackUrl} note="The .example address is reserved and does not receive events." />
             </div>
           )}
           {!postbackUrl && <div className="mt-5"><EmptyState title="No postback URL generated" description="Generate a placeholder URL to preview its format. It will not receive events." /></div>}
@@ -57,7 +57,7 @@ export default function ConversionTrackingPage() {
           <h2 className="text-lg font-semibold text-[var(--ra-ink,#000000)]">Optional multi-event tracking</h2>
           <p className="mt-2 text-sm leading-6 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Select placeholder event labels for the interface preview. They have no configured meaning and are not tracked.</p>
           <fieldset className="mt-4 space-y-3">
-            <legend className="sr-only">Mock conversion events</legend>
+            <legend className="sr-only">Conversion events</legend>
             {mockConversionEvents.map((event) => (
               <label key={event} className="flex cursor-pointer items-center gap-3 rounded-lg border border-black/12 p-3 text-sm text-[var(--ra-ink,#000000)] focus-within:ring-2 focus-within:ring-[var(--ra-ink,#000000)]">
                 <input
@@ -70,7 +70,6 @@ export default function ConversionTrackingPage() {
                   className="h-4 w-4 accent-primary"
                 />
                 <span className="flex-1">{event}</span>
-                <Badge tone="brand">Mock label</Badge>
               </label>
             ))}
           </fieldset>
@@ -86,7 +85,7 @@ export default function ConversionTrackingPage() {
         </div>
         <div className="flex items-center gap-3">
           <Badge tone={testResult ? 'brand' : 'warning'}>{testResult ? 'Preview complete' : 'Waiting'}</Badge>
-          <Button type="button" variant="outline" disabled={!postbackUrl} onClick={runMockTest}>Run mock test</Button>
+          <Button type="button" variant="outline" disabled={!postbackUrl} onClick={runMockTest}>Run test</Button>
         </div>
       </Card>
     </div>

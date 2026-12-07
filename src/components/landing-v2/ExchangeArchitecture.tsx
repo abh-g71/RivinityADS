@@ -77,9 +77,8 @@ function SidePanel({
       <p className="landing-eyebrow text-white/60">{eyebrow}</p>
       <h4 className="mt-0 text-base font-semibold text-white">{title}</h4>
       <ol className="mt-2 space-y-1.5 [@media(max-height:699px)]:mt-1 [@media(max-height:699px)]:space-y-1">
-        {steps.map((step, i) => (
-          <li key={step.title} className="flex gap-2">
-            <span className="mt-px text-[11px] font-semibold tabular-nums text-white/55">0{i + 1}</span>
+        {steps.map((step) => (
+          <li key={step.title}>
             <span className="min-w-0">
               <span className="block text-[11px] font-semibold leading-4 text-white">{step.title}</span>
               <span className="block text-[11px] leading-4 text-white/55 [@media(max-height:699px)]:hidden">{step.body}</span>
@@ -372,9 +371,6 @@ export function ExchangeArchitecture() {
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-1">
-                    <span className="mr-1 text-[11px] font-semibold tabular-nums text-black/60">
-                      {activeIsCampaign ? '1 of 2' : '2 of 2'}
-                    </span>
                     <button
                       type="button"
                       aria-label="Previous item"
@@ -395,7 +391,7 @@ export function ExchangeArchitecture() {
                       <button
                         type="button"
                         onClick={toggleAuto}
-                        aria-label={auto ? 'Pause the demo' : 'Play the demo'}
+                        aria-label={auto ? 'Pause' : 'Play'}
                         className="ml-1 grid size-7 shrink-0 place-items-center rounded-full border border-black/50 text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                       >
                         {auto ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}

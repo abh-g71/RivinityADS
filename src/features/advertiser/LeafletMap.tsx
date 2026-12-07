@@ -128,7 +128,7 @@ export default function LeafletMap({ locations, onChange }: { locations: Campaig
       {query && <div className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-black/12 bg-white p-1 shadow-sm" role="listbox" aria-label="Location suggestions">
         {suggestions.map((item) => <button key={item.id} type="button" role="option" aria-selected="false" onClick={() => addLocation(item)} className="block min-h-10 w-full rounded-md px-3 py-2 text-left text-sm text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]"><span className="block font-medium">{item.label}</span><span className="mt-0.5 block text-sm capitalize text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{item.type === 'postal' ? 'PIN code' : item.type}</span></button>)}
         {!suggestions.length && /^\d{6}$/.test(query.trim()) && <button type="button" onClick={() => { addLocation(makePostalLocation(query.trim())) }} className="block min-h-10 w-full rounded-md px-3 py-2 text-left text-sm hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">Add PIN code {query.trim()}, India</button>}
-        {!suggestions.length && !/^\d{6}$/.test(query.trim()) && <p className="p-3 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">No matches in the sample list. Try a city, country or six-digit PIN.</p>}
+        {!suggestions.length && !/^\d{6}$/.test(query.trim()) && <p className="p-3 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">No matches in the list. Try a city, country or six-digit PIN.</p>}
       </div>}
     </div>
     <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Search a place, or click anywhere on the map to pick that point.</p>

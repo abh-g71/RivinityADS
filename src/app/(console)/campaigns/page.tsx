@@ -365,7 +365,7 @@ export default function CampaignsPage() {
     setItems((current) => [...current, ...copies])
     setSelectedIds([])
     setBulkAction('')
-    toast({ title: 'Mock items duplicated', description: `${copies.length} draft copy${copies.length === 1 ? '' : 'ies'} added.`, variant: 'success' })
+    toast({ title: 'Items duplicated', description: `${copies.length} draft copy${copies.length === 1 ? '' : 'ies'} added.`, variant: 'success' })
   }
 
   function applyBulkAction() {
@@ -386,7 +386,7 @@ export default function CampaignsPage() {
     ))
     toast({
       title: `Selected items turned ${enabled ? 'on' : 'off'}`,
-      description: `Updated ${selectedIds.length} mock item${selectedIds.length === 1 ? '' : 's'}.`,
+      description: `Updated ${selectedIds.length} item${selectedIds.length === 1 ? '' : 's'}.`,
       variant: 'success',
     })
     setSelectedIds([])
@@ -414,7 +414,7 @@ export default function CampaignsPage() {
     setDeleteDialogOpen(false)
     setPage(1)
     toast({
-      title: 'Mock items deleted',
+      title: 'Items deleted',
       description: 'The selected items and their child rows were removed.',
       variant: 'success',
       action: {
@@ -447,7 +447,7 @@ export default function CampaignsPage() {
       adUnit: editAdUnit,
     })
     setEditingItem(null)
-    toast({ title: 'Mock item updated', description: 'Your changes are saved in this prototype session.', variant: 'success' })
+    toast({ title: 'Item updated', description: 'Your changes are saved in this session.', variant: 'success' })
   }
 
   function handleSort(key: ColumnKey) {
@@ -559,7 +559,7 @@ export default function CampaignsPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Advertiser workspace', href: '/dashboard' }, { label: 'Campaign manager' }]}
         title="Campaign manager"
-        description="Manage campaign delivery and review mock performance across campaigns, ad sets, and ads."
+        description="Manage campaign delivery and review performance across campaigns, ad sets, and ads."
       />
 
       <Card className="mt-3 shrink-0 space-y-3 border-black/12 p-3">
@@ -832,7 +832,7 @@ export default function CampaignsPage() {
                 </Card>
                 <div className="mt-3 flex shrink-0 flex-wrap items-center justify-between gap-3 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
                   <p aria-live="polite">
-                    Showing {filteredRows.length ? (page - 1) * pageSize + 1 : 0}–{Math.min(page * pageSize, filteredRows.length)} of {filteredRows.length} mock {currentTab}
+                    Showing {filteredRows.length ? (page - 1) * pageSize + 1 : 0}–{Math.min(page * pageSize, filteredRows.length)} of {filteredRows.length} {currentTab}
                   </p>
                   <div className="flex flex-wrap items-center gap-2">
                     <Select
@@ -863,7 +863,7 @@ export default function CampaignsPage() {
             <div className="border-b border-black/12 p-5 pr-14">
               <div className="flex flex-wrap items-center gap-2"><Badge tone={statusTone(statusFor(inspectorItem))}>{statusFor(inspectorItem) === 'Pending' ? 'In Review' : statusFor(inspectorItem)}</Badge><span className="font-mono text-sm tabular-nums text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{inspectorItem.id}</span></div>
               <SheetTitle className="mt-3 block text-xl text-[var(--ra-ink,#000000)]">{inspectorItem.name}</SheetTitle>
-              <SheetDescription className="mt-1">Campaign inspector · mock account data</SheetDescription>
+              <SheetDescription className="mt-1">Campaign inspector · account data</SheetDescription>
             </div>
             <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-5">
               <section aria-labelledby="inspector-targeting-title">
@@ -912,7 +912,7 @@ export default function CampaignsPage() {
         <SheetContent side="right" className="w-full gap-0 border-l border-black/12 bg-white p-0 sm:max-w-md">
           <div className="border-b border-black/12 p-4">
             <SheetTitle className="text-lg text-[var(--ra-ink,#000000)]">Edit {editingItem?.entity ?? 'item'}</SheetTitle>
-            <SheetDescription className="mt-2">Changes apply to this mock manager view only.</SheetDescription>
+            <SheetDescription className="mt-2">Changes apply to this manager view only.</SheetDescription>
           </div>
           {editingItem && (
             <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
@@ -954,7 +954,7 @@ export default function CampaignsPage() {
           <DialogHeader>
             <DialogTitle>Delete selected items?</DialogTitle>
             <DialogDescription>
-              This removes {pendingDeleteIds.length} selected mock item{pendingDeleteIds.length === 1 ? '' : 's'} and any child rows from this view. This action cannot be undone.
+              This removes {pendingDeleteIds.length} selected item{pendingDeleteIds.length === 1 ? '' : 's'} and any child rows from this view. This action cannot be undone.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

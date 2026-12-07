@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { motion, useInView, useReducedMotion } from 'motion/react'
 import type { Variants } from 'motion/react'
 import { ArrowRight, Check, MousePointer2, ShieldCheck } from 'lucide-react'
-import { PLATFORM_FEE_LABEL } from '@/data/landing'
 import { useCountUp, useScrollReveal } from '@/components/landing-v2/useScrollReveal'
 
 const CTR = 0.012 // TODO: verify estimator CTR.
@@ -173,7 +172,7 @@ function CampaignCard({
       className="flex flex-col rounded-3xl border border-black/8 bg-white p-4 shadow-[0_12px_35px_rgba(0,0,0,0.08)]"
     >
       <p className="landing-eyebrow text-black/60">
-        01 <span aria-hidden="true" className="mx-1 text-black/20">/</span> Global Campaigns
+        Global Campaigns
       </p>
       <div role="group" aria-label="Choose a campaign region" className="flex flex-wrap gap-1.5">
         {regions.map((item, index) => (
@@ -392,13 +391,6 @@ function EstimatorCard({ cpm }: { cpm: number }) {
             {numberFormatter.format(countedClicks)}
           </dd>
         </div>
-        <div className="flex items-center justify-between gap-3 py-2">
-          <dt className="flex items-center text-sm text-[var(--ra-ink-secondary)]">
-            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-[var(--ra-green)]" />
-            {PLATFORM_FEE_LABEL}
-          </dt>
-          <dd className="text-sm font-semibold text-[var(--ra-green)]">Included</dd>
-        </div>
       </dl>
       <p className="mt-auto pt-2 text-[11px] leading-4 text-[var(--ra-ink-secondary)]">
         Illustrative estimates based on ₹{cpm} CPM and {(CTR * 100).toFixed(1)}% CTR.
@@ -416,7 +408,7 @@ function PublisherStudioCard() {
       className="flex flex-1 flex-col rounded-3xl border border-black/12 bg-white p-4"
     >
       <p className="landing-eyebrow text-black/60">
-        02 <span aria-hidden="true" className="mx-1 text-black/45">/</span> Publisher Script Studio
+        Publisher Script Studio
       </p>
       <motion.div
         variants={rise}
@@ -467,7 +459,7 @@ function PreFlightCard() {
       className="flex flex-1 flex-col rounded-3xl border border-black/12 bg-white p-4"
     >
       <p className="landing-eyebrow text-black/60">
-        03 <span aria-hidden="true" className="mx-1 text-black/45">/</span> Pre-Flight Ad Tester
+        Pre-Flight Ad Tester
       </p>
       <div className="rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
         <div className="flex items-center gap-2.5">

@@ -67,7 +67,7 @@ export default function PublisherWebsitesPage() {
     setDomain('')
     setCategory('')
     setTouched({ domain: false, category: false })
-    toast({ title: 'Mock website added', description: 'Ownership remains pending until you use the mock verification action.', variant: 'success' })
+    toast({ title: 'Website added', description: 'Ownership remains pending until you complete verification.', variant: 'success' })
   }
 
   function verifySelectedWebsite() {
@@ -78,14 +78,14 @@ export default function PublisherWebsitesPage() {
     }
     // Real website ownership verification and publisher permissions must be enforced by the backend.
     markWebsiteVerified(selectedWebsite.id)
-    toast({ title: 'Mock verification complete', description: 'No website was contacted or checked.', variant: 'success' })
+    toast({ title: 'Verification complete', description: 'No website was contacted or checked.', variant: 'success' })
   }
 
   async function copyAdCode(key: string, code: string) {
     try {
       await navigator.clipboard.writeText(code)
       setCopyMessages((current) => ({ ...current, [key]: 'Copied to clipboard.' }))
-      toast({ title: 'Mock ad code copied', description: 'The reserved .example code does not serve ads.', variant: 'success' })
+      toast({ title: 'Ad code copied', description: 'The reserved .example code does not serve ads.', variant: 'success' })
     } catch (error) {
       console.error('Unable to copy mock ad code', error)
       setCopyMessages((current) => ({ ...current, [key]: 'Clipboard unavailable. Select and copy the code manually.' }))
@@ -98,7 +98,7 @@ export default function PublisherWebsitesPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Websites' }]}
         title="Websites"
-        description="Add a site and preview mock ownership verification and ad unit code."
+        description="Add a site and preview ownership verification and ad unit code."
         action={<Link href="rgba(0,0,0,0.20)-website" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Add website</Link>}
       />
 
@@ -109,7 +109,7 @@ export default function PublisherWebsitesPage() {
               <h2 className="font-semibold text-[var(--ra-ink,#000000)]">Three steps to prepare a site</h2>
               <ol className="mt-3 grid gap-3 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] sm:grid-cols-3">
                 <li><span className="mr-2 font-semibold text-[var(--ra-ink,#000000)]">1.</span>Add and categorize your website.</li>
-                <li><span className="mr-2 font-semibold text-[var(--ra-ink,#000000)]">2.</span>Complete the mock ownership check.</li>
+                <li><span className="mr-2 font-semibold text-[var(--ra-ink,#000000)]">2.</span>Complete the ownership check.</li>
                 <li><span className="mr-2 font-semibold text-[var(--ra-ink,#000000)]">3.</span>Create placements and copy code.</li>
               </ol>
             </div>
@@ -177,7 +177,7 @@ export default function PublisherWebsitesPage() {
                             className="px-3 py-2"
                             onClick={() => {
                               setActiveCode({ key, code })
-                              toast({ title: 'Mock ad code ready', description: 'This code uses a reserved .example endpoint.' })
+                              toast({ title: 'Ad code ready', description: 'This code uses a reserved .example endpoint.' })
                             }}
                           >
                             Get code
@@ -209,7 +209,7 @@ export default function PublisherWebsitesPage() {
         )) : (
           <EmptyState
             title={websites.length ? 'No matching websites' : 'No websites yet'}
-            description={websites.length ? 'Try another domain search.' : 'Add a website to begin the mock publisher setup.'}
+            description={websites.length ? 'Try another domain search.' : 'Add a website to begin the publisher setup.'}
           />
         )}
       </section>
@@ -251,7 +251,7 @@ export default function PublisherWebsitesPage() {
           {selectedWebsite ? (
             <>
               <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
-                Add this mock verification tag to <span className="font-medium text-[var(--ra-ink,#000000)]">{selectedWebsite.domain}</span>:
+                Add this verification tag to <span className="font-medium text-[var(--ra-ink,#000000)]">{selectedWebsite.domain}</span>:
               </p>
               <pre className="mt-4 overflow-x-auto rounded-lg bg-dark-card p-4 text-sm text-white">
                 <code>{mockVerificationCode}</code>
@@ -261,7 +261,7 @@ export default function PublisherWebsitesPage() {
                   {selectedWebsite.status === 'Verified' ? 'Verified' : 'Verify'}
                 </Button>
                 <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
-                  {selectedWebsite.status === 'Verified' ? 'Mock verification complete.' : 'Demo only; no site check is performed.'}
+                  {selectedWebsite.status === 'Verified' ? 'Verification complete.' : 'No site check is performed.'}
                 </p>
               </div>
             </>

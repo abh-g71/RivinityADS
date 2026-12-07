@@ -28,11 +28,11 @@ function ImpressionsLineChart({ rows }: { rows: PublisherStatisticsRow[] }) {
     <div className="overflow-x-auto">
       <svg
         role="img"
-        aria-label="Mock impressions by date"
+        aria-label="Impressions by date"
         viewBox={`0 0 ${width} ${height}`}
         className="h-60 min-w-[560px] w-full"
       >
-        <title>Mock impressions by date</title>
+        <title>Impressions by date</title>
         {[0, 1, 2, 3].map((line) => {
           const y = padding + line * ((height - padding * 2) / 3)
           return <line key={line} x1={padding} y1={y} x2={width - padding} y2={y} className="stroke-black/12" />
@@ -51,7 +51,7 @@ function ImpressionsLineChart({ rows }: { rows: PublisherStatisticsRow[] }) {
         )}
         {points.map(({ x, y, row }) => (
           <g key={row.id}>
-            <title>{`${row.date}: ${row.impressions.toLocaleString('en-IN')} mock impressions`}</title>
+            <title>{`${row.date}: ${row.impressions.toLocaleString('en-IN')} impressions`}</title>
             <circle cx={x} cy={y} r="5" className="fill-brand-600" />
             <text x={x} y={height - 8} textAnchor="middle" className="fill-black/60 text-sm">{row.date}</text>
           </g>
@@ -101,7 +101,7 @@ export default function PublisherStatisticsPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Statistics' }]}
         title="Statistics"
-        description="Review mock delivery and earnings breakdowns. No real tracking data is shown."
+        description="Review delivery and earnings breakdowns. No real tracking data is shown."
         action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">View earnings</Link>}
       />
 
@@ -141,7 +141,7 @@ export default function PublisherStatisticsPage() {
         <ImpressionsLineChart rows={rows} />
         {!rows.length && (
           <p role="status" className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
-            No mock time-series data is configured. The chart does not infer or invent data points.
+            No time-series data is configured. The chart does not infer or invent data points.
           </p>
         )}
       </Card>
@@ -152,7 +152,7 @@ export default function PublisherStatisticsPage() {
         ) : (
           <EmptyState
             title="No statistics available"
-            description="There are no mock rows for this selection. Try another filter or return when sample data is provided."
+            description="There are no rows for this selection. Try another filter or return when data is available."
           />
         )}
       </section>

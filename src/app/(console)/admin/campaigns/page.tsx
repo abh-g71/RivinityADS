@@ -48,7 +48,7 @@ export default function AdminCampaignReviewPage() {
       ? { ...campaign, status: decision.status }
       : campaign))
     toast({
-      title: `Mock campaign ${decision.status.toLowerCase()}`,
+      title: `Campaign ${decision.status.toLowerCase()}`,
       description: reason.trim() || 'No decision reason was entered.',
       variant: 'success',
     })
@@ -78,7 +78,7 @@ export default function AdminCampaignReviewPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Admin', href: '/admin' }, { label: 'Campaign Review' }]}
         title="Campaign Review"
-        description="Review mock campaigns and record an approval or rejection reason."
+        description="Review campaigns and record an approval or rejection reason."
         action={<Link href="/admin/websites" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Review websites</Link>}
       />
       <div className="mt-6 max-w-md">
@@ -87,7 +87,7 @@ export default function AdminCampaignReviewPage() {
       <section aria-label="Campaign review queue" className="mt-5">
         {rows.length
           ? <DataTable label="Campaign review queue" columns={columns} rows={rows} />
-          : <EmptyState title="No campaigns in this view" description="No mock campaigns match this search." />}
+          : <EmptyState title="No campaigns in this view" description="No campaigns match this search." />}
       </section>
 
       <Dialog
@@ -100,7 +100,7 @@ export default function AdminCampaignReviewPage() {
           <DialogHeader>
             <DialogTitle>{decision?.status === 'Approved' ? 'Approve campaign?' : 'Reject campaign?'}</DialogTitle>
             <DialogDescription>
-              This records a mock review decision only. No campaign is activated or sent to an ad platform.
+              This records a review decision only. No campaign is activated or sent to an ad platform.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
