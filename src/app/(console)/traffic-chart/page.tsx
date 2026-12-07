@@ -79,15 +79,15 @@ export default function TrafficChartPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-7xl space-y-3">
+    <div className="mx-auto flex min-h-[calc(100svh-68px)] w-full max-w-7xl flex-col gap-3 lg:-mt-4 lg:-mb-6 lg:h-[calc(100svh-68px)] lg:min-h-0 lg:overflow-hidden">
       <PageHeader
         breadcrumbs={[{ label: 'Advertiser' }, { label: 'Traffic Chart' }]}
         title="Traffic Chart"
         description=""
-        action={<Link href="/campaigns/new" onClick={(event) => { event.preventDefault(); window.dispatchEvent(new Event('ra:open-campaign-picker')) }} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Create campaign</Link>}
+        className="mb-0 shrink-0"
       />
 
-      <Card className="p-3">
+      <Card className="shrink-0 p-3">
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           <Select label="Ad unit" value={adUnit} onChange={(event) => setAdUnit(event.target.value)} options={[{ value: '', label: 'Any ad unit' }, ...advertiserAdUnits.map((value) => ({ value, label: value }))]} />
           <Select label="Traffic type" value={traffic} onChange={(event) => setTraffic(event.target.value)} options={[{ value: '', label: 'Any traffic type' }, ...advertiserTrafficTypes.map((value) => ({ value, label: value }))]} />
@@ -98,15 +98,15 @@ export default function TrafficChartPage() {
         <p className="mt-2 text-xs text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Only country is applied; the other filters are illustrative.</p>
       </Card>
 
-      <section aria-label="Traffic">
+      <section aria-label="Traffic" className="flex min-h-0 flex-1 flex-col">
         {visibleRows.length ? (
-          <div className="space-y-3">
-            <Card className="p-3">
-              <h2 className="mb-2 text-base font-semibold text-[var(--ra-ink,#000000)]">Daily impressions by country</h2>
-              <TrafficBarChart rows={visibleRows} />
+          <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 xl:grid-cols-2">
+            <Card className="flex min-h-0 flex-col overflow-hidden p-3">
+              <h2 className="mb-2 shrink-0 text-base font-semibold text-[var(--ra-ink,#000000)]">Daily impressions by country</h2>
+              <div className="min-h-0 flex-1 overflow-auto"><TrafficBarChart rows={visibleRows} /></div>
+              {illustrativeFilters && <p className="shrink-0 pt-2 text-xs text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Non-country filter selections are not applied.</p>}
             </Card>
-            {illustrativeFilters && <p className="text-xs text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Non-country filter selections are not applied.</p>}
-            <DataTable label="Traffic chart" columns={columns} rows={visibleRows} />
+            <div className="min-h-0 overflow-auto"><DataTable label="Traffic chart" columns={columns} rows={visibleRows} /></div>
           </div>
         ) : (
           <EmptyState title="No traffic for this country" description="Choose another country to view its rows." />

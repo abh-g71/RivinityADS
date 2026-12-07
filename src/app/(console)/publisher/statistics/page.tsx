@@ -30,7 +30,7 @@ function ImpressionsLineChart({ rows }: { rows: PublisherStatisticsRow[] }) {
         role="img"
         aria-label="Impressions by date"
         viewBox={`0 0 ${width} ${height}`}
-        className="h-48 min-w-[560px] w-full"
+        className="h-full max-h-full min-w-[560px] w-full"
       >
         <title>Impressions by date</title>
         {[0, 1, 2, 3].map((line) => {
@@ -97,17 +97,19 @@ export default function PublisherStatisticsPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-7xl space-y-3">
+    <div className="mx-auto flex min-h-[calc(100svh-68px)] w-full max-w-7xl flex-col gap-3 lg:-mt-4 lg:-mb-6 lg:h-[calc(100svh-68px)] lg:min-h-0 lg:overflow-hidden">
       <PageHeader
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Statistics' }]}
         title="Statistics"
         description=""
+        className="mb-0 shrink-0"
         action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">View earnings</Link>}
       />
 
-      <Card className="grid gap-3 p-3 sm:grid-cols-3">
+      <Card className="grid shrink-0 gap-3 p-3 sm:grid-cols-3">
         <Select
           label="Date range"
+          compact
           value={range}
           onChange={(event) => setRange(event.target.value)}
           options={[
@@ -118,6 +120,7 @@ export default function PublisherStatisticsPage() {
         />
         <Select
           label="Website"
+          compact
           value={website}
           onChange={(event) => setWebsite(event.target.value)}
           options={[
@@ -127,6 +130,7 @@ export default function PublisherStatisticsPage() {
         />
         <Select
           label="Ad unit"
+          compact
           value={format}
           onChange={(event) => setFormat(event.target.value)}
           options={[
@@ -136,26 +140,30 @@ export default function PublisherStatisticsPage() {
         />
       </Card>
 
-      <Card className="p-3">
-        <h2 className="mb-2 text-base font-semibold text-[var(--ra-ink,#000000)]">Impressions over time</h2>
-        <ImpressionsLineChart rows={rows} />
-        {!rows.length && (
-          <p role="status" className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
-            No time-series data is configured. The chart does not infer or invent data points.
-          </p>
-        )}
-      </Card>
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-2">
+        <Card className="flex min-h-0 flex-col p-3">
+          <h2 className="mb-2 shrink-0 text-base font-semibold text-[var(--ra-ink,#000000)]">Impressions over time</h2>
+          <div className="min-h-0 flex-1 overflow-auto"><ImpressionsLineChart rows={rows} /></div>
+          {!rows.length && (
+            <p role="status" className="shrink-0 pt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
+              No time-series data is configured. The chart does not infer or invent data points.
+            </p>
+          )}
+        </Card>
 
-      <section aria-label="Publisher statistics">
-        {rows.length ? (
-          <DataTable label="Publisher statistics" columns={columns} rows={rows} />
-        ) : (
-          <EmptyState
-            title="No statistics available"
-            description="There are no rows for this selection. Try another filter or return when data is available."
-          />
-        )}
-      </section>
+        <Card className="flex min-h-0 flex-col p-0">
+          <div className="min-h-0 flex-1 overflow-auto">
+            {rows.length ? (
+              <DataTable label="Publisher statistics" columns={columns} rows={rows} />
+            ) : (
+              <EmptyState
+                title="No statistics available"
+                description="There are no rows for this selection. Try another filter or return when data is available."
+              />
+            )}
+          </div>
+        </Card>
+      </div>
     </div>
   )
 }

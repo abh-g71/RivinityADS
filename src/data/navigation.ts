@@ -59,7 +59,6 @@ export const publisherNavGroups: NavGroup[] = [
     items: [
       { id: 'publisher-statistics', label: 'Statistics', href: '/publisher/statistics' },
       { id: 'publisher-earnings', label: 'Earnings', href: '/publisher/earnings' },
-      { id: 'reports', label: 'Reports', href: '/reports' },
     ],
   },
   {

@@ -4,16 +4,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ArrowDownRight, ArrowUpRight, Clock, Plus, Wallet } from 'lucide-react'
+import { mockPublisherDashboardSites as SITES } from '@/data/publisher'
 
 /* ---------- Sample data ---------- */
 const R = '\u20B9' // rupee sign written as an escape so file encoding can never garble it
-type SiteStatus = 'Approved' | 'In review'
-const SITES: { name: string; status: SiteStatus; impressions: number; clicks: number; earnings: number }[] = [
-  { name: 'techbuzz.example', status: 'Approved', impressions: 48200, clicks: 1180, earnings: 3920 },
-  { name: 'recipes.example', status: 'Approved', impressions: 31600, clicks: 790, earnings: 2540 },
-  { name: 'localnews.example', status: 'Approved', impressions: 19400, clicks: 410, earnings: 1400 },
-  { name: 'gadgetreviews.example', status: 'In review', impressions: 0, clicks: 0, earnings: 0 },
-]
 const FORMATS = [
   { name: 'Native Banner', value: 4180, color: '#000000' },
   { name: 'Interstitial', value: 2650, color: 'var(--ra-green)' },

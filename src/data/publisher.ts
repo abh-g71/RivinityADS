@@ -44,12 +44,27 @@ export type PublisherStatisticsRow = {
   earnings: string
 }
 
+export type PublisherDashboardSite = {
+  name: string
+  status: 'Approved' | 'In review'
+  impressions: number
+  clicks: number
+  earnings: number
+}
+
 // All values and records below are mock examples; they are not real publisher data or performance.
 export const mockPublisherStats = [
   { label: 'Earnings', value: '₹1,245.50' },
   { label: 'Impressions', value: '18,420' },
   { label: 'Clicks', value: '214' },
   { label: 'CTR', value: '1.16%' },
+]
+
+export const mockPublisherDashboardSites: PublisherDashboardSite[] = [
+  { name: 'techbuzz.example', status: 'Approved', impressions: 48200, clicks: 1180, earnings: 3920 },
+  { name: 'recipes.example', status: 'Approved', impressions: 31600, clicks: 790, earnings: 2540 },
+  { name: 'localnews.example', status: 'Approved', impressions: 19400, clicks: 410, earnings: 1400 },
+  { name: 'gadgetreviews.example', status: 'In review', impressions: 0, clicks: 0, earnings: 0 },
 ]
 
 export const mockPublisherChecklist = { completed: 0, total: 4 }

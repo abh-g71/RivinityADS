@@ -116,10 +116,10 @@ function Tabs<T extends string | number>({ items, value, onChange, label }: { it
 function Kpi({ label, value, format, delta, delay }: { label: string; value: number; format: (n: number) => string; delta: number; delay: number }) {
   return (
     <Reveal delay={delay}>
-      <div className={CARD}>
-        <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{label}</p>
-        <div className="mt-1.5 flex items-center justify-between gap-2">
-          <p className="truncate text-2xl font-semibold tabular-nums text-[var(--ra-ink,#000000)]"><Count value={value} format={format} /></p>
+      <div className="rounded-lg border border-black/12 bg-white p-3">
+        <p className="text-xs text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{label}</p>
+        <div className="mt-1 flex items-center justify-between gap-2">
+          <p className="truncate text-xl font-semibold tabular-nums text-[var(--ra-ink,#000000)]"><Count value={value} format={format} /></p>
           <Trend value={delta} />
         </div>
       </div>
@@ -152,7 +152,7 @@ function LineChart({ cur, prev, labels, money }: { cur: number[]; prev: number[]
   }
 
   return (
-    <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="h-auto max-h-[260px] w-full" role="img" aria-label={`Trend over the last ${n} days`} onMouseMove={onMove} onMouseLeave={() => setHover(null)}>
+    <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="h-full max-h-full min-h-0 w-full" role="img" aria-label={`Trend over the last ${n} days`} onMouseMove={onMove} onMouseLeave={() => setHover(null)}>
       {[0, 1 / 3, 2 / 3, 1].map((t) => {
         const gy = T + (1 - t) * (H - T - B)
         return (
@@ -187,8 +187,8 @@ function Donut({ parts, centerLabel, total, format }: { parts: { name: string; v
     return { ...p, len: Math.max(0, (p.value / total) * C - 2), offset: -before }
   })
   return (
-    <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center">
-      <div className="relative h-44 w-44 shrink-0">
+    <div className="flex min-h-0 flex-1 flex-col items-center gap-3 sm:flex-row sm:items-center">
+      <div className="relative h-36 w-36 shrink-0 sm:h-40 sm:w-40">
         <svg viewBox="0 0 180 180" className="h-full w-full -rotate-90" role="img" aria-label="Share by campaign">
           <circle cx="90" cy="90" r={r} fill="none" stroke="rgba(0,0,0,0.03)" strokeWidth="22" />
           {segments.map((s) => (
@@ -211,7 +211,7 @@ function Donut({ parts, centerLabel, total, format }: { parts: { name: string; v
           <p className="text-lg font-semibold tabular-nums text-[var(--ra-ink,#000000)]"><Count value={total} format={format} /></p>
         </div>
       </div>
-      <ul className="w-full min-w-0 space-y-2.5 text-sm">
+      <ul className="w-full min-w-0 space-y-2 text-sm">
         {parts.map((p) => (
           <li key={p.name} className="flex items-center justify-between gap-3">
             <span className="flex min-w-0 items-center gap-2 text-[var(--ra-ink,#000000)]"><span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: p.color }} aria-hidden="true" /><span className="truncate">{p.name}</span></span>
@@ -228,7 +228,7 @@ function HBars({ rows, format }: { rows: { name: string; value: number; color: s
   const on = useMounted()
   const max = Math.max(...rows.map((r) => r.value), 1)
   return (
-    <ul className="space-y-4">
+    <ul className="min-h-0 space-y-3">
       {rows.map((r, i) => (
         <li key={r.name}>
           <div className="flex items-baseline justify-between text-sm">
@@ -251,7 +251,7 @@ function Columns({ values }: { values: number[] }) {
   const max = Math.max(...values)
   const best = values.indexOf(max)
   return (
-    <div className="flex h-44 items-end justify-between gap-2" role="img" aria-label="Results by day of week">
+    <div className="flex h-full min-h-0 items-end justify-between gap-2" role="img" aria-label="Results by day of week">
       {values.map((v, i) => (
         <div key={days[i]} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
           <span className="text-sm tabular-nums text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{v}</span>
@@ -308,108 +308,120 @@ export default function ReportsPage() {
     URL.revokeObjectURL(url)
   }
 
+  const screenClass = 'flex min-h-[calc(100svh-68px)] flex-col gap-3 p-4 lg:h-[calc(100svh-68px)] lg:min-h-0 lg:snap-start lg:snap-always lg:overflow-y-auto'
+
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Advertiser / Reports</p>
-          <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Reports</h1>
+    <div className="flex min-w-0 flex-col">
+      <section aria-label="Reports overview" className={screenClass}>
+        <div className="flex shrink-0 flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Advertiser / Reports</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Reports</h1>
+          </div>
+          <button type="button" onClick={exportCsv} className="inline-flex h-11 items-center gap-2 rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">
+            <Download className="h-4 w-4" aria-hidden="true" /> Export CSV
+          </button>
         </div>
-        <button type="button" onClick={exportCsv} className="inline-flex h-11 items-center gap-2 rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">
-          <Download className="h-4 w-4" aria-hidden="true" /> Export CSV
-        </button>
-      </div>
 
-      <div className="flex flex-wrap items-center gap-3 md:gap-5">
-        <Tabs label="Date range" items={[7, 30] as (7 | 30)[]} value={range} onChange={setRange} />
-        <Tabs label="Report template" items={Object.keys(TEMPLATES) as Template[]} value={template} onChange={setTemplate} />
-        <button type="button" role="switch" aria-checked={compare} aria-label="Compare previous period" onClick={() => setCompare((c) => !c)}
-          className={`ml-auto inline-flex h-11 items-center gap-2 rounded-lg border px-5 text-sm font-semibold ${compare ? 'border-black bg-black text-white' : 'border-black/12 bg-white text-[var(--ra-ink,#000000)]'}`}>
-          <span className={`relative h-5 w-9 rounded-full transition-colors ${compare ? 'bg-white/30' : 'bg-black/20'}`}><span className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${compare ? 'translate-x-4' : ''}`} /></span>
-          Compare previous period
-        </button>
-      </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2 lg:gap-3">
+          <Tabs label="Date range" items={[7, 30] as (7 | 30)[]} value={range} onChange={setRange} />
+          <Tabs label="Report template" items={Object.keys(TEMPLATES) as Template[]} value={template} onChange={setTemplate} />
+          <button type="button" role="switch" aria-checked={compare} aria-label="Compare previous period" onClick={() => setCompare((c) => !c)}
+            className={`ml-auto inline-flex h-11 items-center gap-2 rounded-lg border px-5 text-sm font-semibold ${compare ? 'border-black bg-black text-white' : 'border-black/12 bg-white text-[var(--ra-ink,#000000)]'}`}>
+            <span className={`relative h-5 w-9 rounded-full transition-colors ${compare ? 'bg-white/30' : 'bg-black/20'}`}><span className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${compare ? 'translate-x-4' : ''}`} /></span>
+            Compare previous period
+          </button>
+        </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi label="Impressions" value={imp} format={num} delta={delta[0]} delay={0} />
-        <Kpi label="Clicks" value={clk} format={num} delta={delta[1]} delay={80} />
-        <Kpi label="CTR" value={ctr} format={(n) => `${n.toFixed(2)}%`} delta={delta[2]} delay={160} />
-        <Kpi label="Spend" value={spd} format={inr} delta={delta[3]} delay={240} />
-      </div>
+        <div className="grid shrink-0 grid-cols-2 gap-3 xl:grid-cols-4">
+          <Kpi label="Impressions" value={imp} format={num} delta={delta[0]} delay={0} />
+          <Kpi label="Clicks" value={clk} format={num} delta={delta[1]} delay={80} />
+          <Kpi label="CTR" value={ctr} format={(n) => `${n.toFixed(2)}%`} delta={delta[2]} delay={160} />
+          <Kpi label="Spend" value={spd} format={inr} delta={delta[3]} delay={240} />
+        </div>
 
-      <Reveal delay={300}>
-        <section className={CARD} aria-label={`${t.label} over time`}>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">{t.label} over time</h2>
-            <div className="flex items-center gap-4 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
-              <span className="inline-flex items-center gap-2"><span className="h-0.5 w-4 bg-[var(--ra-ink,#000000)]" aria-hidden="true" />This period</span>
-              {compare && <span className="inline-flex items-center gap-2"><span className="h-0 w-4 border-t-2 border-dashed border-black/12" aria-hidden="true" />Previous period</span>}
+        <Reveal delay={300} className="min-h-0 flex-1">
+          <section className={`${CARD} flex h-full min-h-0 flex-col`} aria-label={`${t.label} over time`}>
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">{t.label} over time</h2>
+              <div className="flex items-center gap-4 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
+                <span className="inline-flex items-center gap-2"><span className="h-0.5 w-4 bg-[var(--ra-ink,#000000)]" aria-hidden="true" />This period</span>
+                {compare && <span className="inline-flex items-center gap-2"><span className="h-0 w-4 border-t-2 border-dashed border-black/12" aria-hidden="true" />Previous period</span>}
+              </div>
             </div>
-          </div>
-          <div className="mt-2">
-            <LineChart key={`${template}-${range}`} cur={cur} prev={compare ? prev : null} labels={labels} money={t.money} />
-          </div>
-        </section>
-      </Reveal>
+            <div className="mt-2 min-h-0 flex-1">
+              <LineChart key={`${template}-${range}`} cur={cur} prev={compare ? prev : null} labels={labels} money={t.money} />
+            </div>
+          </section>
+        </Reveal>
+      </section>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Reveal delay={380}>
-          <section className={CARD} aria-label="Share by campaign">
-            <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,#000000)]">{t.label} by campaign</h2>
-            <Donut key={`d-${template}-${range}`} parts={parts} centerLabel="Total" total={total} format={fmt} />
-          </section>
-        </Reveal>
-        <Reveal delay={460}>
-          <section className={CARD} aria-label="By objective">
-            <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,#000000)]">{t.label} by goal</h2>
-            <HBars key={`o-${template}-${range}`} rows={byObjective} format={fmt} />
-          </section>
-        </Reveal>
-        <Reveal delay={540}>
-          <section className={`${CARD} h-full`} aria-label="By device">
-            <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,#000000)]">{t.label} by device</h2>
-            <HBars key={`v-${template}-${range}`} rows={devices} format={fmt} />
-          </section>
-        </Reveal>
-        <Reveal delay={620}>
-          <section className={`${CARD} h-full`} aria-label="By day of week">
-            <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,#000000)]">Best days to run ads</h2>
-            <Columns values={weekday} />
-          </section>
-        </Reveal>
-      </div>
+      <section aria-label="Campaign and goal performance" className={screenClass}>
+        <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-2">
+          <div className="flex min-h-0 flex-col gap-3">
+            <Reveal delay={380} className="min-h-0 flex-1">
+              <section className={`${CARD} flex h-full min-h-0 flex-col p-3`} aria-label="Share by campaign">
+                <h2 className="mb-2 shrink-0 text-base font-semibold text-[var(--ra-ink,#000000)]">{t.label} by campaign</h2>
+                <Donut key={`d-${template}-${range}`} parts={parts} centerLabel="Total" total={total} format={fmt} />
+              </section>
+            </Reveal>
+            <Reveal delay={540} className="min-h-[140px] flex-[0_0_28%]">
+              <section className={`${CARD} h-full p-3`} aria-label="By device">
+                <h2 className="mb-2 text-base font-semibold text-[var(--ra-ink,#000000)]">{t.label} by device</h2>
+                <HBars key={`v-${template}-${range}`} rows={devices} format={fmt} />
+              </section>
+            </Reveal>
+          </div>
+          <div className="flex min-h-0 flex-col gap-3">
+            <Reveal delay={460} className="min-h-0 flex-1">
+              <section className={`${CARD} flex h-full min-h-0 flex-col p-3`} aria-label="By objective">
+                <h2 className="mb-2 shrink-0 text-base font-semibold text-[var(--ra-ink,#000000)]">{t.label} by goal</h2>
+                <HBars key={`o-${template}-${range}`} rows={byObjective} format={fmt} />
+              </section>
+            </Reveal>
+            <Reveal delay={620} className="min-h-[140px] flex-[0_0_28%]">
+              <section className={`${CARD} flex h-full flex-col p-3`} aria-label="By day of week">
+                <h2 className="mb-2 shrink-0 text-base font-semibold text-[var(--ra-ink,#000000)]">Best days to run ads</h2>
+                <Columns values={weekday} />
+              </section>
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
-      <Reveal delay={700}>
-        <section className="rounded-lg border border-black/12 bg-white" aria-label="Campaign breakdown">
-          <h2 className="px-4 py-3 text-base font-semibold text-[var(--ra-ink,#000000)]">Campaign breakdown</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead>
-                <tr className="border-y border-black/12 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
-                  <th className="px-4 py-3 font-medium">Campaign</th>
-                  <th className="px-3 py-3 text-right font-medium">Impressions</th>
-                  <th className="px-3 py-3 text-right font-medium">Clicks</th>
-                  <th className="px-3 py-3 text-right font-medium">CTR</th>
-                  <th className="px-3 py-3 text-right font-medium">Results</th>
-                  <th className="px-4 py-3 text-right font-medium">Spend</th>
-                </tr>
-              </thead>
-              <tbody>
-                {sorted.map((c) => (
-                  <tr key={c.name} className="border-b border-black/12 last:border-0">
-                    <td className="px-4 py-3"><p className="font-medium text-[var(--ra-ink,#000000)]">{c.name}</p><p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{c.objective}</p></td>
-                    <td className="px-3 py-3 text-right tabular-nums">{num(c.impressions)}</td>
-                    <td className="px-3 py-3 text-right tabular-nums">{num(c.clicks)}</td>
-                    <td className="px-3 py-3 text-right tabular-nums">{((c.clicks / c.impressions) * 100).toFixed(2)}%</td>
-                    <td className="px-3 py-3 text-right tabular-nums">{num(c.results)}</td>
-                    <td className="px-4 py-3 text-right tabular-nums">{inr(c.spend)}</td>
+      <section aria-label="Campaign breakdown" className={screenClass}>
+        <Reveal delay={700} className="flex min-h-0 flex-1 flex-col">
+          <section className="flex min-h-0 flex-1 flex-col rounded-lg border border-black/12 bg-white" aria-label="Campaign breakdown">
+            <h2 className="shrink-0 px-4 py-3 text-base font-semibold text-[var(--ra-ink,#000000)]">Campaign breakdown</h2>
+            <div className="min-h-0 flex-1 overflow-auto">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <thead className="sticky top-0 z-10 bg-white">
+                  <tr className="border-y border-black/12 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
+                    <th className="px-4 py-3 font-medium">Campaign</th>
+                    <th className="px-3 py-3 text-right font-medium">Impressions</th>
+                    <th className="px-3 py-3 text-right font-medium">Clicks</th>
+                    <th className="px-3 py-3 text-right font-medium">CTR</th>
+                    <th className="px-3 py-3 text-right font-medium">Results</th>
+                    <th className="px-4 py-3 text-right font-medium">Spend</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </Reveal>
+                </thead>
+                <tbody>
+                  {sorted.map((c) => (
+                    <tr key={c.name} className="border-b border-black/12 last:border-0">
+                      <td className="px-4 py-3"><p className="font-medium text-[var(--ra-ink,#000000)]">{c.name}</p><p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{c.objective}</p></td>
+                      <td className="px-3 py-3 text-right tabular-nums">{num(c.impressions)}</td>
+                      <td className="px-3 py-3 text-right tabular-nums">{num(c.clicks)}</td>
+                      <td className="px-3 py-3 text-right tabular-nums">{((c.clicks / c.impressions) * 100).toFixed(2)}%</td>
+                      <td className="px-3 py-3 text-right tabular-nums">{num(c.results)}</td>
+                      <td className="px-4 py-3 text-right tabular-nums">{inr(c.spend)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </Reveal>
+      </section>
     </div>
   )
 }

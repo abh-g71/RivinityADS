@@ -94,29 +94,30 @@ export default function PublisherWebsitesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-4">
+    <div className="mx-auto flex min-h-[calc(100svh-68px)] w-full max-w-7xl flex-col gap-3 lg:-mt-4 lg:-mb-6 lg:h-[calc(100svh-68px)] lg:min-h-0 lg:overflow-hidden">
       <PageHeader
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Websites' }]}
         title="Websites"
         description="Add a site and preview ownership verification and ad unit code."
+        className="mb-0 shrink-0"
         action={<Link href="#add-website" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Add website</Link>}
       />
 
       {tipsVisible && (
-        <Card className="p-4">
-          <div className="flex items-start justify-between gap-4">
+        <Card className="shrink-0 p-3">
+          <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="font-semibold text-[var(--ra-ink,#000000)]">Three steps to prepare a site</h2>
-              <ol className="mt-3 grid gap-3 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] sm:grid-cols-3">
-                <li><span className="mr-2 font-semibold text-[var(--ra-ink,#000000)]">1.</span>Add and categorize your website.</li>
-                <li><span className="mr-2 font-semibold text-[var(--ra-ink,#000000)]">2.</span>Complete the ownership check.</li>
-                <li><span className="mr-2 font-semibold text-[var(--ra-ink,#000000)]">3.</span>Create placements and copy code.</li>
+              <h2 className="text-sm font-semibold text-[var(--ra-ink,#000000)]">Three steps to prepare a site</h2>
+              <ol className="mt-1 grid gap-x-3 gap-y-1 text-xs text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] sm:grid-cols-3">
+                <li><span className="mr-1 font-semibold text-[var(--ra-ink,#000000)]">1.</span>Add and categorize your website.</li>
+                <li><span className="mr-1 font-semibold text-[var(--ra-ink,#000000)]">2.</span>Complete the ownership check.</li>
+                <li><span className="mr-1 font-semibold text-[var(--ra-ink,#000000)]">3.</span>Create placements and copy code.</li>
               </ol>
             </div>
             <Button
               type="button"
               variant="ghost"
-              className="shrink-0 px-2 py-1"
+              className="h-9 shrink-0 px-3 py-1 text-xs"
               onClick={() => {
                 setTipsVisible(false)
                 toast({ title: 'Setup tips dismissed' })
@@ -129,96 +130,101 @@ export default function PublisherWebsitesPage() {
         </Card>
       )}
 
-      <section aria-label="Your websites" className="space-y-4">
-        <Input
-          id="website-search"
-          label="Search websites"
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search by domain"
-        />
-        {filteredWebsites.length ? filteredWebsites.map((website) => (
-          <Card key={website.id} className="p-4">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="min-w-0">
-                <h2 className="break-all font-semibold text-[var(--ra-ink,#000000)]">{website.domain}</h2>
-                <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{website.category} · Added {website.addedDate}</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <Badge tone={website.status === 'Verified' ? 'success' : 'warning'}>{website.status}</Badge>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setSelectedWebsiteId(website.id)}
-                  aria-label={`Select ${website.domain} for verification`}
-                >
-                  {website.status === 'Verified' ? 'View verification' : 'Verify ownership'}
-                </Button>
-              </div>
-            </div>
-            <details className="mt-5 rounded-lg border border-black/12 p-4">
-              <summary className="cursor-pointer font-medium text-[var(--ra-ink,#000000)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
-                Ad units for {website.domain}
-              </summary>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {publisherAdFormats.map((format) => {
-                  const key = `${website.id}-${format}`
-                  const code = createMockAdCode(key)
-                  const codeIsActive = activeCode?.key === key
-                  return (
-                    <section key={format} className="min-w-0 rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-4">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h3 className="font-medium text-[var(--ra-ink,#000000)]">{format}</h3>
-                        <div className="flex gap-2">
-                          <Button
-                            type="button"
-                            variant="outline"
-                            onClick={() => {
-                              setActiveCode({ key, code })
-                              toast({ title: 'Ad code ready', description: 'This code uses a reserved .example endpoint.' })
-                            }}
-                          >
-                            Get code
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            disabled={!codeIsActive}
-                            onClick={() => copyAdCode(key, code)}
-                          >
-                            Copy
-                          </Button>
-                        </div>
-                      </div>
-                      {codeIsActive && (
-                        <div className="mt-3">
-                          <pre className="overflow-x-auto rounded-lg bg-dark-card p-3 text-sm text-white"><code>{activeCode.code}</code></pre>
-                          {copyMessages[key] && <p role="status" className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{copyMessages[key]}</p>}
-                          <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Preview only; no ads are delivered.</p>
-                        </div>
-                      )}
-                    </section>
-                  )
-                })}
-              </div>
-            </details>
-          </Card>
-        )) : (
-          <EmptyState
-            title={websites.length ? 'No matching websites' : 'No websites yet'}
-            description={websites.length ? 'Try another domain search.' : 'Add a website to begin the publisher setup.'}
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)]">
+        <section aria-label="Your websites" className="flex min-h-0 min-w-0 flex-col gap-3">
+          <Input
+            id="website-search"
+            label="Search websites"
+            type="search"
+            compact
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search by domain"
           />
-        )}
-      </section>
+          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto pr-1">
+            {filteredWebsites.length ? filteredWebsites.map((website) => (
+              <Card key={website.id} className="p-3">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h2 className="break-all font-semibold text-[var(--ra-ink,#000000)]">{website.domain}</h2>
+                    <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{website.category} · Added {website.addedDate}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge tone={website.status === 'Verified' ? 'success' : 'warning'}>{website.status}</Badge>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setSelectedWebsiteId(website.id)}
+                      aria-label={`Select ${website.domain} for verification`}
+                    >
+                      {website.status === 'Verified' ? 'View verification' : 'Verify ownership'}
+                    </Button>
+                  </div>
+                </div>
+                <details className="mt-3 rounded-lg border border-black/12 p-3">
+                  <summary className="cursor-pointer font-medium text-[var(--ra-ink,#000000)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
+                    Ad units for {website.domain}
+                  </summary>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    {publisherAdFormats.map((format) => {
+                      const key = `${website.id}-${format}`
+                      const code = createMockAdCode(key)
+                      const codeIsActive = activeCode?.key === key
+                      return (
+                        <section key={format} className="min-w-0 rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h3 className="font-medium text-[var(--ra-ink,#000000)]">{format}</h3>
+                            <div className="flex gap-2">
+                              <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => {
+                                  setActiveCode({ key, code })
+                                  toast({ title: 'Ad code ready', description: 'This code uses a reserved .example endpoint.' })
+                                }}
+                              >
+                                Get code
+                              </Button>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                disabled={!codeIsActive}
+                                onClick={() => copyAdCode(key, code)}
+                              >
+                                Copy
+                              </Button>
+                            </div>
+                          </div>
+                          {codeIsActive && (
+                            <div className="mt-3">
+                              <pre className="overflow-x-auto rounded-lg bg-dark-card p-3 text-sm text-white"><code>{activeCode.code}</code></pre>
+                              {copyMessages[key] && <p role="status" className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{copyMessages[key]}</p>}
+                              <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Preview only; no ads are delivered.</p>
+                            </div>
+                          )}
+                        </section>
+                      )
+                    })}
+                  </div>
+                </details>
+              </Card>
+            )) : (
+              <EmptyState
+                title={websites.length ? 'No matching websites' : 'No websites yet'}
+                description={websites.length ? 'Try another domain search.' : 'Add a website to begin the publisher setup.'}
+              />
+            )}
+          </div>
+        </section>
 
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
-        <Card id="add-website" className="min-w-0 p-4">
-          <h2 className="text-lg font-semibold text-[var(--ra-ink,#000000)]">Add a website</h2>
-          <form className="mt-4 space-y-4" onSubmit={handleAddWebsite} noValidate>
+        <aside aria-label="Website setup" className="grid min-h-0 gap-3 lg:grid-rows-2">
+        <Card id="add-website" className="min-h-0 overflow-y-auto p-3">
+          <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">Add a website</h2>
+          <form className="mt-3 space-y-3" onSubmit={handleAddWebsite} noValidate>
             <Input
               id="publisher-domain"
               label="Domain"
+              compact
               name="domain"
               placeholder="example.com"
               autoComplete="url"
@@ -230,6 +236,7 @@ export default function PublisherWebsitesPage() {
             <Select
               id="publisher-category"
               label="Category"
+              compact
               name="category"
               value={category}
               onChange={(event) => setCategory(event.target.value)}
@@ -244,17 +251,17 @@ export default function PublisherWebsitesPage() {
           </form>
         </Card>
 
-        <Card id="verify-website" className="min-w-0 p-4">
-          <h2 className="text-lg font-semibold text-[var(--ra-ink,#000000)]">Verify ownership</h2>
+        <Card id="verify-website" className="min-h-0 overflow-y-auto p-3">
+          <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">Verify ownership</h2>
           {selectedWebsite ? (
             <>
               <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
                 Add this verification tag to <span className="font-medium text-[var(--ra-ink,#000000)]">{selectedWebsite.domain}</span>:
               </p>
-              <pre className="mt-4 overflow-x-auto rounded-lg bg-dark-card p-4 text-sm text-white">
+              <pre className="mt-3 overflow-x-auto rounded-lg bg-dark-card p-3 text-sm text-white">
                 <code>{mockVerificationCode}</code>
               </pre>
-              <div className="mt-4 flex flex-wrap items-center gap-3">
+              <div className="mt-3 flex flex-wrap items-center gap-3">
                 <Button type="button" onClick={verifySelectedWebsite} disabled={selectedWebsite.status === 'Verified'}>
                   {selectedWebsite.status === 'Verified' ? 'Verified' : 'Verify'}
                 </Button>
@@ -267,6 +274,7 @@ export default function PublisherWebsitesPage() {
             <EmptyState title="No website selected" description="Add a website or select one above to preview its verification instructions." />
           )}
         </Card>
+        </aside>
       </div>
     </div>
   )

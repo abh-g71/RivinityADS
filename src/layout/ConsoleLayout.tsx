@@ -86,7 +86,7 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
               onMenuClick={() => setMenuOpen(true)}
               onLogout={() => router.push('/login')}
             />
-            <main className={`console-scrollbar flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain ${pathname === '/ad-tester' ? 'p-3 pb-6 lg:overflow-hidden lg:p-0' : 'px-3 pt-3 pb-6 lg:px-4 lg:pt-4'}`}>
+            <main className={`console-scrollbar flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain ${pathname === '/reports' ? 'p-3 pb-6 lg:snap-y lg:snap-mandatory lg:scroll-p-0 lg:p-0' : pathname === '/ad-tester' ? 'p-3 pb-6 lg:overflow-hidden lg:p-0' : 'px-3 pt-3 pb-6 lg:px-4 lg:pt-4'}`}>
               <ConsoleRoleProvider role={role}>
                 <PageTransition pageKey={pathname}>{children}</PageTransition>
               </ConsoleRoleProvider>
