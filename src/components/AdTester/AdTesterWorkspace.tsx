@@ -61,7 +61,7 @@ function CreativeEditor({
   const fileInputRef = useRef<HTMLInputElement>(null)
   const media = creative.media
 
-  return <section aria-labelledby="editor-title" className="rounded-xl border border-black/12 bg-white p-3">
+  return <section aria-labelledby="editor-title" className="rounded-xl border border-black/12 bg-white p-4">
     <div className="flex flex-wrap items-start justify-between gap-2">
       <div><p className="text-xs font-medium text-black/45">Creative setup</p><h2 id="editor-title" className="mt-0.5 mb-2 text-lg font-bold tracking-tight text-black">Edit your ad</h2></div>
       <button type="button" onClick={onDuplicate} className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-black/12 px-3 text-xs font-semibold text-black hover:bg-white"><Copy size={14} /> Duplicate A → B</button>
@@ -78,7 +78,7 @@ function CreativeEditor({
         <input id={inputIds.headline} maxLength={90} value={creative.headline} onChange={(event) => onCreativeChange('headline', event.target.value)} className="mt-1 min-h-9 w-full rounded-md border border-black/20 bg-white px-3 py-1.5 text-sm font-normal text-black outline-none placeholder:text-black/45 focus:border-black focus:ring-1 focus:ring-black" placeholder="Write a clear, specific headline" />
       </label>
       <label className="block text-sm font-medium text-black" htmlFor={inputIds.description}>Description <span className="float-right font-normal tabular-nums text-black/45">{creative.description.length} / 120</span>
-        <textarea id={inputIds.description} rows={2} maxLength={240} value={creative.description} onChange={(event) => onCreativeChange('description', event.target.value)} className="mt-1 w-full resize-y rounded-md border border-black/20 bg-white px-3 py-1.5 text-sm font-normal leading-relaxed text-black outline-none placeholder:text-black/45 focus:border-black focus:ring-1 focus:ring-black" placeholder="Explain the value in one or two sentences" />
+        <textarea id={inputIds.description} rows={2} maxLength={240} value={creative.description} onChange={(event) => onCreativeChange('description', event.target.value)} className="mt-1 min-h-0 w-full resize-y rounded-md border border-black/20 bg-white px-3 py-1.5 text-sm font-normal leading-relaxed text-black outline-none placeholder:text-black/45 focus:border-black focus:ring-1 focus:ring-black" placeholder="Explain the value in one or two sentences" />
       </label>
       <div className="grid gap-2 sm:grid-cols-2">
         <label className="block text-sm font-medium text-black" htmlFor={inputIds.cta}>Call to Action
@@ -97,7 +97,7 @@ function CreativeEditor({
             <MediaThumbnail creative={creative} onDimensions={onDimensions} className="h-20 w-28 shrink-0 overflow-hidden rounded-md border border-black/12" />
             <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium text-black">{media.name.replace(/\s+sample$/i, '')}</p><p className="mt-1 text-sm tabular-nums text-black/60">{dimensionsLabel(media)}</p><p className="mt-1 text-sm text-black/45">{media.mimeType.startsWith('video/') ? 'Video' : 'Image'} media</p></div>
           </div> : <button type="button" onClick={() => fileInputRef.current?.click()} className="flex min-h-14 w-full flex-col items-center justify-center gap-1 text-center text-sm text-black/60"><span><span className="font-medium text-black">Choose a file</span> or drop it here</span><span>Images, MP4, or WebM</span></button>}
-          {media && <button type="button" onClick={() => fileInputRef.current?.click()} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-black hover:bg-white"><ImagePlus size={16} /> Replace media</button>}
+          {media && <button type="button" onClick={() => fileInputRef.current?.click()} className="mt-2 inline-flex min-h-9 items-center gap-2 rounded-lg border border-black/12 bg-white px-3 text-xs font-semibold text-black hover:bg-white"><ImagePlus size={14} /> Replace media</button>}
         </div>
       </div>
     </div>
@@ -108,8 +108,8 @@ function MediaThumbnail({ creative, onDimensions, className = '' }: { creative: 
   const media = creative.media
   if (!media) return <div className={`grid place-items-center bg-black/8 ${className}`}><FileImage size={22} className="text-black/45" /></div>
   if (media.sample) return <SampleArtwork brand={creative.brand} className={className} />
-  if (media.mimeType.startsWith('video/')) return <video src={media.src} className={`bg-[#000000] object-cover ${className}`} muted playsInline onLoadedMetadata={(event) => onDimensions(event.currentTarget.videoWidth, event.currentTarget.videoHeight)} />
-  return <Image src={media.src} alt={`${creative.brand} creative`} width={media.width ?? 600} height={media.height ?? 314} unoptimized className={`bg-black/8 object-cover ${className}`} onLoad={(event) => onDimensions(event.currentTarget.naturalWidth, event.currentTarget.naturalHeight)} />
+  if (media.mimeType.startsWith('video/')) return <video src={media.src} className={`max-h-full bg-[#000000] object-contain ${className}`} muted playsInline onLoadedMetadata={(event) => onDimensions(event.currentTarget.videoWidth, event.currentTarget.videoHeight)} />
+  return <Image src={media.src} alt={`${creative.brand} creative`} width={media.width ?? 600} height={media.height ?? 314} unoptimized className={`max-h-full bg-black/8 object-contain ${className}`} onLoad={(event) => onDimensions(event.currentTarget.naturalWidth, event.currentTarget.naturalHeight)} />
 }
 
 function SampleArtwork({ brand, className = '' }: { brand: string; className?: string }) {
@@ -123,14 +123,14 @@ function SampleArtwork({ brand, className = '' }: { brand: string; className?: s
 }
 
 function PublisherChrome({ children, mode }: { children: React.ReactNode; mode: PreviewMode }) {
-  return <div className={`mx-auto w-full overflow-hidden rounded-lg border border-black/12 bg-white ${mode === 'Mobile' ? 'max-w-[390px]' : 'max-w-[900px]'}`}>
+  return <div className={`mx-auto flex max-h-full w-full flex-col overflow-hidden rounded-lg border border-black/12 bg-white ${mode === 'Mobile' ? 'max-w-[390px]' : 'max-w-[900px]'}`}>
     <div className="flex h-11 items-center gap-2 border-b border-black/12 px-4"><span className="size-2.5 rounded-full bg-black/20" /><span className="size-2.5 rounded-full bg-black/20" /><span className="size-2.5 rounded-full bg-black/20" /><span className="ml-3 min-w-0 flex-1 truncate rounded border border-black/12 bg-white px-3 py-1 text-sm text-black/60">dailyledger.in / business</span></div>
     {children}
   </div>
 }
 
 function NativeAd({ creative, mode, onDimensions }: { creative: Creative; mode: PreviewMode; onDimensions: (width: number, height: number) => void }) {
-  return <PublisherChrome mode={mode}><article className="p-5 sm:p-7"><p className="text-sm font-semibold uppercase tracking-wide text-black">The Daily Ledger <span className="font-normal text-black/45">/ Business</span></p><h3 className="mt-3 text-xl font-semibold tracking-tight text-black sm:text-2xl">A closer look at the choices shaping everyday business</h3><p className="mt-2 text-sm leading-relaxed text-black/60">Independent teams are finding practical ways to work with less friction and more clarity.</p><div className="mt-5 max-w-2xl border border-black/12 bg-white p-3"><div className="flex items-center gap-3"><MediaThumbnail creative={creative} onDimensions={onDimensions} className="aspect-[1.91/1] w-2/5 shrink-0 rounded-sm" /><div className="min-w-0"><span className="inline-flex rounded border border-black/12 px-2 py-1 text-sm font-medium text-black/60">Sponsored</span><p className="mt-2 text-sm font-medium text-black/60">{creative.brand || 'Your brand'}</p><p className="mt-1 line-clamp-2 text-base font-semibold text-black">{creative.headline || 'Your headline appears here'}</p><p className="mt-1 line-clamp-2 text-sm leading-relaxed text-black/60">{creative.description || 'Your description will appear here.'}</p><PreviewButton creative={creative} /></div></div></div><div className="mt-5 space-y-2" aria-hidden="true"><div className="h-2 rounded-full bg-black/8" /><div className="h-2 w-11/12 rounded-full bg-black/8" /><div className="h-2 w-4/5 rounded-full bg-black/8" /></div></article></PublisherChrome>
+  return <PublisherChrome mode={mode}><article className="p-4"><p className="text-xs font-semibold uppercase tracking-wide text-black">The Daily Ledger <span className="font-normal text-black/45">/ Business</span></p><h3 className="mt-2 text-lg font-semibold tracking-tight text-black">A closer look at the choices shaping everyday business</h3><p className="mt-1 text-xs leading-relaxed text-black/60">Independent teams are finding practical ways to work with less friction and more clarity.</p><div className="mt-3 max-w-2xl border border-black/12 bg-white p-2"><div className="flex items-center gap-2"><MediaThumbnail creative={creative} onDimensions={onDimensions} className="aspect-[1.91/1] max-h-20 w-2/5 shrink-0 rounded-sm object-contain" /><div className="min-w-0"><span className="inline-flex rounded border border-black/12 px-2 py-1 text-xs font-medium text-black/60">Sponsored</span><p className="mt-1 text-xs font-medium text-black/60">{creative.brand || 'Your brand'}</p><p className="mt-1 line-clamp-2 text-sm font-semibold text-black">{creative.headline || 'Your headline appears here'}</p><p className="mt-1 line-clamp-2 text-xs leading-relaxed text-black/60">{creative.description || 'Your description will appear here.'}</p><PreviewButton creative={creative} /></div></div></div><div className="mt-3 space-y-2" aria-hidden="true"><div className="h-2 rounded-full bg-black/8" /><div className="h-2 w-11/12 rounded-full bg-black/8" /><div className="h-2 w-4/5 rounded-full bg-black/8" /></div></article></PublisherChrome>
 }
 
 function PreviewButton({ creative }: { creative: Creative }) {
@@ -151,7 +151,7 @@ function DisplayAds({ creative, mode, onDimensions }: { creative: Creative; mode
 function VideoAd({ creative, mode, onDimensions }: { creative: Creative; mode: PreviewMode; onDimensions: (width: number, height: number) => void }) {
   const media = creative.media
   const hasVideo = media && !media.sample && media.mimeType.startsWith('video/')
-  return <PublisherChrome mode={mode}><div className="p-5 sm:p-7"><p className="mb-3 text-sm font-semibold uppercase tracking-wide text-black">Sponsored video · {creative.brand || 'Your brand'}</p><div className="relative mx-auto aspect-video max-h-[450px] overflow-hidden bg-[#000000]">
+  return <PublisherChrome mode={mode}><div className="p-4"><p className="mb-2 text-xs font-semibold uppercase tracking-wide text-black">Sponsored video · {creative.brand || 'Your brand'}</p><div className="relative mx-auto aspect-video max-h-[min(42svh,360px)] w-full overflow-hidden bg-[#000000]">
     {hasVideo ? <video src={media.src} className="h-full w-full object-contain" controls playsInline onLoadedMetadata={(event) => onDimensions(event.currentTarget.videoWidth, event.currentTarget.videoHeight)} /> : <><MediaThumbnail creative={creative} onDimensions={onDimensions} className="absolute inset-0 h-full w-full opacity-40" /><div className="absolute inset-0 grid place-items-center"><span className="grid size-16 place-items-center rounded-full border border-white bg-white text-[#000000]"><Video size={24} /></span></div><span className="absolute bottom-3 left-3 rounded bg-black/60 px-2 py-1 text-sm font-medium tabular-nums text-white">0:15</span></>}
     <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 bg-black/60 p-4 text-white"><div><p className="text-base font-semibold">{creative.headline || 'Your headline appears here'}</p><p className="mt-1 text-sm text-white">{creative.description || 'Your description appears here.'}</p></div><PreviewButton creative={creative} /></div>
   </div></div></PublisherChrome>
@@ -165,7 +165,7 @@ function SinglePreview({ creative, format, mode, onDimensions }: { creative: Cre
 
 function AllFormatPreview({ creative, mode, onDimensions }: { creative: Creative; mode: PreviewMode; onDimensions: (width: number, height: number) => void }) {
   const formats: Exclude<AdFormat, 'All Formats'>[] = ['Native', 'Display', 'Video']
-  return <div className="grid gap-4 xl:grid-cols-2">{formats.map((format) => <section key={format} className="min-w-0 overflow-hidden rounded-lg border border-black/12 bg-white"><h3 className="border-b border-black/12 px-4 py-3 text-base font-semibold text-black">{format} placement</h3><div className="overflow-hidden"><SinglePreview creative={creative} format={format} mode={mode} onDimensions={onDimensions} /></div></section>)}</div>
+  return <div className="grid gap-3 xl:grid-cols-2">{formats.map((format) => <section key={format} className="min-w-0 overflow-hidden rounded-lg border border-black/12 bg-white"><h3 className="border-b border-black/12 px-3 py-2 text-sm font-semibold text-black">{format} placement</h3><div className="max-h-[min(48svh,420px)] overflow-auto"><SinglePreview creative={creative} format={format} mode={mode} onDimensions={onDimensions} /></div></section>)}</div>
 }
 
 export function AdTesterWorkspace() {
@@ -260,24 +260,24 @@ export function AdTesterWorkspace() {
 
   const renderPreview = (key: VariantKey) => <SinglePreview creative={variants[key]} format={launchFormat} mode={mode} onDimensions={(width, height) => updateDimensions(key, width, height)} />
 
-  return <div className="-my-3 flex h-[calc(100svh-68px)] min-h-0 flex-1 flex-col overflow-hidden text-black lg:-my-4">
-    <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-black/12 bg-white px-3">
-      <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3"><Link href="/dashboard" className="inline-flex min-h-9 items-center gap-2 text-sm font-semibold text-black hover:text-black/60"><ArrowLeft size={17} /> Back to Dashboard</Link><span aria-hidden="true" className="h-6 w-px bg-black/12" /><h1 className="truncate text-lg font-bold tracking-tight text-black">Ad Tester</h1></div>
-        <div className="ml-auto flex max-w-full shrink-0 items-center gap-2 sm:gap-3"><label className="sr-only" htmlFor="sample-select">Load a creative</label><select id="sample-select" value={sampleIndex} onChange={(event) => loadSample(Number(event.target.value))} className="h-9 max-w-[130px] rounded-md border border-black/20 bg-white px-2 text-sm font-medium text-black sm:max-w-none sm:px-3"><option value={0}>Nila Botanics</option><option value={1}>LedgerLeaf</option></select><Link aria-label="Launch with this creative" href={launchHref} className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#000000] px-5 text-sm font-semibold text-white hover:bg-black"><span className="sm:hidden">Launch</span><span className="hidden sm:inline">Launch with this creative</span><ArrowRight size={16} /></Link></div>
+  return <div className="-my-3 flex min-h-[calc(100svh-68px)] w-full max-w-[1440px] flex-1 flex-col text-black lg:-my-4 lg:h-[calc(100svh-68px)] lg:min-h-0">
+    <header className="flex min-h-12 shrink-0 items-center justify-between gap-2 border-b border-black/12 bg-white px-4 py-1">
+      <div className="mx-auto grid h-full w-full max-w-[1440px] grid-cols-1 gap-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-3">
+        <div className="flex min-w-0 items-center gap-2"><Link href="/dashboard" className="inline-flex min-h-9 shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-black hover:text-black/60"><ArrowLeft size={17} /> Back to Dashboard</Link><span aria-hidden="true" className="h-6 w-px shrink-0 bg-black/12" /><h1 className="truncate text-lg font-bold tracking-tight text-black">Ad Tester</h1></div>
+        <div className="ml-auto flex max-w-full shrink-0 items-center gap-2"><label className="sr-only" htmlFor="sample-select">Load a creative</label><select id="sample-select" value={sampleIndex} onChange={(event) => loadSample(Number(event.target.value))} className="h-9 max-w-[130px] rounded-md border border-black/20 bg-white px-2 text-sm font-medium text-black sm:max-w-none sm:px-3"><option value={0}>Nila Botanics</option><option value={1}>LedgerLeaf</option></select><Link aria-label="Launch with this creative" href={launchHref} className="inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-lg bg-[#000000] px-3 text-xs font-semibold text-white hover:bg-black"><span className="sm:hidden">Launch</span><span className="hidden sm:inline">Launch with this creative</span><ArrowRight size={14} /></Link></div>
       </div>
     </header>
 
-    <main className="mx-auto grid min-h-0 w-full max-w-[1440px] flex-1 grid-cols-1 gap-2 overflow-hidden p-2 lg:grid-cols-12">
-      <div className="min-h-0 min-w-0 overflow-hidden lg:col-span-5"><CreativeEditor creative={activeCreative} variant={activeVariant} variants={variants} onVariantChange={setActiveVariant} onCreativeChange={updateActive} onUpload={onUpload} onRemoveMedia={removeMedia} onDimensions={(width, height) => updateDimensions(activeVariant, width, height)} onDuplicate={duplicateAtoB} /></div>
-      <div className="flex min-h-0 min-w-0 flex-col gap-2 overflow-hidden lg:col-span-7">
-        <section aria-label="Preview controls" className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-black/12 bg-white p-2">
+    <main className="mx-auto grid w-full min-w-0 max-w-[1440px] flex-1 grid-cols-1 gap-3 p-3 lg:min-h-0 lg:grid-cols-12 lg:p-4">
+      <div className="min-w-0 lg:col-span-5 lg:min-h-0 lg:overflow-y-auto"><CreativeEditor creative={activeCreative} variant={activeVariant} variants={variants} onVariantChange={setActiveVariant} onCreativeChange={updateActive} onUpload={onUpload} onRemoveMedia={removeMedia} onDimensions={(width, height) => updateDimensions(activeVariant, width, height)} onDuplicate={duplicateAtoB} /></div>
+      <div className="flex min-w-0 flex-col gap-3 lg:col-span-7 lg:min-h-0 lg:overflow-y-auto">
+        <section aria-label="Preview controls" className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-black/12 bg-white p-3">
           <div className="flex flex-wrap items-center gap-2"><PillTabs label="Placement format" items={['Native', 'Display', 'Video', 'All Formats'] as const} value={format} onChange={setFormat} /><div className="hidden h-8 w-px bg-black/12 sm:block" /><PillTabs label="Preview size" items={['Desktop', 'Mobile'] as const} value={mode} onChange={setMode} /></div>
           <button type="button" aria-pressed={compare} onClick={() => setCompare((current) => !current)} className={`inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-semibold ${compare ? 'border-black bg-black text-white' : 'border-black/20 bg-white text-black hover:bg-white'}`}><Monitor size={14} /><Smartphone size={14} /> Compare A vs B</button>
         </section>
 
-        <section aria-labelledby="preview-title" className="min-h-0 min-w-0 flex-1 overflow-hidden rounded-xl border border-black/12 bg-white p-2">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm font-medium text-black/45">Publisher context</p><h2 id="preview-title" className="mt-1 text-xl font-bold tracking-tight text-black">Live placement preview</h2></div><span className="inline-flex min-h-9 items-center gap-2 rounded-md border border-black/12 px-3 text-sm text-black/60">{mode === 'Desktop' ? <Monitor size={16} /> : <Smartphone size={16} />}{mode} · {format}</span></div>
+        <section aria-labelledby="preview-title" className="min-w-0 flex-1 rounded-xl border border-black/12 bg-white p-3">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><div><p className="text-xs font-medium text-black/45">Publisher context</p><h2 id="preview-title" className="mt-0.5 text-base font-bold tracking-tight text-black">Live placement preview</h2></div><span className="inline-flex min-h-8 items-center gap-2 rounded-md border border-black/12 px-2 text-xs text-black/60">{mode === 'Desktop' ? <Monitor size={14} /> : <Smartphone size={14} />}{mode} · {format}</span></div>
           {compare ? <div className="grid min-w-0 gap-5 xl:grid-cols-2"><div className="min-w-0"><h3 className="mb-3 text-base font-semibold text-black">Variant A</h3>{format === 'All Formats' ? <AllFormatPreview creative={variants.A} mode={mode} onDimensions={(w, h) => updateDimensions('A', w, h)} /> : renderPreview('A')}</div><div className="min-w-0"><h3 className="mb-3 text-base font-semibold text-black">Variant B</h3>{format === 'All Formats' ? <AllFormatPreview creative={variants.B} mode={mode} onDimensions={(w, h) => updateDimensions('B', w, h)} /> : renderPreview('B')}</div></div>
             : format === 'All Formats' ? <AllFormatPreview creative={activeCreative} mode={mode} onDimensions={(w, h) => updateDimensions(activeVariant, w, h)} /> : renderPreview(activeVariant)}
         </section>
