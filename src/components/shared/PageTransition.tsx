@@ -10,7 +10,7 @@ export function PageTransition({ pageKey, children }: { pageKey: string; childre
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={pageKey}
-        className="flex min-h-0 flex-1 flex-col"
+        className={`flex flex-1 flex-col ${pageKey === '/ad-tester' ? 'min-h-0' : 'min-h-max'}`}
         initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}

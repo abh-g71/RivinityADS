@@ -260,7 +260,7 @@ export function AdTesterWorkspace() {
 
   const renderPreview = (key: VariantKey) => <SinglePreview creative={variants[key]} format={launchFormat} mode={mode} onDimensions={(width, height) => updateDimensions(key, width, height)} />
 
-  return <div className="-my-3 flex min-h-[calc(100svh-68px)] w-full max-w-[1440px] flex-1 flex-col text-black lg:-my-4 lg:h-[calc(100svh-68px)] lg:min-h-0">
+  return <div className="-my-3 flex min-h-[calc(100svh-68px)] w-full max-w-[1440px] flex-1 flex-col text-black lg:my-0 lg:h-[calc(100svh-68px)] lg:min-h-0">
     <header className="flex min-h-12 shrink-0 items-center justify-between gap-2 border-b border-black/12 bg-white px-4 py-1">
       <div className="mx-auto grid h-full w-full max-w-[1440px] grid-cols-1 gap-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-3">
         <div className="flex min-w-0 items-center gap-2"><Link href="/dashboard" className="inline-flex min-h-9 shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-black hover:text-black/60"><ArrowLeft size={17} /> Back to Dashboard</Link><span aria-hidden="true" className="h-6 w-px shrink-0 bg-black/12" /><h1 className="truncate text-lg font-bold tracking-tight text-black">Ad Tester</h1></div>

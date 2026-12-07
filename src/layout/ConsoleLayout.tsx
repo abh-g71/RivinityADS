@@ -72,7 +72,7 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
   return (
     <TooltipProvider>
       <ToastProvider>
-        <div className="flex min-h-screen bg-[#FFFFFF] lg:h-dvh lg:overflow-hidden">
+        <div className="flex h-svh overflow-hidden bg-[#FFFFFF]">
           <Sidebar
             role={role}
             isOpen={menuOpen}
@@ -80,13 +80,13 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
             onClose={() => setMenuOpen(false)}
             onToggleCollapse={() => setSidebarCollapsed((collapsed) => !collapsed)}
           />
-          <div className="flex min-w-0 flex-1 flex-col lg:h-full lg:overflow-hidden">
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             <TopBar
               role={role}
               onMenuClick={() => setMenuOpen(true)}
               onLogout={() => router.push('/login')}
             />
-            <main className={`console-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto p-3 lg:p-4 ${pathname === '/ad-tester' ? 'lg:overflow-hidden' : ''}`}>
+            <main className={`console-scrollbar flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain ${pathname === '/ad-tester' ? 'p-3 pb-6 lg:overflow-hidden lg:p-0' : 'px-3 pt-3 pb-6 lg:px-4 lg:pt-4'}`}>
               <ConsoleRoleProvider role={role}>
                 <PageTransition pageKey={pathname}>{children}</PageTransition>
               </ConsoleRoleProvider>
