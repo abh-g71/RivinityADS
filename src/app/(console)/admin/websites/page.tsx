@@ -38,8 +38,8 @@ export default function AdminWebsitesPage() {
       header: 'Actions',
       render: (website) => (
         <div className="flex gap-2">
-          <Button type="button" className="px-3 py-2" disabled={website.status !== 'Pending'} onClick={() => decideWebsite(website.id, 'Approved')}>Approve</Button>
-          <Button type="button" variant="outline" className="px-3 py-2" disabled={website.status !== 'Pending'} onClick={() => decideWebsite(website.id, 'Rejected')}>Reject</Button>
+          <Button type="button" disabled={website.status !== 'Pending'} onClick={() => decideWebsite(website.id, 'Approved')}>Approve</Button>
+          <Button type="button" variant="outline" disabled={website.status !== 'Pending'} onClick={() => decideWebsite(website.id, 'Rejected')}>Reject</Button>
         </div>
       ),
     },
@@ -51,7 +51,7 @@ export default function AdminWebsitesPage() {
         breadcrumbs={[{ label: 'Admin', href: '/admin' }, { label: 'Websites' }]}
         title="Website review"
         description="Approve or reject anonymized publisher websites."
-        action={<Link href="/admin/publishers" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Publishers</Link>}
+        action={<Link href="/admin/publishers" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Publishers</Link>}
       />
       <div className="mt-6 max-w-md">
         <Input id="website-review-search" label="Search websites" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search domain or publisher" />

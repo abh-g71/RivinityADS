@@ -79,7 +79,7 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
   }
 
   return (
-    <header className="sticky top-0 z-20 flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border-b border-black/12 bg-white px-3 py-1 sm:px-4 md:h-12 md:flex-nowrap md:py-0">
+    <header className={`sticky top-0 z-20 flex flex-wrap items-center gap-x-6 gap-y-3 ${role === 'advertiser' ? 'min-h-[68px] border-b border-slate-200 bg-white/95 px-6 py-3.5 md:h-[68px] md:flex-nowrap' : 'min-h-12 border-b border-black/12 bg-white px-3 py-1 sm:px-4 md:h-12 md:flex-nowrap md:py-0'}`}>
       <Button
         variant="ghost"
         className="h-9 w-9 shrink-0 px-0"
@@ -88,7 +88,7 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
       >
         <Menu className="h-5 w-5" aria-hidden="true" />
       </Button>
-      <p className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground md:hidden xl:block xl:flex-none">
+      <p className={`min-w-fit max-w-[220px] truncate ${role === 'advertiser' ? 'text-lg font-semibold tracking-tight text-slate-900' : 'flex-1 text-sm font-semibold text-foreground md:hidden xl:block xl:flex-none'}`}>
         {role === 'publisher' ? 'Publisher Console' : role === 'admin' ? 'Admin Console' : 'Advertiser Console'}
       </p>
 
@@ -128,16 +128,16 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
         )}
       </div>
 
-      <div className="flex min-w-0 shrink-0 items-center gap-1 lg:gap-3">
+      <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
         {role === 'advertiser' && (
           <>
-            <ButtonLink href="/campaigns/new" aria-label="Create Campaign" className="shrink-0 px-2 py-1.5 text-sm sm:px-3">
+            <ButtonLink href="/campaigns/new" aria-label="Create Campaign" className="shrink-0 px-5 text-sm">
               <span className="lg:hidden">New</span>
               <span className="hidden lg:inline">Create Campaign</span>
             </ButtonLink>
             <Link
               href="/add-funds"
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border px-2 py-1.5 text-sm font-semibold text-foreground hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-3"
+              className="inline-flex h-11 shrink-0 items-center gap-1 rounded-lg border border-border px-5 text-sm font-semibold text-foreground hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={`Advertiser balance ${balance}. Add funds`}
             >
               <span className="hidden lg:inline">{balance}</span>

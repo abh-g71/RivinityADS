@@ -66,8 +66,8 @@ export default function AdminCampaignReviewPage() {
       header: 'Actions',
       render: (campaign) => (
         <div className="flex gap-2">
-          <Button type="button" className="px-3 py-2" disabled={campaign.status !== 'Pending'} onClick={() => openDecision(campaign, 'Approved')}>Approve</Button>
-          <Button type="button" variant="outline" className="px-3 py-2" disabled={campaign.status !== 'Pending'} onClick={() => openDecision(campaign, 'Rejected')}>Reject</Button>
+          <Button type="button" disabled={campaign.status !== 'Pending'} onClick={() => openDecision(campaign, 'Approved')}>Approve</Button>
+          <Button type="button" variant="outline" disabled={campaign.status !== 'Pending'} onClick={() => openDecision(campaign, 'Rejected')}>Reject</Button>
         </div>
       ),
     },
@@ -79,7 +79,7 @@ export default function AdminCampaignReviewPage() {
         breadcrumbs={[{ label: 'Admin', href: '/admin' }, { label: 'Campaign Review' }]}
         title="Campaign Review"
         description="Review campaigns and record an approval or rejection reason."
-        action={<Link href="/admin/websites" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Review websites</Link>}
+        action={<Link href="/admin/websites" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Review websites</Link>}
       />
       <div className="mt-6 max-w-md">
         <Input id="campaign-review-search" label="Search campaigns" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search campaign or advertiser" />

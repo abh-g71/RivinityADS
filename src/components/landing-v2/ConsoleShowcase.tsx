@@ -102,7 +102,7 @@ export function ConsoleShowcase() {
       ref={sectionRef}
       id="exchange-tools"
       aria-labelledby="console-showcase-title"
-      className={reduceMotion ? 'w-full py-16' : 'relative h-[500svh] w-full'}
+      className={reduceMotion ? 'flex min-h-[calc(100svh-5rem)] w-full flex-col justify-center py-12 lg:py-16' : 'relative h-[500svh] w-full'}
     >
       {reduceMotion ? (
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">

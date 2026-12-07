@@ -19,13 +19,13 @@ export function Step5Summary({ data }: StepProps) {
     <div>
       <h2 className="text-base font-semibold">Summary</h2>
 
-      <div className="mt-4 inline-flex max-w-full overflow-x-auto rounded-full bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-1">
+      <div className="mt-4 inline-flex max-w-full flex-wrap gap-1 overflow-x-auto rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
         {tabs.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+            className={`h-11 whitespace-nowrap rounded-lg px-5 text-sm font-semibold transition-colors ${
               tab === t.id ? 'bg-[var(--ra-cta,#000000)] text-[var(--ra-on-ink)] shadow-sm' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]'
             }`}
           >

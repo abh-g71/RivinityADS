@@ -147,14 +147,14 @@ function QueueItem({
           <button
             type="button"
             onClick={onApprove}
-            className="rounded-full bg-black px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-black px-5 text-sm font-semibold text-white transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
           >
             Approve
           </button>
           <button
             type="button"
             onClick={onStartReject}
-            className="rounded-full border border-black/50 bg-transparent px-4 py-1.5 text-xs font-semibold text-black transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/50 bg-transparent px-5 text-sm font-semibold text-black transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
           >
             Reject
           </button>
@@ -178,14 +178,14 @@ function QueueItem({
               type="button"
               disabled={draft.trim().length === 0}
               onClick={onSend}
-              className="rounded-full bg-black px-4 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:bg-black/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-black px-5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-black/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
             >
               Send back
             </button>
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-full border border-black/50 bg-transparent px-3 py-1.5 text-xs text-black hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/50 bg-transparent px-5 text-sm font-semibold text-black hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white"
             >
               Cancel
             </button>

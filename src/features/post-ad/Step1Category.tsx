@@ -51,7 +51,7 @@ export function Step1Category({ data, update }: StepProps) {
                     <button
                       type="button"
                       onClick={() => update({ path: [...data.path.slice(0, level), node.id] })}
-                      className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${
+                      className={`flex h-11 w-full items-center justify-between gap-2 rounded-lg px-5 text-left text-sm font-semibold transition-colors ${
                         selected
                           ? 'bg-[var(--ra-cta,#000000)] text-[var(--ra-on-ink)]'
                           : 'text-[var(--ra-ink,#000000)] hover:bg-white'

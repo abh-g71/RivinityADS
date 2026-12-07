@@ -9,8 +9,8 @@ export const advertiserNavGroups: NavGroup[] = [
   {
     title: 'Campaigns',
     items: [
-      { id: 'campaigns', label: 'All campaigns', href: '/campaigns' },
       { id: 'create-campaign', label: 'Create campaign', href: '/campaigns/new' },
+      { id: 'campaigns', label: 'All campaigns', href: '/campaigns' },
       { id: 'post-ad', label: 'Post Ad', href: '/post-ad' },
       { id: 'ad-tester', label: 'Ad Tester', href: '/ad-tester' },
     ],

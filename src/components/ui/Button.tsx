@@ -9,7 +9,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 const baseStyles =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:bg-black/20 disabled:text-black/45 motion-reduce:transition-none'
+  'inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:bg-black/20 disabled:text-black/45 motion-reduce:transition-none'
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary: 'bg-black text-[var(--ra-on-ink)] hover:bg-black/85 active:bg-black/85',
@@ -19,7 +19,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 }
 
 const linkBaseStyles =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] focus-visible:ring-offset-2 motion-reduce:transition-none'
+  'inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] focus-visible:ring-offset-2 motion-reduce:transition-none'
 
 export function Button({
   variant = 'primary',

@@ -23,7 +23,7 @@ export default function AdminBillingPage() {
         breadcrumbs={[{ label: 'Admin', href: '/admin' }, { label: 'Billing' }]}
         title="Billing"
         description="Review billing records only. No payments, invoices, or balance changes are processed."
-        action={<Link href="/admin/settings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Billing settings</Link>}
+        action={<Link href="/admin/settings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Billing settings</Link>}
       />
       <StaggerGrid aria-label="Billing summary" className="mt-6 grid gap-4 sm:grid-cols-2">
         <StatCard label="Billing records" value={String(mockAdminBillingRows.length)} detail="Count of local rows" />

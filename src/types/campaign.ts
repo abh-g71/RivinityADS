@@ -59,6 +59,7 @@ export type CampaignTargetLocation = {
 }
 
 export type CampaignDraft = {
+  campaignName: string
   objective: CampaignObjective | ''
   objectiveDetails: ObjectiveDetails
   locations: CampaignTargetLocation[]
@@ -258,6 +259,7 @@ export function migrateCampaignDraft(value: unknown): CampaignDraft {
   const draft = {
     ...base,
     ...saved,
+    campaignName: stringOr(saved.campaignName, base.campaignName),
     objective,
     objectiveDetails: normalizeObjectiveDetails(saved.objectiveDetails, objective),
     locations,
@@ -287,6 +289,7 @@ export function createEmptyCampaignDraft(): CampaignDraft {
   })
 
   return {
+    campaignName: '',
     objective: '',
     objectiveDetails: createObjectiveDetails(''),
     locations: [],

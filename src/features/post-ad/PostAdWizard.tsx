@@ -83,8 +83,8 @@ export function PostAdWizard() {
   const isLast = step === stepLabels.length - 1
 
   return (
-    <div className="mx-auto w-full max-w-5xl rounded-lg border border-black/12 bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-3.5">
-      <Card className="p-3.5">
+    <div className="mx-auto w-full max-w-6xl">
+      <Card className="p-3 sm:p-4">
         {finished ? (
              <SuccessScreen data={data} onRestart={restart} />
         ) : (
@@ -94,11 +94,11 @@ export function PostAdWizard() {
               <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Step {step + 1} of {stepLabels.length}</p>
             </div>
 
-            <div className="mt-3">
+            <div className="mt-2">
               <Stepper steps={stepLabels} current={step} />
             </div>
 
-            <div className="mt-3 rounded-lg border border-black/12 p-3.5">
+            <div className="mt-2 rounded-lg border border-black/12 p-3 sm:p-4">
               {step === 0 && <Step1Category {...stepProps} />}
               {step === 1 && <Step2Details {...stepProps} />}
               {step === 2 && <Step3Preview {...stepProps} />}
@@ -106,7 +106,7 @@ export function PostAdWizard() {
               {step === 4 && <Step5Summary {...stepProps} />}
             </div>
 
-            <div className="mt-3 flex justify-between gap-3">
+            <div className="mt-2 flex justify-between gap-3">
               <Button variant="outline" disabled={step === 0} onClick={() => setStep(step - 1)}>
                 Back
               </Button>

@@ -102,10 +102,10 @@ function Trend({ value }: { value: number }) {
 }
 function Tabs<T extends string | number>({ items, value, onChange, label }: { items: T[]; value: T; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="tablist" aria-label={label} className="inline-flex rounded-md bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
+    <div role="tablist" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
       {items.map((it) => (
         <button key={String(it)} type="button" role="tab" aria-selected={value === it} onClick={() => onChange(it)}
-          className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${value === it ? 'bg-[var(--ra-cta,#000000)] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>
+          className={`h-11 rounded-lg px-5 text-sm font-semibold transition-colors ${value === it ? 'bg-[var(--ra-cta,#000000)] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>
           {typeof it === 'number' ? `${it} days` : it}
         </button>
       ))}
@@ -315,7 +315,7 @@ export default function ReportsPage() {
           <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Advertiser / Reports</p>
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Reports</h1>
         </div>
-        <button type="button" onClick={exportCsv} className="inline-flex items-center gap-2 rounded-md border border-black/12 bg-white px-3 py-2 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">
+        <button type="button" onClick={exportCsv} className="inline-flex h-11 items-center gap-2 rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">
           <Download className="h-4 w-4" aria-hidden="true" /> Export CSV
         </button>
       </div>
@@ -323,13 +323,11 @@ export default function ReportsPage() {
       <div className="flex flex-wrap items-center gap-3 md:gap-5">
         <Tabs label="Date range" items={[7, 30] as (7 | 30)[]} value={range} onChange={setRange} />
         <Tabs label="Report template" items={Object.keys(TEMPLATES) as Template[]} value={template} onChange={setTemplate} />
-        <label className="ml-auto inline-flex cursor-pointer items-center gap-2 text-sm text-[var(--ra-ink,#000000)]">
-          <button type="button" role="switch" aria-checked={compare} aria-label="Compare previous period" onClick={() => setCompare((c) => !c)}
-            className={`relative h-5 w-9 rounded-full transition-colors ${compare ? 'bg-[var(--ra-cta,#000000)]' : 'bg-[rgba(0,0,0,0.60)]'}`}>
-            <span className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${compare ? 'translate-x-4' : ''}`} />
-          </button>
+        <button type="button" role="switch" aria-checked={compare} aria-label="Compare previous period" onClick={() => setCompare((c) => !c)}
+          className={`ml-auto inline-flex h-11 items-center gap-2 rounded-lg border px-5 text-sm font-semibold ${compare ? 'border-black bg-black text-white' : 'border-black/12 bg-white text-[var(--ra-ink,#000000)]'}`}>
+          <span className={`relative h-5 w-9 rounded-full transition-colors ${compare ? 'bg-white/30' : 'bg-black/20'}`}><span className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${compare ? 'translate-x-4' : ''}`} /></span>
           Compare previous period
-        </label>
+        </button>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -356,13 +354,13 @@ export default function ReportsPage() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Reveal delay={380}>
-          <section className={`${CARD} h-full`} aria-label="Share by campaign">
+          <section className={CARD} aria-label="Share by campaign">
             <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,#000000)]">{t.label} by campaign</h2>
             <Donut key={`d-${template}-${range}`} parts={parts} centerLabel="Total" total={total} format={fmt} />
           </section>
         </Reveal>
         <Reveal delay={460}>
-          <section className={`${CARD} h-full`} aria-label="By objective">
+          <section className={CARD} aria-label="By objective">
             <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,#000000)]">{t.label} by goal</h2>
             <HBars key={`o-${template}-${range}`} rows={byObjective} format={fmt} />
           </section>

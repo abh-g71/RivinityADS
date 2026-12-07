@@ -25,13 +25,12 @@ export function NewCampaignStart() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-5 sm:px-6 lg:py-4">
       
-      <div className="mt-5 max-w-2xl lg:mt-4">
-        <p className="text-sm font-semibold text-[var(--ra-ink,#000000)]">A simple way to get started</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-[var(--ra-ink,#000000)] sm:text-4xl">How would you like to create your campaign?</h1>
+      <div className="mt-3 max-w-2xl lg:mt-2">
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--ra-ink,#000000)] sm:text-4xl">How would you like to create your campaign?</h1>
         
       </div>
 
-      <section aria-label="Campaign creation methods" className="mt-6 grid gap-4 md:grid-cols-2 lg:mt-5">
+      <section aria-label="Campaign creation methods" className="mt-4 grid gap-4 md:grid-cols-2">
         <Link href="/campaigns/new/ai" className="group rounded-lg border border-[var(--ra-ink,#000000)] bg-white p-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] sm:p-5">
           <div className="flex items-start justify-between gap-3">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><Bot className="h-4 w-4" aria-hidden="true" /></span>
@@ -45,12 +44,12 @@ export function NewCampaignStart() {
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><FileText className="h-4 w-4" aria-hidden="true" /></span>
           </div>
           <h2 className="mt-4 text-xl font-semibold text-[var(--ra-ink,#000000)]">Create manually</h2>
-          <p className="mt-2 text-sm leading-6 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Choose a goal, audience, budget, and ad in four short steps.</p>
+          <p className="mt-2 text-sm leading-6 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Set your objective and budget, then shape the audience and creative across three focused steps.</p>
           <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--ra-ink,#000000)]">Set up manually <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
         </Link>
       </section>
 
-      <section className="mt-6 lg:mt-5" aria-labelledby="quick-start-heading">
+      <section className="mt-4" aria-labelledby="quick-start-heading">
         <h2 id="quick-start-heading" className="text-base font-semibold text-[var(--ra-ink,#000000)]">Or start with a template</h2>
         <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Each template fills in a complete editable draft. Change anything before you save.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -58,7 +57,7 @@ export function NewCampaignStart() {
             <button key={template.id} type="button" onClick={() => startTemplate(template.id)} className="min-h-28 rounded-lg border border-black/12 bg-white p-4 text-left transition hover:border-black/12  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
               <span className="block font-semibold text-[var(--ra-ink,#000000)]">{template.name}</span>
               <span className="mt-1 block text-sm leading-5 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{template.description}</span>
-              <span className="mt-3 block text-sm font-medium text-[var(--ra-ink,#000000)]">Use template →</span>
+              <span className="mt-3 block text-sm font-medium text-[var(--ra-ink,#000000)]">Use template â†’</span>
             </button>
           ))}
         </div>

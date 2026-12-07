@@ -62,7 +62,7 @@ export default function AdminUsersPage() {
         breadcrumbs={[{ label: 'Admin', href: '/admin' }, { label: 'Users' }]}
         title="Users"
         description="Search anonymized accounts and preview role and status controls."
-        action={<Link href="/admin/advertisers" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Advertisers</Link>}
+        action={<Link href="/admin/advertisers" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Advertisers</Link>}
       />
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <Input

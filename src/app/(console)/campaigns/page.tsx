@@ -555,14 +555,15 @@ export default function CampaignsPage() {
   }
 
   return (
-    <div className="mx-auto flex h-full min-h-0 w-full max-w-7xl flex-col">
+    <div className="mx-auto flex min-h-fit w-full max-w-7xl flex-col space-y-5 pb-8 pt-3">
       <PageHeader
-        breadcrumbs={[{ label: 'Advertiser workspace', href: '/dashboard' }, { label: 'Campaign manager' }]}
-        title="Campaign manager"
-        description="Manage campaign delivery and review performance across campaigns, ad sets, and ads."
+        breadcrumbs={[]}
+        title="All campaigns"
+        description="Manage campaign delivery across campaigns, ad sets, and ads."
+        className="mb-0"
       />
 
-      <Card className="mt-3 shrink-0 space-y-3 border-black/12 p-3">
+      <Card className="shrink-0 space-y-3 border-black/12 p-3">
         <div className="flex flex-wrap items-end gap-3">
           <label className="relative min-w-[min(100%,16rem)] flex-1">
             <span className="mb-1.5 block text-sm font-medium text-[var(--ra-ink,#000000)]">Search</span>
@@ -609,9 +610,9 @@ export default function CampaignsPage() {
             {moreFiltersOpen ? 'Hide filters' : 'More filters'}
           </Button>
           <Button type="button" variant="outline" onClick={exportCsv}>Export CSV</Button>
-          {tab === 'campaigns' && <div role="group" aria-label="Campaign view" className="inline-flex h-11 items-center rounded-lg border border-black/12 bg-white p-1">
+          {tab === 'campaigns' && <div role="group" aria-label="Campaign view" className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-black/12 bg-white p-0.5">
             {(['table', 'board'] as ManagerView[]).map((view) => (
-              <button key={view} type="button" aria-pressed={managerView === view} onClick={() => setManagerView(view)} className={`h-9 rounded-md px-3 text-sm font-medium capitalize transition-colors ${managerView === view ? 'bg-[#000000] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:bg-black/8'}`}>
+              <button key={view} type="button" aria-pressed={managerView === view} onClick={() => setManagerView(view)} className={`h-11 rounded-lg px-5 text-sm font-semibold capitalize transition-colors ${managerView === view ? 'bg-[#000000] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:bg-black/8'}`}>
                 {view === 'table' ? 'Table' : 'Board'}
               </button>
             ))}
@@ -678,25 +679,25 @@ export default function CampaignsPage() {
         </div>
       )}
 
-      <Tabs value={tab} onValueChange={changeTab} className="mt-3 flex min-h-0 flex-1 flex-col">
-        <TabsList aria-label="Campaign hierarchy" className="w-full shrink-0 justify-start overflow-x-auto rounded-none border-b border-black/12 bg-white p-0">
-          <TabsTrigger value="campaigns" className="rounded-t-md px-4 py-3 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] data-[state=active]:bg-[#000000] data-[state=active]:text-white">Campaigns</TabsTrigger>
-          <TabsTrigger value="ad-sets" className="rounded-t-md px-4 py-3 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] data-[state=active]:bg-[#000000] data-[state=active]:text-white">Ad Sets</TabsTrigger>
-          <TabsTrigger value="ads" className="rounded-t-md px-4 py-3 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] data-[state=active]:bg-[#000000] data-[state=active]:text-white">Ads</TabsTrigger>
+      <Tabs value={tab} onValueChange={changeTab} className="flex flex-col">
+        <TabsList aria-label="Campaign hierarchy" className="w-full shrink-0 justify-start gap-1 overflow-x-auto rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
+          <TabsTrigger value="campaigns" className="h-11 rounded-lg px-5 text-sm font-semibold text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] data-[state=active]:bg-[#000000] data-[state=active]:text-white">Campaigns</TabsTrigger>
+          <TabsTrigger value="ad-sets" className="h-11 rounded-lg px-5 text-sm font-semibold text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] data-[state=active]:bg-[#000000] data-[state=active]:text-white">Ad Sets</TabsTrigger>
+          <TabsTrigger value="ads" className="h-11 rounded-lg px-5 text-sm font-semibold text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] data-[state=active]:bg-[#000000] data-[state=active]:text-white">Ads</TabsTrigger>
         </TabsList>
         {(['campaigns', 'ad-sets', 'ads'] as ManagerTab[]).map((currentTab) => (
-          <TabsContent key={currentTab} value={currentTab} className="mt-3 flex min-h-0 flex-1 flex-col overflow-y-auto lg:overflow-hidden">
+          <TabsContent key={currentTab} value={currentTab} className="flex flex-col overflow-visible">
             {tab === currentTab && filteredRows.length > 0 && currentTab === 'campaigns' && managerView === 'board' ? (
-              <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 md:grid-cols-2 md:grid-rows-2 xl:grid-cols-4 xl:grid-rows-1">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
                 {lifecycleColumns.map((column) => {
                   const columnItems = filteredRows.filter((item) => statusFor(item) === column.status)
                   return (
-                    <section key={column.status} aria-label={`${column.title} campaigns`} className="flex min-h-0 min-w-0 flex-col">
+                    <section key={column.status} aria-label={`${column.title} campaigns`} className="flex min-w-0 flex-col">
                       <header className="flex h-11 shrink-0 items-center justify-between rounded-t-xl border border-black/12 bg-white px-4">
                         <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--ra-ink,#000000)]"><span className={`size-2 rounded-full ${column.dotClass}`} />{column.title}</h2>
                         <span className="rounded-full border border-black/12 px-2 py-0.5 font-mono text-sm tabular-nums text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{columnItems.length}</span>
                       </header>
-                      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-b-xl border-x border-b border-black/12 bg-white0 p-3">
+                      <div className="flex flex-col gap-3 rounded-b-xl border-x border-b border-black/12 bg-white0 p-3">
                         {columnItems.map((item) => (
                           <article key={item.id} onClick={() => openInspector(item)} className="cursor-pointer rounded-xl border border-black/12 bg-white p-4 transition-colors hover:border-black/20">
                             <div className="flex items-start justify-between gap-2">
@@ -721,8 +722,8 @@ export default function CampaignsPage() {
               </div>
             ) : tab === currentTab && filteredRows.length > 0 ? (
               <>
-                <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
-                  <div className="min-h-0 flex-1 overflow-auto">
+                <Card className="flex flex-col">
+                  <div className="overflow-x-auto">
                     <table className="w-full min-w-[760px] text-left text-sm" aria-label={`${currentTab} manager`}>
                       <thead className="sticky top-0 z-10 border-b border-black/12 bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-sm font-semibold uppercase tracking-wide text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
                         <tr>
@@ -900,8 +901,8 @@ export default function CampaignsPage() {
               </section>
 
               <div className="mt-auto flex flex-col gap-2 border-t border-black/12 pt-4">
-                <Link href={`/campaigns/${inspectorItem.id}`} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#000000] px-4 text-sm font-semibold text-white hover:bg-black">Open full details →</Link>
-                <Link href="/ad-tester" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-white">Open in Ad Tester</Link>
+                <Link href={`/campaigns/${inspectorItem.id}`} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#000000] px-5 text-sm font-semibold text-white hover:bg-black">Open full details →</Link>
+                <Link href="/ad-tester" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-white">Open in Ad Tester</Link>
               </div>
             </div>
           </>}

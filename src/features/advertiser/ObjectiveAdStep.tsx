@@ -51,7 +51,7 @@ function ObjectiveFieldView({ objective, field, draft, updateDraft, beginFieldEd
       <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{field.helper}</p>
       <input id="campaign-image" type="file" accept={field.kind === 'video-image' ? 'image/*,video/*' : 'image/*'} onChange={uploadImage} className="sr-only" />
       <div className="mt-2 flex min-w-0 flex-wrap items-center gap-3">
-        <button ref={imageUploadButton} type="button" onClick={() => document.getElementById('campaign-image')?.click()} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-black/12 px-4 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">{draft.imageName ? 'Change image or video' : 'Add an image'} </button>
+        <button ref={imageUploadButton} type="button" onClick={() => document.getElementById('campaign-image')?.click()} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-black/12 px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">{draft.imageName ? 'Change image or video' : 'Add an image'} </button>
         {draft.imageName && <span className="max-w-full truncate text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{draft.imageName}</span>}
       </div>
       {imageError && <p role="alert" className="mt-2 text-sm text-black/60">{imageError}</p>}

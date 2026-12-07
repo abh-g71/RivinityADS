@@ -273,8 +273,8 @@ export default function AdminDashboardPage() {
                     <td className="px-4 py-3">
                       {q.state === 'Pending' ? (
                         <div className="flex justify-end gap-2">
-                          <button type="button" onClick={() => decide(q.id, 'Approved')} className="inline-flex items-center gap-1 rounded-md bg-[var(--ra-cta,#000000)] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))]"><Check className="h-3.5 w-3.5" aria-hidden="true" />Approve</button>
-                          <button type="button" onClick={() => decide(q.id, 'Rejected')} className="inline-flex items-center gap-1 rounded-md border border-black/12 px-3 py-1.5 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]"><X className="h-3.5 w-3.5" aria-hidden="true" />Reject</button>
+                          <button type="button" onClick={() => decide(q.id, 'Approved')} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))]"><Check className="h-3.5 w-3.5" aria-hidden="true" />Approve</button>
+                          <button type="button" onClick={() => decide(q.id, 'Rejected')} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]"><X className="h-3.5 w-3.5" aria-hidden="true" />Reject</button>
                         </div>
                       ) : (
                         <p className="text-right text-sm font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><span className={`mr-2 inline-block h-2 w-2 rounded-full ${q.state === 'Approved' ? 'bg-[var(--ra-green)]' : 'bg-[var(--ra-ink,#000000)]'}`} aria-hidden="true" />{q.state}</p>

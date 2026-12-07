@@ -260,15 +260,15 @@ export default function PublisherDashboardPage() {
   const inReview = SITES.find((s) => s.status === 'In review')
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-10 pb-16 pt-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Publisher / Home</p>
-          <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Home</h1>
+          <h1 className="mb-4 text-2xl font-bold tracking-tight text-[var(--ra-ink,#000000)]">Home</h1>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Tabs label="Date range" items={[7, 30] as (7 | 30)[]} value={range} onChange={setRange} />
-          <Link href="/publisher/websites" className="inline-flex items-center gap-2 rounded-md bg-[var(--ra-cta,#000000)] px-3 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
+          <Link href="/publisher/websites" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
             <Plus className="h-4 w-4" aria-hidden="true" /> Add website
           </Link>
         </div>
@@ -309,7 +309,7 @@ export default function PublisherDashboardPage() {
           <Reveal delay={380}>
             <section className={CARD} aria-label="Next payout">
               <div className="flex items-baseline justify-between">
-                <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">Next payout</h2>
+                <h2 className="mb-4 text-base font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Next payout</h2>
                 <p className="text-sm tabular-nums text-[var(--ra-ink,#000000)]">{inr(totalEarn)} / {inr(PAYOUT_MIN)}</p>
               </div>
               <div className="mt-3 h-1.5 w-full rounded-full bg-[var(--ra-soft,rgba(0,0,0,0.03))]">
@@ -320,7 +320,7 @@ export default function PublisherDashboardPage() {
           </Reveal>
           <Reveal delay={460}>
             <section className={CARD} aria-label="Tasks to complete">
-              <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">Tasks to complete</h2>
+              <h2 className="mb-4 text-base font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Tasks to complete</h2>
               <ul className="mt-2 divide-y divide-border">
                 {inReview && (
                   <li className="flex items-center gap-3 py-3">
@@ -343,13 +343,13 @@ export default function PublisherDashboardPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Reveal delay={540}>
           <section className={`${CARD} h-full`} aria-label="Earnings by ad format">
-            <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,#000000)]">Earnings by ad format</h2>
+            <h2 className="mb-4 text-base font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Earnings by ad format</h2>
             <Donut parts={FORMATS} />
           </section>
         </Reveal>
         <Reveal delay={620}>
           <section className={`${CARD} h-full`} aria-label="Earnings by country">
-            <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,#000000)]">Earnings by country</h2>
+            <h2 className="mb-4 text-base font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Earnings by country</h2>
             <HBars rows={COUNTRIES} />
           </section>
         </Reveal>

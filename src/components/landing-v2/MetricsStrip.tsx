@@ -82,7 +82,7 @@ export function MetricsStrip() {
   return (
     <section
       aria-label="RivinityADS platform capabilities"
-      className="mx-auto w-full max-w-7xl px-4 pb-16 pt-[104px] sm:px-6 lg:px-8"
+      className="mx-auto flex min-h-[calc(100svh-5rem)] w-full max-w-7xl flex-col justify-center px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
     >
       <style>{orbitCss}</style>
 
@@ -96,7 +96,7 @@ export function MetricsStrip() {
           </h2>
           <Link
             href="/campaigns/new"
-            className="mt-7 inline-flex min-h-12 self-start items-center rounded-full bg-black px-6 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+            className="mt-7 inline-flex min-h-11 self-start items-center rounded-lg bg-black px-5 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
           >
             Start your first campaign →
           </Link>

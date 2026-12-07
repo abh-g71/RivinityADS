@@ -30,7 +30,7 @@ export default function PublisherPaymentsPage() {
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Payments' }]}
         title="Payments"
         description="Payout settings and history."
-        action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-4 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">View earnings</Link>}
+        action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">View earnings</Link>}
       />
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">

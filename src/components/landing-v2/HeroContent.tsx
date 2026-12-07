@@ -9,7 +9,7 @@ export function HeroContent() {
     <section
       id="overview"
       aria-labelledby="hero-title"
-      className="mx-auto flex min-h-svh w-full max-w-7xl flex-col items-center justify-start gap-12 px-4 pb-16 pt-[104px] sm:px-6 lg:flex-row lg:justify-between lg:gap-16 lg:px-8"
+      className="mx-auto flex min-h-[calc(100svh-5rem)] w-full max-w-7xl flex-col items-center justify-center gap-12 px-4 py-12 sm:px-6 lg:flex-row lg:justify-between lg:gap-16 lg:px-8 lg:py-16"
     >
       <div className="max-w-2xl">
         <h1
@@ -27,13 +27,13 @@ export function HeroContent() {
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <Link
             href="/campaigns/new"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-black px-6 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-black px-5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
           >
             Explore platform <ArrowRight size={17} aria-hidden="true" />
           </Link>
           <Link
             href="/#how-it-works"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-black bg-white px-4 text-sm font-semibold text-[var(--ra-ink)] transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-black bg-white px-5 text-sm font-semibold text-[var(--ra-ink)] transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
           >
             <span className="grid size-8 place-items-center rounded-full border border-black/8 bg-white">
               <Play size={13} fill="currentColor" aria-hidden="true" />

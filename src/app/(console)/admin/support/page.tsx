@@ -132,7 +132,7 @@ export default function SupportPage() {
               </ul>
             )}
           </div>
-          <button type="submit" className="rounded-md bg-[var(--ra-cta,#000000)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Submit ticket</button>
+          <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Submit ticket</button>
           {sent && <p role="status" className="text-sm text-[var(--ra-green)]">{sent}</p>}
         </form>
 

@@ -8,11 +8,12 @@ type PageHeaderProps = {
   title: string
   description: string
   action?: ReactNode
+  className?: string
 }
 
-export function PageHeader({ breadcrumbs, title, description, action }: PageHeaderProps) {
+export function PageHeader({ breadcrumbs, title, description, action, className = '' }: PageHeaderProps) {
   return (
-    <header className="mb-3 flex flex-wrap items-center justify-between gap-3">
+    <header className={`mb-3 flex flex-wrap items-center justify-between gap-3 ${className}`}>
       <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-sm text-[var(--ra-ink,#000000)]/75">

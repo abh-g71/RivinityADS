@@ -497,7 +497,7 @@ export function FeatureBento() {
     <section
       id="consoles"
       aria-label="RivinityADS platform tools"
-      className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 pb-16 pt-[104px] sm:px-6 lg:px-8"
+      className="mx-auto flex min-h-[calc(100svh-5rem)] w-full max-w-7xl flex-col justify-center scroll-mt-28 px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
     >
       <div className="grid items-stretch gap-3 lg:grid-cols-[0.92fr_1.16fr_0.92fr]">
         <div className="flex flex-col gap-3">

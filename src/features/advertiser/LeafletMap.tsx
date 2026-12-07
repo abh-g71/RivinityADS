@@ -167,7 +167,7 @@ export default function LeafletMap({ locations, onChange }: { locations: Campaig
       <label htmlFor="pin-codes" className="block text-sm font-medium text-[var(--ra-ink,#000000)]">Add PIN codes</label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input id="pin-codes" value={pinInput} onChange={(event) => { setPinInput(event.target.value); setPinError('') }} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); addPostalCodes() } }} placeholder="Comma-separated, e.g. 411001, 110001" className="h-11 min-w-0 flex-1 rounded-lg border border-black/12 px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]" />
-        <button type="button" onClick={addPostalCodes} className="min-h-11 rounded-lg border border-black/12 px-4 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">Add PIN codes</button>
+        <button type="button" onClick={addPostalCodes} className="min-h-11 rounded-lg border border-black/12 px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">Add PIN codes</button>
       </div>
       {pinError && <p role="alert" className="text-sm text-black/60">{pinError}</p>}
     </div>

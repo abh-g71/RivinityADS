@@ -58,7 +58,7 @@ export function PhotoUpload() {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="mt-2 rounded-lg border border-black/12 px-3 py-1.5 text-sm font-medium hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]"
+          className="mt-2 h-11 rounded-lg border border-black/12 px-5 text-sm font-semibold hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]"
         >
           Choose files
         </button>

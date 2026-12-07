@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowLeft, ArrowRight, Check, ChevronDown } from 'lucide-react'
 import { MapPicker } from '@/features/advertiser/MapPicker'
 import { AdPreview } from '@/features/advertiser/AdPreview'
@@ -34,6 +35,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
   const [draft, setDraft] = useState<CampaignDraft>(createEmptyCampaignDraft)
   const [ready, setReady] = useState(false)
   const [step, setStep] = useState(0)
+  const [transitionDirection, setTransitionDirection] = useState(1)
   const [review, setReview] = useState(startReview)
   const [confirming, setConfirming] = useState(false)
   const [pendingObjective, setPendingObjective] = useState<CampaignDraft['objective']>( '')
@@ -44,6 +46,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
   const currentDraft = useRef<CampaignDraft>(draft)
   const focusedDraft = useRef<CampaignDraft>(draft)
   const imageUploadButton = useRef<HTMLButtonElement>(null)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
@@ -128,6 +131,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
     if (!ready || published) return
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key === 'Escape' && review && !confirming) {
+        setTransitionDirection(-1)
         setReview(false)
         setEditing(null)
       }
@@ -135,8 +139,13 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
         const target = event.target as HTMLElement
         if (target.tagName === 'TEXTAREA' || target.tagName === 'BUTTON' || target.tagName === 'SELECT') return
         if (target.tagName === 'INPUT' && (target as HTMLInputElement).type !== 'range') return
-        if (step < 3) setStep((current) => Math.min(current + 1, 3))
-        else setReview(true)
+        if (step < 1) {
+          setTransitionDirection(1)
+          setStep((current) => Math.min(current + 1, 1))
+        } else {
+          setTransitionDirection(1)
+          setReview(true)
+        }
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -167,7 +176,6 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
     const details = createObjectiveDetails(goal)
     updateDraft((current) => ({ ...current, objective: goal, objectiveDetails: details, cta: details.buttonText, url: '' }), true)
     setPendingObjective('')
-    window.setTimeout(() => setStep(1), 400)
   }
 
   function toggleInterest(value: string) {
@@ -238,8 +246,9 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
 
   function focusReadiness(key: string) {
     if (key === 'image') {
+      setTransitionDirection(-1)
       setReview(false)
-      setStep(3)
+      setStep(1)
       setEditing(null)
       window.setTimeout(() => {
         imageUploadButton.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -249,17 +258,18 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
     }
     const targets: Record<string, { step: number; id: string }> = {
       location: { step: 1, id: 'location-search' },
-      headline: { step: 3, id: 'headline' },
-      adText: { step: 3, id: 'ad-text' },
-      website: { step: 3, id: 'website-url' },
-      leadFormName: { step: 3, id: 'lead-form-name' },
-      leadPrivacy: { step: 3, id: 'lead-privacy-url' },
-      productName: { step: 3, id: 'product-name' },
-      productPrice: { step: 3, id: 'price' },
-      brandName: { step: 3, id: 'brand-name' },
-      tagline: { step: 3, id: 'tagline' },
+      headline: { step: 1, id: 'headline' },
+      adText: { step: 1, id: 'ad-text' },
+      website: { step: 1, id: 'website-url' },
+      leadFormName: { step: 1, id: 'lead-form-name' },
+      leadPrivacy: { step: 1, id: 'lead-privacy-url' },
+      productName: { step: 1, id: 'product-name' },
+      productPrice: { step: 1, id: 'price' },
+      brandName: { step: 1, id: 'brand-name' },
+      tagline: { step: 1, id: 'tagline' },
     }
-    const target = targets[key] ?? { step: 3, id: key }
+    const target = targets[key] ?? { step: 1, id: key }
+    setTransitionDirection(-1)
     setStep(target.step)
     setReview(false)
     setEditing(null)
@@ -327,8 +337,9 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
   }
 
   const updateStep = (nextStep: number) => {
+    setTransitionDirection(nextStep < step ? -1 : 1)
     setReview(false)
-    setStep(Math.max(0, Math.min(3, nextStep)))
+    setStep(Math.max(0, Math.min(1, nextStep)))
     setEditing(null)
   }
 
@@ -344,15 +355,13 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
       input?.focus()
       return
     }
-    if (step === 3) {
-      setReview(true)
-      return
-    }
-    setStep(step + 1)
+    if (step === 1) { setReview(true); return }
+    setTransitionDirection(1)
+    setStep(1)
   }
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-4 sm:px-6 lg:py-3">
+    <main className="mx-auto w-full max-w-2xl px-4 py-3 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/campaigns/new" className="inline-flex min-h-10 items-center gap-2 rounded-lg text-sm font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Exit setup</Link>
         <div className="flex items-center gap-3">
@@ -362,22 +371,21 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
       </div>
 
       <section className="mt-5 rounded-lg border border-black/12 bg-white p-4 shadow-sm sm:p-5 lg:mt-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-sm font-semibold text-[var(--ra-ink,#000000)]">{review ? 'Review your campaign' : `Step ${step + 1} of 5`}</p>
-            <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{review ? 'Check each detail before you publish.' : step === 0 ? 'About 2 minutes left' : step < 3 ? 'About 1 minute left' : 'Less than 1 minute left'}</p>
-          </div>
-          <div className="flex gap-1.5" aria-label={`${review ? 5 : step + 1} of 5 steps complete`}>
-            {campaignObjectives.map((goal, index) => <span key={goal.title} className={`h-1.5 w-8 rounded-full sm:w-12 ${index <= step ? 'bg-progress' : 'bg-border'}`} />)}
-          </div>
-        </div>
-        <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--ra-soft,rgba(0,0,0,0.03))]" aria-hidden="true">
-          <div className="h-full rounded-full bg-progress" style={{ width: `${review ? 100 : ((step + 1) / 5) * 100}%` }} />
-        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-sm font-semibold text-[var(--ra-ink,#000000)]">{review ? 'Step 3 &middot; Review' : `Step ${step + 1} &middot; ${step === 0 ? 'Objective & Budget' : 'Audience & Creative'}`}</p><p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{review ? 'Check your selections before launch.' : step === 0 ? 'Set the goal, daily budget, and schedule.' : 'Choose who sees your ad and shape the creative.'}</p></div>
+        <nav aria-label="Campaign setup steps" className="flex flex-wrap items-center gap-2 text-sm">{['Objective', 'Audience & Creative', 'Review'].map((label, index) => { const completed = index < (review ? 2 : step); const current = review ? index === 2 : index === step; return <span key={label} className="flex items-center gap-2">{index > 0 && <span aria-hidden="true" className="text-black/35">&rarr;</span>}<button type="button" onClick={() => { if (index < 2 && completed) { setTransitionDirection(index < step || review ? -1 : 1); setReview(false); setStep(index) } }} disabled={!completed && !current} aria-current={current ? 'step' : undefined} className={`rounded-lg px-2 py-1 ${current ? 'font-semibold text-[var(--ra-ink,#000000)]' : completed ? 'font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] underline underline-offset-4' : 'text-black/40'}`}>{index + 1}. {label}</button></span> })}</nav></div>
+        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[var(--ra-soft,rgba(0,0,0,0.03))]" aria-hidden="true"><div className="h-full rounded-full bg-progress transition-all duration-300" style={{ width: `${review ? 100 : step === 0 ? 33 : 66}%` }} /></div>
       </section>
 
+      <AnimatePresence mode="wait" initial={false}>
       {!review ? (
-        <section className={`mt-4 min-w-0 ${step === 1 ? 'grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)] lg:items-stretch' : step === 3 ? 'grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,0.9fr)] lg:items-start' : 'grid gap-5'}`}>
+        <motion.section
+          key={`setup-${step}`}
+          initial={reduceMotion ? false : { opacity: 0, x: transitionDirection * 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={reduceMotion ? undefined : { opacity: 0, x: transitionDirection * -24 }}
+          transition={{ duration: reduceMotion ? 0 : 0.3, ease: 'easeOut' }}
+          className="mx-auto mt-4 flex w-full max-w-2xl flex-col gap-5 transition-all duration-300 ease-out"
+        >
           <div className="min-w-0 rounded-lg border border-black/12 bg-white p-4 shadow-sm sm:p-5">
             {step === 0 && (
               <>
@@ -394,6 +402,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
                 </div>
               </>
             )}
+            {step === 0 && <label className="mt-5 block text-sm font-semibold text-[var(--ra-ink,#000000)]">Campaign name<input value={draft.campaignName} onChange={(event) => setField('campaignName', event.target.value)} placeholder="e.g. Summer launch" className="mt-2 h-11 w-full rounded-lg border border-black/12 px-3 font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]" /></label>}
             {step === 1 && (
               <>
                 <h1 className="text-2xl font-bold text-[var(--ra-ink,#000000)]">Where and who</h1>
@@ -436,7 +445,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
                 </div>
               </>
             )}
-            {step === 2 && (
+            {step === 0 && (
               <>
                 <h1 className="text-2xl font-bold text-[var(--ra-ink,#000000)]">{campaignObjectives.find((item) => item.title === draft.objective)?.budgetTitle ?? 'Choose your budget'}</h1>
                 <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Set a daily limit. You can change it whenever you like.</p>
@@ -474,24 +483,31 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
                 </details>
               </>
             )}
-            {step === 3 && <ObjectiveAdStep draft={draft} updateDraft={updateDraft} beginFieldEdit={beginFieldEdit} finishFieldEdit={finishFieldEdit} uploadImage={uploadImage} imageError={imageError} imageUploadButton={imageUploadButton} />}
+            {step === 1 && <div className="mt-6 border-t border-black/12 pt-6"><h2 className="mb-4 text-xl font-bold text-[var(--ra-ink,#000000)]">Ad creative</h2><ObjectiveAdStep draft={draft} updateDraft={updateDraft} beginFieldEdit={beginFieldEdit} finishFieldEdit={finishFieldEdit} uploadImage={uploadImage} imageError={imageError} imageUploadButton={imageUploadButton} /></div>}
             <div className="sticky bottom-0 z-10 mt-6 -mx-4 border-t border-black/12 bg-white px-4 pb-4 pt-4 sm:-mx-5 sm:px-5">
               <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <button type="button" onClick={() => updateStep(step - 1)} disabled={step === 0} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-black/12 px-4 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] disabled:opacity-40"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Back</button>
-                <button type="button" onClick={advanceStep} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-[var(--ra-on-ink)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">{step === 3 ? 'Review campaign' : 'Continue'}<ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+                <button type="button" onClick={() => updateStep(step - 1)} disabled={step === 0} className="inline-flex h-11 min-h-11 items-center justify-center gap-2 rounded-lg border border-black/12 px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] disabled:opacity-40"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Back</button>
+                <button type="button" onClick={advanceStep} className="inline-flex h-11 min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-[var(--ra-on-ink)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">{step === 1 ? 'Review campaign' : 'Continue'}<ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
               </div>
             </div>
           </div>
-          {step === 3 && <aside className="rounded-lg border border-black/12 bg-white p-4 shadow-sm sm:p-5 lg:overflow-hidden"><AdPreview draft={draft} /></aside>}
+          {step === 1 && <aside className="rounded-lg border border-black/12 bg-white p-4 shadow-sm sm:p-5"><AdPreview draft={draft} /></aside>}
           {step === 1 && (
             <aside className="min-w-0 rounded-lg border border-black/12 bg-white p-4 shadow-sm sm:p-5">
               <h2 className="mb-4 text-base font-semibold text-[var(--ra-ink,#000000)]">Locations and map</h2>
               <MapPicker locations={draft.locations} onChange={(locations: CampaignTargetLocation[]) => setField('locations', locations)} />
             </aside>
           )}
-        </section>
+        </motion.section>
       ) : (
-        <section className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(280px,0.7fr)] lg:min-h-0">
+        <motion.section
+          key="review"
+          initial={reduceMotion ? false : { opacity: 0, x: transitionDirection * 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={reduceMotion ? undefined : { opacity: 0, x: transitionDirection * -24 }}
+          transition={{ duration: reduceMotion ? 0 : 0.3, ease: 'easeOut' }}
+          className="mx-auto mt-5 flex w-full max-w-2xl flex-col gap-5 transition-all duration-300 ease-out"
+        >
           <div className="rounded-lg border border-black/12 bg-white p-4 shadow-sm sm:p-5 lg:overflow-y-auto">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -501,6 +517,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
               <p className="rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] px-3 py-2 text-sm font-semibold text-[var(--ra-ink,#000000)]">₹{draft.dailyBudget.toLocaleString('en-IN')} per day</p>
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-lg border border-black/12 p-3"><p className="text-sm font-medium text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Campaign name</p><p className="mt-1 text-sm font-medium text-[var(--ra-ink,#000000)]">{draft.campaignName || 'Untitled campaign'}</p></div>
               {(['objective', 'location', 'age', 'gender', 'interests', 'budget', 'duration', 'headline', 'text', 'cta', 'url'] as ReviewField[]).map((field) => (
                 <div key={field} className="min-w-0 rounded-lg border border-black/12 p-3">
                   <p className="text-sm font-medium capitalize text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{field === 'cta' ? 'Button text' : field === 'url' ? 'Website link' : field === 'text' ? 'Ad text' : field}</p>
@@ -549,15 +566,16 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
             </ul>
             {!canPublish && <p role="alert" className="mt-3 text-sm text-black/60">Complete each required item above before publishing. Use Fix to jump to the field; the image reminder is optional.</p>}
             <div className="mt-5 flex flex-col-reverse gap-3 border-t border-black/12 pt-4 sm:flex-row sm:justify-between">
-              <button type="button" onClick={() => { setReview(false); setStep(3) }} className="min-h-11 rounded-lg border border-black/12 px-4 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Back to ad</button>
+              <button type="button" onClick={() => { setTransitionDirection(-1); setReview(false); setStep(1) }} className="h-11 min-h-11 rounded-lg border border-black/12 px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Back to ad</button>
               <div className="flex flex-col gap-2 sm:flex-row">
-                <button type="button" onClick={saveDraftNow} className="min-h-11 rounded-lg border border-black/12 px-4 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Save draft</button>
-                <button type="button" onClick={() => setConfirming(true)} disabled={!canPublish} className="min-h-11 rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-[var(--ra-on-ink)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] disabled:cursor-not-allowed disabled:bg-black/20 disabled:text-black/45">Publish campaign</button>
+                <button type="button" onClick={saveDraftNow} className="h-11 min-h-11 rounded-lg border border-black/12 px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Save draft</button>
+                <button type="button" onClick={() => setConfirming(true)} disabled={!canPublish} className="h-11 min-h-11 rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-[var(--ra-on-ink)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] disabled:cursor-not-allowed disabled:bg-black/20 disabled:text-black/45">Launch campaign</button>
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
       )}
+      </AnimatePresence>
 
       {confirming && (
         <div className="fixed inset-0 z-[120] flex items-end justify-center bg-foreground/50 p-0 sm:items-center sm:p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setConfirming(false) }}>
@@ -565,7 +583,7 @@ export function CampaignWizard({ templateId = '', startReview = false }: { templ
             <h2 id="confirm-title" className="text-xl font-bold text-[var(--ra-ink,#000000)]">Publish this campaign?</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">This will submit your campaign for review. No ad will be delivered and no payment will be taken.</p>
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <button autoFocus type="button" onClick={() => setConfirming(false)} className="min-h-11 rounded-lg border border-black/12 px-4 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Keep editing</button>
+              <button autoFocus type="button" onClick={() => setConfirming(false)} className="h-11 min-h-11 rounded-lg border border-black/12 px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Keep editing</button>
               <button type="button" onClick={() => { setConfirming(false); setPublished(true) }} className="min-h-11 rounded-lg bg-[var(--ra-cta,#000000)] px-4 text-sm font-semibold text-[var(--ra-on-ink)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Confirm publish</button>
             </div>
           </section>

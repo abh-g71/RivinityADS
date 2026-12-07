@@ -28,7 +28,7 @@ const steps = [
 
 export function ProcessTimeline() {
   return (
-    <section id="how-it-works" aria-labelledby="process-timeline-title" className="w-full bg-white">
+    <section id="how-it-works" aria-labelledby="process-timeline-title" className="flex min-h-[calc(100svh-5rem)] w-full flex-col justify-center bg-white py-12 lg:py-16">
       <PinnedStage steps={steps.length}>
         {({ progress, activeIndex }) => (
           <div className="flex h-full min-h-0 flex-col py-2">
@@ -94,7 +94,7 @@ export function ProcessTimeline() {
             <div className="mt-3 flex shrink-0 items-center justify-between gap-4">
               <Link
                 href="/campaigns/new"
-                className="inline-flex min-h-12 items-center rounded-full bg-black px-6 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+                className="inline-flex min-h-11 items-center rounded-lg bg-black px-5 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
               >
                 Start your first campaign →
               </Link>
