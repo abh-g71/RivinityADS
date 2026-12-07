@@ -188,9 +188,6 @@ export function ConsoleShowcase() {
 function ShowcaseHeader() {
   return (
     <header className="relative z-10 mx-auto mb-10 w-full max-w-7xl shrink-0">
-      <p className="landing-eyebrow text-white/60">
-        {consoleShowcaseContent.eyebrow}
-      </p>
       <h2
         id="console-showcase-title"
         className="line-clamp-2 max-w-[20ch] text-white"

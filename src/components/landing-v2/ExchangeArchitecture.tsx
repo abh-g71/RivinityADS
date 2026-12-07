@@ -60,12 +60,10 @@ function Badge({ decision, pendingLabel }: { decision: Decision; pendingLabel: s
 }
 
 function SidePanel({
-  eyebrow,
   title,
   steps,
   children,
 }: {
-  eyebrow: string
   title: string
   steps: ReadonlyArray<{ title: string; body: string }>
   children: ReactNode
@@ -74,7 +72,6 @@ function SidePanel({
     <div className="min-w-0">
       {children}
       <div className="my-3 border-t border-white/25 [@media(max-height:699px)]:my-1.5" />
-      <p className="landing-eyebrow text-white/60">{eyebrow}</p>
       <h4 className="mt-0 text-base font-semibold text-white">{title}</h4>
       <ol className="mt-2 space-y-1.5 [@media(max-height:699px)]:mt-1 [@media(max-height:699px)]:space-y-1">
         {steps.map((step) => (
@@ -321,9 +318,6 @@ export function ExchangeArchitecture() {
           <h2 id="exchange-title" className="text-white">
             Organised like an exchange, not a black box.
           </h2>
-          <p className="landing-subcopy text-white/60">
-            Advertisers publish ads. Publishers list their sites. Rivinity reviews both sides and moves the money.
-          </p>
         </header>
 
         <div className="relative mt-10 hidden lg:block [@media(max-height:699px)]:mt-6" aria-hidden="true">
@@ -340,9 +334,9 @@ export function ExchangeArchitecture() {
           </div>
         </div>
 
-        <div className="mt-4 grid min-h-0 grid-cols-1 gap-7 lg:mt-2 lg:flex-1 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-[18px] [@media(max-height:699px)]:gap-4">
+        <div className="mt-10 grid min-h-0 grid-cols-1 gap-7 lg:mt-2 lg:flex-1 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-[18px] [@media(max-height:699px)]:gap-4">
           <aside className="order-2 min-w-0 lg:order-1 lg:self-center">
-            <SidePanel eyebrow="Advertisers" title="Publish your ads" steps={ADVERTISER_STEPS}>
+            <SidePanel title="Publish your ads" steps={ADVERTISER_STEPS}>
               <p className="text-sm font-semibold text-white">Your campaign</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="text-base font-semibold text-white">Spring promo</span>
@@ -364,7 +358,6 @@ export function ExchangeArchitecture() {
               <div className="rounded-lg bg-white p-3 text-black [@media(max-height:699px)]:p-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="landing-eyebrow text-black/60">Rivinity · admin</p>
                     <div className="flex flex-wrap items-baseline gap-x-2">
                       <h3 className="text-lg font-semibold leading-5 text-black">Admin review</h3>
                       <p className="text-xs text-black/55">Review desk</p>
@@ -453,7 +446,7 @@ export function ExchangeArchitecture() {
           </div>
 
           <aside className="order-3 min-w-0 lg:order-3 lg:self-center">
-            <SidePanel eyebrow="Publishers" title="Earn from your sites" steps={PUBLISHER_STEPS}>
+            <SidePanel title="Earn from your sites" steps={PUBLISHER_STEPS}>
               <p className="text-sm font-semibold text-white">Your website</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="truncate text-base font-semibold text-white">fieldnotes.example</span>

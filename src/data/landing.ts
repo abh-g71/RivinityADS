@@ -28,8 +28,6 @@ export const heroContent = {
 } as const
 
 export const metricsStripContent = {
-  statement:
-    'Plan campaigns across global markets, target cities and regions, and track delivery alongside publisher earnings.',
   metrics: [
     { value: '190+', label: 'Countries & regions' }, // TODO: verify
     { value: '<38ms', label: 'Global edge latency' }, // TODO: verify
@@ -39,11 +37,8 @@ export const metricsStripContent = {
 } as const
 
 export const exchangeArchitectureContent = {
-  eyebrow: 'EXCHANGE ARCHITECTURE',
   headingStart: 'Organised like an exchange, ',
   headingHighlight: 'not a black box.',
-  description:
-    'Every rupee flows transparently from your advertiser wallet through active regional campaigns into verified publisher placements.',
   walletTitle: 'Advertiser Wallet',
   activeBudgetLabel: 'Active budget',
   activeBudget: '₹1,50,000', // TODO: verify displayed budget.
@@ -77,7 +72,6 @@ export const exchangeArchitectureContent = {
 } as const
 
 export const consoleShowcaseContent = {
-  eyebrow: 'Advertiser, publisher, and admin tools',
   title: 'Campaign setup, review, and delivery in one place.',
   accordionLabel: 'Platform workflow details',
   workflow: [

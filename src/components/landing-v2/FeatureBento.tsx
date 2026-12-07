@@ -171,9 +171,6 @@ function CampaignCard({
       {...cardMotion(card, 0)}
       className="flex flex-col rounded-3xl border border-black/8 bg-white p-4 shadow-[0_12px_35px_rgba(0,0,0,0.08)]"
     >
-      <p className="landing-eyebrow text-black/60">
-        Global Campaigns
-      </p>
       <div role="group" aria-label="Choose a campaign region" className="flex flex-wrap gap-1.5">
         {regions.map((item, index) => (
           <button
@@ -245,9 +242,6 @@ function WorkspaceCard() {
         />
       </svg>
 
-      <p className="relative landing-eyebrow text-white/60">
-        Advertiser workspace
-      </p>
       <h2 ref={headingReveal} className="relative max-w-[20ch]">
         {HEADLINE_WORDS.map((word) => (
           <span
@@ -296,9 +290,6 @@ function EstimatorCard({ cpm }: { cpm: number }) {
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-      <p className="landing-eyebrow text-black/60">
-            Campaign estimator
-          </p>
           <h2 id="estimator-title" className="max-w-[20ch]">
             Budget &amp; Yield Estimator
           </h2>
@@ -407,9 +398,6 @@ function PublisherStudioCard() {
       {...cardMotion(card, 3)}
       className="flex flex-1 flex-col rounded-3xl border border-black/12 bg-white p-4"
     >
-      <p className="landing-eyebrow text-black/60">
-        Publisher Script Studio
-      </p>
       <motion.div
         variants={rise}
         className="rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
@@ -458,9 +446,6 @@ function PreFlightCard() {
       {...cardMotion(card, 4)}
       className="flex flex-1 flex-col rounded-3xl border border-black/12 bg-white p-4"
     >
-      <p className="landing-eyebrow text-black/60">
-        Pre-Flight Ad Tester
-      </p>
       <div className="rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
         <div className="flex items-center gap-2.5">
           <span className="grid size-8 place-items-center rounded-lg bg-[var(--ra-green)] text-white">

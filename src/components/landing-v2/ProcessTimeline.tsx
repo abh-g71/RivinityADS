@@ -32,7 +32,7 @@ export function ProcessTimeline() {
       <PinnedStage steps={steps.length}>
         {({ progress, activeIndex }) => (
           <div className="flex h-full min-h-0 flex-col py-2">
-            <h2 id="process-timeline-title" className="mb-4 max-w-[20ch] text-[var(--ra-ink)] lg:mb-10">
+            <h2 id="process-timeline-title" className="mb-10 max-w-[20ch] text-[var(--ra-ink)]">
               From ad submission to live delivery in 4 steps.
             </h2>
 

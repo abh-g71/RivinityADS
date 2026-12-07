@@ -284,14 +284,6 @@ body {
   line-height: 1.5;
 }
 
-.landing-eyebrow {
-  margin-bottom: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .landing-subcopy {
   max-width: 60ch;
   margin-top: 16px;
