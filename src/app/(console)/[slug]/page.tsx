@@ -2,10 +2,8 @@ import { notFound } from 'next/navigation'
 import { Card } from '@/components/ui/Card'
 
 const placeholderSlugs = new Set([
-  'domains',
   'email-marketing',
   'notifications',
-  'system-health',
 ])
 
 export default async function PlaceholderPage({ params }: { params: Promise<{ slug: string }> }) {

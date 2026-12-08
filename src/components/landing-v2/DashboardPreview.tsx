@@ -150,6 +150,14 @@ export function DashboardPreview() {
     { label: 'Clicks', value: 2380, format: (value: number) => numberFormat.format(value), trend: '+9.4%' },
     { label: 'eCPM', value: 7923, format: (value: number) => `₹${(value / 100).toFixed(2)}`, trend: '-1.3%' },
   ]
+  const chartTotal = metric === 'Earnings'
+    ? stats[0].value
+    : metric === 'Impressions'
+      ? stats[1].value
+      : stats[2].value
+  const formatChartTotal = (value: number) => metric === 'Earnings'
+    ? `₹${currencyFormat.format(value)}`
+    : numberFormat.format(value)
 
   function selectMetric(next: Metric) {
     setMetric(next)
@@ -165,6 +173,7 @@ export function DashboardPreview() {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <header className="mb-10 flex items-end justify-between gap-3">
           <h2>Your campaigns, at a glance</h2>
+          <span className="shrink-0 text-xs font-medium text-black/55">Example data</span>
         </header>
 
         <div className="overflow-hidden rounded-2xl border border-black/10 bg-white lg:flex lg:h-[min(60svh,calc(100svh_-_252px),540px)]">
@@ -269,10 +278,10 @@ export function DashboardPreview() {
                 <p className="mt-3 text-base font-semibold tabular-nums sm:text-lg">
                   <CountValue
                     key={`chart-value-${replay}`}
-                    target={7868}
+                    target={chartTotal}
                     active={chartActive}
                     reducedMotion={reducedMotion}
-                    format={(value) => `₹${currencyFormat.format(value)}`}
+                    format={formatChartTotal}
                   />{' '}
                   <span className="text-xs font-normal text-black/55 sm:text-sm">in the last 30 days</span>
                 </p>

@@ -8,7 +8,7 @@ import { Check, ChevronRight } from 'lucide-react'
 const STEP_MS = 3400
 
 const STEPS = [
-  { label: 'Fund', caption: 'Fund instantly by UPI, card or wallet.' },
+  { label: 'Fund', caption: 'Fund by UPI, card or wallet.' },
   { label: 'Target', caption: 'Pick the city or region you want to reach.' },
   { label: 'Pay publishers', caption: 'Your ad runs on publisher sites, and they are paid directly.' },
 ] as const
@@ -250,6 +250,7 @@ export function HeroComposer() {
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold text-[var(--ra-ink)]">From wallet to publisher</h2>
+        <span className="shrink-0 text-xs font-medium text-[var(--ra-ink-secondary)]">Example data</span>
       </div>
 
       <div className="mt-3 grid grid-cols-3 gap-2 @md:grid-cols-[1fr_auto_1fr_auto_1fr] @md:gap-0">

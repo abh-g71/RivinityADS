@@ -12,7 +12,7 @@ const questions = [
   {
     question: 'How long does creative approval take?',
     answer:
-      'Creative reviews are targeted for approval in under 15 minutes. Actual review times may vary.', // TODO: verify approval-time target.
+      'Every creative is reviewed before it goes live.',
   },
   {
     question: 'How do publishers add the ad tag?',

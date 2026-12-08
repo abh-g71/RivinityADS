@@ -14,10 +14,13 @@ import {
   DropdownMenuTrigger,
 } from '@/components/primitives/dropdown-menu'
 import { useToast } from '@/components/shared/Toast'
+import { useLocalStorageJson } from '@/components/shared/useLocalStorageJson'
 import {
   mockAdvertiserBalance,
   mockConsoleNotifications,
   mockConsoleUser,
+  isConsoleNotificationList,
+  mockSettingsStorageKeys,
   type ConsoleNotification,
 } from '@/data/console'
 import { getNavGroups, type ConsoleRole } from '@/data/navigation'
@@ -35,7 +38,11 @@ const currency = new Intl.NumberFormat('en-IN', {
 })
 
 export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
-  const [notifications, setNotifications] = useState(mockConsoleNotifications)
+  const { value: notifications, setValue: saveNotifications } = useLocalStorageJson(
+    mockSettingsStorageKeys.notificationItems,
+    mockConsoleNotifications,
+    isConsoleNotificationList,
+  )
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const searchRef = useRef<HTMLDivElement>(null)
@@ -69,14 +76,23 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
 
   function markAllAsRead() {
     if (!unreadCount) return
-    setNotifications((current) => current.map((notification) => ({ ...notification, read: true })))
-    toast({ title: 'Notifications marked as read', description: 'All notifications are now read.', variant: 'success' })
+    try {
+      saveNotifications(notifications.map((notification) => ({ ...notification, read: true })))
+      toast({ title: 'Notifications marked as read', description: 'All notifications are now read.', variant: 'success' })
+    } catch {
+      toast({ title: 'Could not save notifications', description: 'Browser storage is unavailable.', variant: 'error' })
+    }
   }
 
   function markNotificationAsRead(notification: ConsoleNotification) {
-    setNotifications((current) => current.map((item) =>
-      item.id === notification.id ? { ...item, read: true } : item,
-    ))
+    if (notification.read) return
+    try {
+      saveNotifications(notifications.map((item) =>
+        item.id === notification.id ? { ...item, read: true } : item,
+      ))
+    } catch {
+      toast({ title: 'Could not save notifications', description: 'Browser storage is unavailable.', variant: 'error' })
+    }
   }
 
   return (

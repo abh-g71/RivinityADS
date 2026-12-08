@@ -22,7 +22,7 @@ export function HeroContent() {
           </span>
         </h1>
         <p className="landing-subcopy text-black/60">
-          Target audiences by city or region worldwide. Fund instantly by card, UPI, or wallet, and pay publishers directly.
+          Target audiences by city or region worldwide. Fund by card, UPI, or wallet, and pay publishers directly.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <Link

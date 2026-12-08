@@ -57,7 +57,7 @@ export function NewCampaignStart() {
             <button key={template.id} type="button" onClick={() => startTemplate(template.id)} className="min-h-28 rounded-lg border border-black/12 bg-white p-4 text-left transition hover:border-black/12  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
               <span className="block font-semibold text-[var(--ra-ink,#000000)]">{template.name}</span>
               <span className="mt-1 block text-sm leading-5 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{template.description}</span>
-              <span className="mt-3 block text-sm font-medium text-[var(--ra-ink,#000000)]">Use template â†’</span>
+              <span className="mt-3 block text-sm font-medium text-[var(--ra-ink,#000000)]">Use template →</span>
             </button>
           ))}
         </div>

@@ -33,10 +33,8 @@ export const advertiserNavGroups: NavGroup[] = [
   {
     title: 'Account',
     items: [
-      { id: 'domains', label: 'Domains', href: '/domains' },
       { id: 'email-marketing', label: 'Email Marketing', href: '/email-marketing' },
       { id: 'notifications', label: 'Notifications', href: '/notifications' },
-      { id: 'system-health', label: 'System Health', href: '/system-health' },
       { id: 'settings', label: 'Settings', href: '/settings' },
       { id: 'support', label: 'Support', href: '/support' },
     ],

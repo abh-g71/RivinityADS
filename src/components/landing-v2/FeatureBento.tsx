@@ -173,6 +173,7 @@ function CampaignCard({
       className="relative flex flex-col overflow-hidden rounded-3xl border border-black/8 bg-[#FAF9F6] p-4 shadow-[0_12px_35px_rgba(0,0,0,0.08)]"
     >
       <InkAdvertiserSketch className="pointer-events-none absolute bottom-1 right-2 h-14 w-16 opacity-80" />
+      <span className="mb-2 self-end text-xs font-medium text-[var(--ra-ink-secondary)]">Example data</span>
       <div role="group" aria-label="Choose a campaign region" className="flex flex-wrap gap-1.5">
         {regions.map((item, index) => (
           <button
@@ -296,6 +297,7 @@ function EstimatorCard({ cpm }: { cpm: number }) {
           <h2 id="estimator-title" className="max-w-[20ch]">
             Budget &amp; Yield Estimator
           </h2>
+          <span className="mt-1 block text-xs font-medium text-[var(--ra-ink-secondary)]">Example data</span>
         </div>
         <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-black/8 text-[var(--ra-green)]">
           <MousePointer2 size={17} aria-hidden="true" />
