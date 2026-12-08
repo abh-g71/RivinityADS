@@ -5,6 +5,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ArrowDownRight, ArrowUpRight, Check, X } from 'lucide-react'
 import { mockAdminActivity, mockAdminSupportTickets, mockAdminUsers } from '@/data/admin'
+import { PageHeader } from '@/components/shared/PageHeader'
 
 const R = '\u20B9'
 const inr = (n: number) => `${R}${Math.round(n).toLocaleString('en-IN')}`
@@ -197,13 +198,12 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Admin / Dashboard</p>
-          <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Dashboard</h1>
-        </div>
-        <Tabs label="Date range" items={[7, 30] as (7 | 30)[]} value={range} onChange={setRange} />
-      </div>
+      <PageHeader
+        breadcrumbs={[{ label: 'Admin', href: '/admin' }, { label: 'Dashboard' }]}
+        title="Dashboard"
+        description=""
+        action={<Tabs label="Date range" items={[7, 30] as (7 | 30)[]} value={range} onChange={setRange} />}
+      />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((k, i) => (

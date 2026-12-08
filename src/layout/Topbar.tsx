@@ -80,7 +80,7 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
   }
 
   return (
-    <header className={`sticky top-0 z-20 flex flex-wrap items-center gap-x-6 gap-y-3 ${role === 'admin' ? 'min-h-12 border-b border-black/12 bg-white px-3 py-1 sm:px-4 md:h-12 md:flex-nowrap md:py-0' : 'min-h-[68px] border-b border-slate-200 bg-white/95 px-6 py-3.5 md:h-[68px] md:flex-nowrap'}`}>
+    <header className="sticky top-0 z-20 flex min-h-[68px] flex-wrap items-center gap-x-6 gap-y-3 border-b border-slate-200 bg-white/95 px-6 py-3.5 md:h-[68px] md:flex-nowrap">
       <Button
         variant="ghost"
         className="h-9 w-9 shrink-0 px-0"
@@ -89,7 +89,7 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
       >
         <Menu className="h-5 w-5" aria-hidden="true" />
       </Button>
-      <p className={`min-w-fit max-w-[220px] truncate ${role === 'admin' ? 'flex-1 text-sm font-semibold text-foreground md:hidden xl:block xl:flex-none' : 'text-lg font-semibold tracking-tight text-slate-900'}`}>
+      <p className="min-w-fit max-w-[220px] truncate text-lg font-semibold tracking-tight text-slate-900">
         {role === 'publisher' ? 'Publisher Console' : role === 'admin' ? 'Admin Console' : 'Advertiser Console'}
       </p>
 

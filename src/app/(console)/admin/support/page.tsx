@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { Paperclip, X } from 'lucide-react'
+import { PageHeader } from '@/components/shared/PageHeader'
 
 type Status = 'Open' | 'In progress' | 'Resolved'
 type Event = { who: 'You' | 'Support'; text: string; when: string }
@@ -92,11 +93,11 @@ export default function SupportPage() {
 
   return (
     <div className="space-y-4">
-      <div>
-        <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Support</p>
-        <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Support</h1>
-        <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Tell us what is wrong. No support team is connected.</p>
-      </div>
+      <PageHeader
+        breadcrumbs={[{ label: 'Admin', href: '/admin' }, { label: 'Support' }]}
+        title="Support"
+        description="Tell us what is wrong. No support team is connected."
+      />
 
       <div className="grid grid-cols-12 items-start gap-4">
         <form onSubmit={submit} noValidate className="col-span-12 space-y-3 rounded-lg border border-black/12 bg-white p-4 xl:col-span-5" aria-label="New ticket">

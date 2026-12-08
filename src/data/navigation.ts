@@ -98,7 +98,6 @@ export const adminNavGroups: NavGroup[] = [
     items: [
       { id: 'admin-support', label: 'Support Tickets', href: '/admin/support' },
       { id: 'admin-billing', label: 'Billing', href: '/admin/billing' },
-      { id: 'reports', label: 'Reports', href: '/reports' },
       { id: 'admin-settings', label: 'Platform Settings', href: '/admin/settings' },
     ],
   },
