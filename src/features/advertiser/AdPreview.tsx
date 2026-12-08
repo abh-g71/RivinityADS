@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
+import { SegmentedControl } from '@/components/shared/SegmentedControl'
 import type { CampaignDraft } from '@/types/campaign'
 
 type Placement = 'feed' | 'story' | 'banner'
@@ -22,12 +23,8 @@ export function AdPreview({ draft }: { draft: CampaignDraft }) {
       <h3 id="preview-title" className="font-semibold text-[var(--ra-ink,#000000)]">Live preview</h3>
       <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Preview of your campaign.</p>
     </div>
-    {isLead && <div className="flex gap-2" role="tablist" aria-label="Preview type">
-      {(['Ad', 'Form'] as const).map((value) => <button key={value} role="tab" aria-selected={tab === value} type="button" onClick={() => setTab(value)} className={`rounded-lg border px-3 py-2 text-sm font-medium ${tab === value ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-cta,#000000)] text-[var(--ra-on-ink)]' : 'border-black/12 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]'}`}>{value}</button>)}
-    </div>}
-    {(!isAwareness || tab === 'Ad') && <div className="flex gap-2" role="group" aria-label="Preview placement">
-      {(['feed', 'story', 'banner'] as const).map((value) => <button key={value} type="button" onClick={() => setPlacement(value)} aria-pressed={placement === value} className={`rounded-lg border px-3 py-2 text-sm capitalize ${placement === value ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-cta,#000000)] text-[var(--ra-on-ink)]' : 'border-black/12 text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]'}`}>{value}</button>)}
-    </div>}
+    {isLead && <SegmentedControl label="Preview type" items={(['Ad', 'Form'] as const).map((value) => ({ value, label: value }))} value={tab} onChange={setTab} />}
+    {(!isAwareness || tab === 'Ad') && <SegmentedControl label="Preview placement" items={(['feed', 'story', 'banner'] as const).map((value) => ({ value, label: value }))} value={placement} onChange={setPlacement} />}
     {isLead && tab === 'Form' && form ? <div className="mx-auto w-full max-w-[300px] rounded-[2rem] border-[6px] border-black/12 bg-white p-4 shadow-sm">
       <p className="text-sm font-semibold uppercase tracking-wide text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{form.name || 'Lead form'}</p>
       <h4 className="mt-3 text-lg font-semibold text-[var(--ra-ink,#000000)]">{draft.headline || 'Your headline'}</h4>

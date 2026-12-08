@@ -507,6 +507,56 @@ select {
   background: rgba(0, 0, 0, 0.2);
 }
 
+.console-page {
+  background: #F6F7F6;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.console-page :is(button, a)[class~="h-11"] {
+  height: 40px;
+}
+
+.console-page :is(button, a)[class~="min-h-11"] {
+  min-height: 40px;
+}
+
+.console-page :where(section, article, div)[class*="rounded"][class*="border"][class*="bg-white"] {
+  border-color: rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.035);
+}
+
+.console-page table thead {
+  background-color: #FFFFFF;
+}
+
+.console-page table tbody tr {
+  border-color: rgba(15, 23, 42, 0.06);
+  transition: background-color 140ms ease;
+}
+
+.console-page table tbody tr:hover {
+  background-color: #F6F7F6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console-page *,
+  .console-page *::before,
+  .console-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @keyframes campaign-step-in {
   from {
     opacity: 0;

@@ -20,7 +20,7 @@ import {
 } from '@/components/primitives/dropdown-menu'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/primitives/sheet'
 import { Switch } from '@/components/primitives/switch'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/primitives/tabs'
+import { Tabs, TabsContent } from '@/components/primitives/tabs'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -29,6 +29,7 @@ import { InkEmptyStateSketch } from '@/components/EditorialInkArt'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { useToast } from '@/components/shared/Toast'
 import { Select } from '@/components/ui/Select'
+import { SegmentedControl } from '@/components/shared/SegmentedControl'
 import {
   advertiserAdUnits,
   advertiserCountries,
@@ -556,7 +557,7 @@ export default function CampaignsPage() {
   }
 
   return (
-    <div className="mx-auto -my-3 flex h-[calc(100svh-68px)] min-h-0 w-full max-w-7xl flex-col gap-3 overflow-hidden py-2 lg:-my-4">
+    <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col gap-4 py-3">
       <PageHeader
         breadcrumbs={[]}
         title="All campaigns"
@@ -576,19 +577,7 @@ export default function CampaignsPage() {
               className="h-9 w-full rounded-lg border border-black/12 bg-white pl-9 pr-3 text-sm text-[var(--ra-ink,#000000)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]"
             />
           </label>
-          <div className="w-full sm:w-48">
-            <Select
-              label="Date range"
-              value={dateRange}
-              onChange={(event) => setDateRange(event.target.value)}
-              options={[
-                { value: 'all', label: 'All dates' },
-                { value: '7-days', label: 'Last 7 days' },
-                { value: '30-days', label: 'Last 30 days' },
-                { value: 'month', label: 'This month' },
-              ]}
-            />
-          </div>
+          <SegmentedControl label="Date range" items={[{ value: 'all', label: 'All dates' }, { value: '7-days', label: '7 days' }, { value: '30-days', label: '30 days' }, { value: 'month', label: 'This month' }]} value={dateRange} onChange={setDateRange} />
           <DropdownMenu>
             <DropdownMenuTrigger className="inline-flex h-11 items-center gap-2 rounded-lg border border-black/12 bg-white px-3 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
               Columns
@@ -611,13 +600,7 @@ export default function CampaignsPage() {
             {moreFiltersOpen ? 'Hide filters' : 'More filters'}
           </Button>
           <Button type="button" variant="outline" onClick={exportCsv}>Export CSV</Button>
-          {tab === 'campaigns' && <div role="group" aria-label="Campaign view" className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-black/12 bg-white p-0.5">
-            {(['table', 'board'] as ManagerView[]).map((view) => (
-              <button key={view} type="button" aria-pressed={managerView === view} onClick={() => setManagerView(view)} className={`h-11 rounded-lg px-5 text-sm font-semibold capitalize transition-colors ${managerView === view ? 'bg-[#000000] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:bg-black/8'}`}>
-                {view === 'table' ? 'Table' : 'Board'}
-              </button>
-            ))}
-          </div>}
+          {tab === 'campaigns' && <SegmentedControl label="Campaign view" items={[{ value: 'table' as ManagerView, label: 'Table' }, { value: 'board' as ManagerView, label: 'Board' }]} value={managerView} onChange={setManagerView} />}
         </div>
 
         {selectedIds.length > 0 && (
@@ -681,26 +664,22 @@ export default function CampaignsPage() {
       )}
 
       <Tabs value={tab} onValueChange={changeTab} className="flex min-h-0 flex-1 flex-col">
-        <TabsList aria-label="Campaign hierarchy" className="w-full shrink-0 justify-start gap-1 overflow-x-auto rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
-          <TabsTrigger value="campaigns" className="h-11 rounded-lg px-5 text-sm font-semibold text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] data-[state=active]:bg-[#000000] data-[state=active]:text-white">Campaigns</TabsTrigger>
-          <TabsTrigger value="ad-sets" className="h-11 rounded-lg px-5 text-sm font-semibold text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] data-[state=active]:bg-[#000000] data-[state=active]:text-white">Ad Sets</TabsTrigger>
-          <TabsTrigger value="ads" className="h-11 rounded-lg px-5 text-sm font-semibold text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] data-[state=active]:bg-[#000000] data-[state=active]:text-white">Ads</TabsTrigger>
-        </TabsList>
+        <SegmentedControl label="Campaign hierarchy" items={[{ value: 'campaigns' as ManagerTab, label: 'Campaigns' }, { value: 'ad-sets' as ManagerTab, label: 'Ad Sets' }, { value: 'ads' as ManagerTab, label: 'Ads' }]} value={tab} onChange={changeTab} />
         {(['campaigns', 'ad-sets', 'ads'] as ManagerTab[]).map((currentTab) => (
-          <TabsContent key={currentTab} value={currentTab} className="flex min-h-0 flex-1 flex-col overflow-hidden">
+          <TabsContent key={currentTab} value={currentTab} className="flex flex-col">
             {tab === currentTab && filteredRows.length > 0 && currentTab === 'campaigns' && managerView === 'board' ? (
-              <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-hidden md:grid-cols-2 xl:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
                 {lifecycleColumns.map((column) => {
                   const columnItems = filteredRows.filter((item) => statusFor(item) === column.status)
                   return (
-                    <section key={column.status} aria-label={`${column.title} campaigns`} className="flex min-h-0 min-w-0 flex-col overflow-hidden">
+                    <section key={column.status} aria-label={`${column.title} campaigns`} className="flex min-w-0 flex-col">
                       <header className="flex h-11 shrink-0 items-center justify-between rounded-t-xl border border-black/12 bg-white px-4">
                         <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--ra-ink,#000000)]"><span className={`size-2 rounded-full ${column.dotClass}`} />{column.title}</h2>
                         <span className="rounded-full border border-black/12 px-2 py-0.5 font-mono text-sm tabular-nums text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{columnItems.length}</span>
                       </header>
-                      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-b-xl border-x border-b border-black/12 bg-white0 p-2">
+                      <div className="flex flex-col gap-2 rounded-b-xl border-x border-b border-black/12 bg-white p-2">
                         {columnItems.map((item) => (
-                          <article key={item.id} onClick={() => openInspector(item)} className="cursor-pointer rounded-xl border border-black/12 bg-white p-3 transition-colors hover:border-black/20">
+                          <article key={item.id} onClick={() => openInspector(item)} className="cursor-pointer rounded-xl border border-black/12 bg-white p-3 transition-colors hover:border-black/20 hover:bg-[#F6F7F6] motion-reduce:transition-none">
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0"><h3 className="truncate text-sm font-semibold text-[var(--ra-ink,#000000)]"><button type="button" onClick={(event) => { event.stopPropagation(); openInspector(item) }} className="text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black">{item.name}</button></h3><p className="mt-1 font-mono text-sm tabular-nums text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{item.id}</p></div>
                               <Badge tone={statusTone(statusFor(item))}>{column.title}</Badge>
@@ -723,10 +702,10 @@ export default function CampaignsPage() {
               </div>
             ) : tab === currentTab && filteredRows.length > 0 ? (
               <>
-                <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
-                  <div className="min-h-0 flex-1 overflow-auto">
+                <Card className="w-full overflow-hidden p-0">
+                  <div className="overflow-x-auto no-scrollbar">
                     <table className="w-full min-w-[760px] text-left text-sm" aria-label={`${currentTab} manager`}>
-                      <thead className="sticky top-0 z-10 border-b border-black/12 bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-sm font-semibold uppercase tracking-wide text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
+                      <thead className="border-b border-black/[0.06] bg-white text-xs font-semibold uppercase tracking-wide text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
                         <tr>
                           <th scope="col" className="w-10 px-3 py-3">
                             <input
@@ -754,12 +733,12 @@ export default function CampaignsPage() {
                           <th scope="col" className="w-12 px-3 py-3"><span className="sr-only">Row actions</span></th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-border text-[var(--ra-ink,#000000)]">
+                      <tbody className="divide-y divide-black/[0.06] text-[var(--ra-ink,#000000)]">
                         {pageRows.map((item) => {
                           const delivery = deliveryFor(item, itemsById)
                           return (
-                            <tr key={item.id} onClick={() => openInspector(item)} onKeyDown={(event) => { if (event.key === 'Enter') openInspector(item) }} tabIndex={item.entity === 'campaign' ? 0 : undefined} className={`${item.entity === 'campaign' ? 'cursor-pointer' : ''} hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:bg-white`}>
-                              <td className="px-3 py-3" onClick={(event) => event.stopPropagation()}>
+                              <tr key={item.id} onClick={() => openInspector(item)} onKeyDown={(event) => { if (event.target === event.currentTarget && event.key === 'Enter') openInspector(item) }} tabIndex={0} className="cursor-pointer hover:bg-[#F6F7F6] focus-visible:outline-none focus-visible:bg-white">
+                              <td className="px-3 py-2.5" onClick={(event) => event.stopPropagation()}>
                                 <input
                                   type="checkbox"
                                   aria-label={`Select ${item.entity} ${item.name}`}
@@ -771,7 +750,7 @@ export default function CampaignsPage() {
                                   className="h-4 w-4 rounded border-black/12 text-[var(--ra-ink,#000000)] focus:ring-[var(--ra-ink,#000000)]"
                                 />
                               </td>
-                              <td className="px-3 py-3" onClick={(event) => event.stopPropagation()}>
+                              <td className="px-3 py-2.5" onClick={(event) => event.stopPropagation()}>
                                 <Switch
                                   checked={item.enabled}
                                   onCheckedChange={(checked) => toggleItem(item, checked)}
@@ -779,13 +758,13 @@ export default function CampaignsPage() {
                                 />
                               </td>
                               {activeColumns.map((column) => (
-                                <td key={column.key} className={`px-3 py-3 ${column.key === 'name' ? '' : 'whitespace-nowrap'}`}>
+                                <td key={column.key} className={`px-3 py-2.5 ${column.key === 'name' ? '' : 'whitespace-nowrap'}`}>
                                   {column.key === 'delivery' && delivery === 'Paused by campaign'
                                     ? <span aria-label="Paused by campaign">{renderCell(item, column.key)}</span>
                                     : renderCell(item, column.key)}
                                 </td>
                               ))}
-                              <td className="px-3 py-3" onClick={(event) => event.stopPropagation()}>
+                              <td className="px-3 py-2.5" onClick={(event) => event.stopPropagation()}>
                                 <DropdownMenu>
                                   <DropdownMenuTrigger
                                     className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]"

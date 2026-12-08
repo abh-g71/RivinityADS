@@ -5,17 +5,17 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:bg-black/20 disabled:text-black/45 aria-invalid:border-black aria-invalid:ring-black/20  [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:bg-black/10 disabled:text-black/45 aria-invalid:border-black aria-invalid:ring-black/20 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-black text-[var(--ra-on-ink)] hover:bg-black/85 active:bg-black/85",
         destructive:
-          "border border-black bg-white text-black hover:bg-black/8 focus-visible:ring-black/20",
+          "border border-black/12 bg-white text-black hover:bg-black/[0.03] focus-visible:ring-black/20",
         outline:
-          "border border-black bg-white text-black shadow-none hover:bg-black/8",
+          "border border-black/12 bg-white text-black shadow-none hover:bg-black/[0.03]",
         secondary:
-          "border border-black bg-white text-black hover:bg-black/8",
+          "border border-black/12 bg-white text-black hover:bg-black/[0.03]",
         ghost:
           "text-black hover:bg-black/8",
         link: "text-black underline underline-offset-4 hover:text-[var(--ra-green)]",

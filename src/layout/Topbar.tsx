@@ -27,6 +27,7 @@ import { getNavGroups, type ConsoleRole } from '@/data/navigation'
 
 type TopBarProps = {
   role: ConsoleRole
+  hasScrolled: boolean
   onMenuClick: () => void
   onLogout: () => void
 }
@@ -37,7 +38,7 @@ const currency = new Intl.NumberFormat('en-IN', {
   minimumFractionDigits: 2,
 })
 
-export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
+export function TopBar({ role, hasScrolled, onMenuClick, onLogout }: TopBarProps) {
   const { value: notifications, setValue: saveNotifications } = useLocalStorageJson(
     mockSettingsStorageKeys.notificationItems,
     mockConsoleNotifications,
@@ -96,7 +97,7 @@ export function TopBar({ role, onMenuClick, onLogout }: TopBarProps) {
   }
 
   return (
-    <header className="sticky top-0 z-20 flex min-h-[68px] flex-wrap items-center gap-x-6 gap-y-3 border-b border-slate-200 bg-white/95 px-6 py-3.5 md:h-[68px] md:flex-nowrap">
+    <header className={`sticky top-0 z-20 flex min-h-[68px] flex-wrap items-center gap-x-6 gap-y-3 bg-white px-6 py-3.5 transition-shadow duration-300 ease-out motion-reduce:transition-none md:h-[68px] md:flex-nowrap ${hasScrolled ? 'shadow-[0_4px_12px_rgba(0,0,0,0.06)]' : 'shadow-none'}`}>
       <Button
         variant="ghost"
         className="h-9 w-9 shrink-0 px-0"

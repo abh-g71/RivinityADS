@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { Paperclip, X } from 'lucide-react'
 import { PageHeader } from '@/components/shared/PageHeader'
+import { SegmentedControl } from '@/components/shared/SegmentedControl'
 
 type Status = 'Open' | 'In progress' | 'Resolved'
 type Event = { who: 'You' | 'Support'; text: string; when: string }
@@ -141,12 +142,7 @@ export default function SupportPage() {
           <section className="rounded-lg border border-black/12 bg-white" aria-label="My tickets">
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
               <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">My tickets</h2>
-              <div role="tablist" aria-label="Filter tickets" className="inline-flex rounded-md bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
-                {(['All', 'Open', 'In progress', 'Resolved'] as const).map((f) => (
-                  <button key={f} type="button" role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
-                    className={`rounded px-3 py-1.5 text-sm font-medium ${filter === f ? 'bg-[var(--ra-cta,#000000)] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>{f}</button>
-                ))}
-              </div>
+              <SegmentedControl label="Filter tickets" items={(['All', 'Open', 'In progress', 'Resolved'] as const).map((value) => ({ value, label: value }))} value={filter} onChange={setFilter} />
             </div>
             {shown.length === 0 ? (
               <p className="border-t border-black/12 p-4 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">No tickets here.</p>

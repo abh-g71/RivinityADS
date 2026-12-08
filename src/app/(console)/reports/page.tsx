@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react'
 import { InkEmptyStateSketch } from '@/components/EditorialInkArt'
+import { SegmentedControl } from '@/components/shared/SegmentedControl'
 
 /* ---------- Sample data ---------- */
 type Campaign = { name: string; objective: string; status: string; spend: number; impressions: number; clicks: number; results: number }
@@ -102,16 +103,7 @@ function Trend({ value }: { value: number }) {
   )
 }
 function Tabs<T extends string | number>({ items, value, onChange, label }: { items: T[]; value: T; onChange: (v: T) => void; label: string }) {
-  return (
-    <div role="tablist" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-lg bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
-      {items.map((it) => (
-        <button key={String(it)} type="button" role="tab" aria-selected={value === it} onClick={() => onChange(it)}
-          className={`h-11 rounded-lg px-5 text-sm font-semibold transition-colors ${value === it ? 'bg-[var(--ra-cta,#000000)] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>
-          {typeof it === 'number' ? `${it} days` : it}
-        </button>
-      ))}
-    </div>
-  )
+  return <SegmentedControl label={label} items={items.map((it) => ({ value: it, label: typeof it === 'number' ? `${it} days` : String(it) }))} value={value} onChange={onChange} />
 }
 
 function Kpi({ label, value, format, delta, delay }: { label: string; value: number; format: (n: number) => string; delta: number; delay: number }) {
@@ -168,12 +160,7 @@ function LineChart({ cur, prev, labels, money }: { cur: number[]; prev: number[]
       <path d={smooth(pc)} pathLength={1} fill="none" stroke="#000000" strokeWidth="2.5" strokeLinecap="round"
         strokeDasharray={1} strokeDashoffset={on ? 0 : 1} style={{ transition: 'stroke-dashoffset 1100ms ease-out' }} />
       {labels.map((l, i) => (i % step === 0 ? <text key={l + i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="rgba(0,0,0,0.60)">{l}</text> : null))}
-      <line x1={x(idx)} x2={x(idx)} y1={T} y2={H - B} stroke="rgba(0,0,0,0.60)" strokeOpacity="0.5" />
-      <circle cx={x(idx)} cy={y(cur[idx])} r="4.5" fill="white" stroke="#000000" strokeWidth="2.5" />
-      <rect x={bx} y={T - 2} width="160" height={prev ? 54 : 40} rx="6" fill="#000000" />
-      <text x={bx + 12} y={T + 14} fontSize="10" fill="rgba(0,0,0,0.12)">{labels[idx]}</text>
-      <text x={bx + 12} y={T + 30} fontSize="12" fill="white">This period {fmt(cur[idx])}</text>
-      {prev && <text x={bx + 12} y={T + 46} fontSize="12" fill="rgba(0,0,0,0.12)">Previous {fmt(prev[idx])}</text>}
+      {hover !== null && <g><line x1={x(idx)} x2={x(idx)} y1={T} y2={H - B} stroke="rgba(0,0,0,0.60)" strokeOpacity="0.5" /><circle cx={x(idx)} cy={y(cur[idx])} r="4.5" fill="white" stroke="#000000" strokeWidth="2.5" /><rect x={bx} y={T - 2} width="160" height={prev ? 54 : 40} rx="6" fill="#000000" /><text x={bx + 12} y={T + 14} fontSize="10" fill="white">{labels[idx]}</text><text x={bx + 12} y={T + 30} fontSize="12" fill="white">This period {fmt(cur[idx])}</text>{prev && <text x={bx + 12} y={T + 46} fontSize="12" fill="white">Previous {fmt(prev[idx])}</text>}</g>}
     </svg>
   )
 }
@@ -248,14 +235,15 @@ function HBars({ rows, format }: { rows: { name: string; value: number; color: s
 /* ---------- Weekday columns (grow up) ---------- */
 function Columns({ values }: { values: number[] }) {
   const on = useMounted()
+  const [hovered, setHovered] = useState<number | null>(null)
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
   const max = Math.max(...values)
   const best = values.indexOf(max)
   return (
     <div className="flex h-full min-h-0 items-end justify-between gap-2" role="img" aria-label="Results by day of week">
       {values.map((v, i) => (
-        <div key={days[i]} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-          <span className="text-sm tabular-nums text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{v}</span>
+        <div key={days[i]} className="group relative flex h-full flex-1 flex-col items-center justify-end gap-2" onMouseEnter={() => setHovered(i)} onMouseLeave={() => setHovered(null)} title={`${days[i]}: ${v}`}>
+          {hovered === i && <span className="pointer-events-none absolute bottom-8 rounded-md bg-black px-2 py-1 text-xs tabular-nums text-white shadow-lg">{v}</span>}
           <div className="w-full rounded-t" style={{ height: on ? `${(v / max) * 100}%` : '0%', background: i === best ? '#000000' : 'rgba(0,0,0,0.12)', transition: `height 700ms ease-out ${i * 60}ms`, minHeight: 2 }} />
           <span className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{days[i]}</span>
         </div>
@@ -309,7 +297,7 @@ export default function ReportsPage() {
     URL.revokeObjectURL(url)
   }
 
-  const screenClass = 'flex min-h-[calc(100svh-68px)] flex-col gap-3 p-4 lg:h-[calc(100svh-68px)] lg:min-h-0 lg:snap-start lg:snap-always lg:overflow-y-auto'
+  const screenClass = 'flex min-h-[calc(100svh-68px)] flex-col gap-3 p-4 lg:h-[calc(100svh-68px)] lg:min-h-0 lg:snap-start lg:snap-always'
 
   return (
     <div className="flex min-w-0 flex-col">
@@ -399,7 +387,7 @@ export default function ReportsPage() {
         <Reveal delay={700} className="flex min-h-0 flex-1 flex-col">
           <section className="flex min-h-0 flex-1 flex-col rounded-lg border border-black/12 bg-white" aria-label="Campaign breakdown">
             <h2 className="shrink-0 px-4 py-3 text-base font-semibold text-[var(--ra-ink,#000000)]">Campaign breakdown</h2>
-            <div className="min-h-0 flex-1 overflow-auto">
+            <div className="min-h-0 flex-1 overflow-x-auto no-scrollbar">
               <table className="w-full min-w-[640px] text-left text-sm">
                 <thead className="sticky top-0 z-10 bg-white">
                   <tr className="border-y border-black/12 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">

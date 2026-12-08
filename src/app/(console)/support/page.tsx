@@ -6,6 +6,7 @@ import { Paperclip, X } from 'lucide-react'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { useConsoleRole } from '@/components/shared/ConsoleRoleContext'
 import { useToast } from '@/components/shared/Toast'
+import { SegmentedControl } from '@/components/shared/SegmentedControl'
 import { useLocalStorageJson } from '@/components/shared/useLocalStorageJson'
 import {
   mockSupportCategories,
@@ -200,12 +201,7 @@ export default function SupportPage() {
           <section className="rounded-lg border border-black/12 bg-white" aria-label="My tickets">
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
               <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">My tickets</h2>
-              <div role="tablist" aria-label="Filter tickets" className="inline-flex rounded-md bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
-                {(['All', 'Open', 'In progress', 'Resolved'] as const).map((f) => (
-                  <button key={f} type="button" role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
-                    className={`rounded px-3 py-1.5 text-sm font-medium ${filter === f ? 'bg-[var(--ra-cta,#000000)] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>{f}</button>
-                ))}
-              </div>
+              <SegmentedControl label="Filter tickets" items={(['All', 'Open', 'In progress', 'Resolved'] as const).map((value) => ({ value, label: value }))} value={filter} onChange={setFilter} />
             </div>
             {shown.length === 0 ? (
               <p className="border-t border-black/12 p-4 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{mine.length ? 'No tickets in this filter.' : 'No tickets yet. Create one on the left.'}</p>

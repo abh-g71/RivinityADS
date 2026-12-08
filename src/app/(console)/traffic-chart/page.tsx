@@ -11,6 +11,7 @@ import { Select } from '@/components/ui/Select'
 import { advertiserAdUnits, advertiserCountries, advertiserDevices, advertiserTrafficTypes, mockAdvertiserTraffic, type TrafficSample } from '@/data/advertiser'
 
 function TrafficBarChart({ rows }: { rows: TrafficSample[] }) {
+  const [hoveredId, setHoveredId] = useState<string | null>(null)
   const values = rows.map((row) => Number(row.dailyImpressions.replaceAll(',', '')))
   const maxValue = Math.max(1, ...values)
   const chartWidth = Math.max(420, rows.length * 140)
@@ -19,7 +20,7 @@ function TrafficBarChart({ rows }: { rows: TrafficSample[] }) {
   const barWidth = 56
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto no-scrollbar">
       <svg
         role="img"
         aria-label="Daily impressions by country"
@@ -34,10 +35,10 @@ function TrafficBarChart({ rows }: { rows: TrafficSample[] }) {
           const x = 56 + index * 140
           const y = plotHeight - height
           return (
-            <g key={row.id}>
+            <g key={row.id} onMouseEnter={() => setHoveredId(row.id)} onMouseLeave={() => setHoveredId(null)}>
               <title>{`${row.country}: ${row.dailyImpressions} daily impressions`}</title>
+              {hoveredId === row.id && <text x={x + barWidth / 2} y={Math.max(14, y - 7)} textAnchor="middle" className="fill-black text-sm">{row.dailyImpressions}</text>}
               <rect x={x} y={y} width={barWidth} height={height} rx="8" className="fill-brand-600" />
-              <text x={x + barWidth / 2} y={y - 7} textAnchor="middle" className="fill-foreground text-sm">{row.dailyImpressions}</text>
               <text x={x + barWidth / 2} y="196" textAnchor="middle" className="fill-black/60 text-sm">{row.country}</text>
             </g>
           )
@@ -79,7 +80,7 @@ export default function TrafficChartPage() {
   ]
 
   return (
-    <div className="mx-auto flex min-h-[calc(100svh-68px)] w-full max-w-7xl flex-col gap-3 lg:-mt-4 lg:-mb-6 lg:h-[calc(100svh-68px)] lg:min-h-0 lg:overflow-hidden">
+    <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col gap-3 py-3">
       <PageHeader
         breadcrumbs={[]}
         title="Traffic Chart"
@@ -99,15 +100,15 @@ export default function TrafficChartPage() {
         <p className="mt-2 text-xs text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Only country is applied; the other filters are illustrative.</p>
       </Card>
 
-      <section aria-label="Traffic" className="flex min-h-0 flex-1 flex-col">
+      <section aria-label="Traffic" className="flex flex-col">
         {visibleRows.length ? (
-          <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 xl:grid-cols-2">
-            <Card className="flex min-h-0 flex-col overflow-hidden p-3">
-              <h2 className="mb-2 shrink-0 text-base font-semibold text-[var(--ra-ink,#000000)]">Daily impressions by country</h2>
-              <div className="min-h-0 flex-1 overflow-auto"><TrafficBarChart rows={visibleRows} /></div>
+          <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+            <Card className="p-3">
+              <h2 className="mb-2 text-base font-semibold text-[var(--ra-ink,#000000)]">Daily impressions by country</h2>
+              <TrafficBarChart rows={visibleRows} />
               {illustrativeFilters && <p className="shrink-0 pt-2 text-xs text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Non-country filter selections are not applied.</p>}
             </Card>
-            <div className="min-h-0 overflow-auto"><DataTable label="Traffic chart" columns={columns} rows={visibleRows} /></div>
+            <DataTable label="Traffic chart" columns={columns} rows={visibleRows} />
           </div>
         ) : (
           <EmptyState title="No traffic for this country" description="Choose another country to view its rows." />

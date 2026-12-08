@@ -12,9 +12,9 @@ import { Label } from '@/components/primitives/label'
 import { Progress } from '@/components/primitives/progress'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/primitives/select'
 import { Switch } from '@/components/primitives/switch'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/primitives/tabs'
 import { Textarea } from '@/components/primitives/textarea'
 import { PageHeader } from '@/components/shared/PageHeader'
+import { SegmentedControl } from '@/components/shared/SegmentedControl'
 import { useToast } from '@/components/shared/Toast'
 import { Stepper } from '@/components/wizard/Stepper'
 import {
@@ -383,6 +383,7 @@ export function CreateCampaignForm({
   const [isDirty, setIsDirty] = useState(false)
   const [reviewing, setReviewing] = useState(false)
   const [published, setPublished] = useState(false)
+  const [previewSize, setPreviewSize] = useState<'desktop' | 'mobile'>('desktop')
   const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>({})
   const [pinDraft, setPinDraft] = useState('')
   const [pinTouched, setPinTouched] = useState(false)
@@ -957,14 +958,10 @@ export function CreateCampaignForm({
           error={fieldError('landingUrl')}
           placeholder="https://example.com"
         />
-        <Tabs defaultValue="desktop">
-          <TabsList aria-label="Ad preview size">
-            <TabsTrigger value="desktop">Desktop</TabsTrigger>
-            <TabsTrigger value="mobile">Mobile</TabsTrigger>
-          </TabsList>
-          <TabsContent value="desktop"><AdPreview draft={draft} mobile={false} /></TabsContent>
-          <TabsContent value="mobile"><AdPreview draft={draft} mobile /></TabsContent>
-        </Tabs>
+        <div className="space-y-3">
+          <SegmentedControl label="Ad preview size" items={[{ value: 'desktop', label: 'Desktop' }, { value: 'mobile', label: 'Mobile' }]} value={previewSize} onChange={setPreviewSize} />
+          <AdPreview draft={draft} mobile={previewSize === 'mobile'} />
+        </div>
       </CardContent>
     </Card>
   )

@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import { ArrowDownRight, ArrowUpRight, Clock, Plus, Wallet } from 'lucide-react'
 import { mockPublisherDashboardSites as SITES } from '@/data/publisher'
 import { InkEmptyStateSketch } from '@/components/EditorialInkArt'
+import { SegmentedControl } from '@/components/shared/SegmentedControl'
 
 /* ---------- Sample data ---------- */
 const R = '\u20B9' // rupee sign written as an escape so file encoding can never garble it
@@ -93,28 +94,19 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
 }
 
 /* ---------- Small parts ---------- */
-const CARD = 'rounded-lg border border-black/12 bg-white p-3'
+const CARD = 'rounded-xl border border-black/[0.08] bg-white p-3 shadow-[0_1px_3px_rgba(15,23,42,0.05),0_8px_24px_rgba(15,23,42,0.035)]'
 
 function Trend({ value }: { value: number }) {
   const up = value >= 0
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-sm font-medium ${up ? 'bg-[var(--ra-green)] text-[var(--ra-green)]' : 'bg-black text-white/70'}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-sm font-medium ${up ? 'bg-[rgba(22,163,74,0.10)] text-[var(--ra-green)]' : 'bg-black text-white/70'}`}>
       {up ? <ArrowUpRight className="h-3 w-3" aria-hidden="true" /> : <ArrowDownRight className="h-3 w-3" aria-hidden="true" />}
       {Math.abs(value).toFixed(1)}%
     </span>
   )
 }
 function Tabs<T extends string | number>({ items, value, onChange, label }: { items: T[]; value: T; onChange: (v: T) => void; label: string }) {
-  return (
-    <div role="tablist" aria-label={label} className="inline-flex rounded-md bg-[var(--ra-soft,rgba(0,0,0,0.03))] p-0.5">
-      {items.map((it) => (
-        <button key={String(it)} type="button" role="tab" aria-selected={value === it} onClick={() => onChange(it)}
-          className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${value === it ? 'bg-[var(--ra-cta,#000000)] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>
-          {typeof it === 'number' ? `${it} days` : it}
-        </button>
-      ))}
-    </div>
-  )
+  return <SegmentedControl label={label} items={items.map((it) => ({ value: it, label: typeof it === 'number' ? `${it} days` : String(it) }))} value={value} onChange={onChange} />
 }
 function HBars({ rows }: { rows: { name: string; value: number; color: string }[] }) {
   const on = useMounted()
@@ -216,12 +208,7 @@ function LineChart({ cur, prev, labels, money }: { cur: number[]; prev: number[]
       <path d={smooth(pp)} fill="none" stroke="rgba(0,0,0,0.60)" strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
       <path d={smooth(pc)} pathLength={1} fill="none" stroke="#000000" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={1} strokeDashoffset={on ? 0 : 1} style={{ transition: 'stroke-dashoffset 1100ms ease-out' }} />
       {labels.map((l, i) => (i % step === 0 ? <text key={l + i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="rgba(0,0,0,0.60)">{l}</text> : null))}
-      <line x1={x(idx)} x2={x(idx)} y1={T} y2={H - B} stroke="rgba(0,0,0,0.60)" strokeOpacity="0.5" />
-      <circle cx={x(idx)} cy={y(cur[idx])} r="4.5" fill="white" stroke="#000000" strokeWidth="2.5" />
-      <rect x={bx} y={T - 2} width="160" height="54" rx="6" fill="#000000" />
-      <text x={bx + 12} y={T + 14} fontSize="10" fill="rgba(0,0,0,0.12)">{labels[idx]}</text>
-      <text x={bx + 12} y={T + 30} fontSize="12" fill="white">This period {fmt(cur[idx])}</text>
-      <text x={bx + 12} y={T + 46} fontSize="12" fill="rgba(0,0,0,0.12)">Previous {fmt(prev[idx])}</text>
+      {hover !== null && <g><line x1={x(idx)} x2={x(idx)} y1={T} y2={H - B} stroke="rgba(0,0,0,0.60)" strokeOpacity="0.5" /><circle cx={x(idx)} cy={y(cur[idx])} r="4.5" fill="white" stroke="#000000" strokeWidth="2.5" /><rect x={bx} y={T - 2} width="160" height="54" rx="6" fill="#000000" /><text x={bx + 12} y={T + 14} fontSize="10" fill="white">{labels[idx]}</text><text x={bx + 12} y={T + 30} fontSize="12" fill="white">This period {fmt(cur[idx])}</text><text x={bx + 12} y={T + 46} fontSize="12" fill="white">Previous {fmt(prev[idx])}</text></g>}
     </svg>
   )
 }
@@ -324,16 +311,20 @@ export default function PublisherDashboardPage() {
               <h2 className="mb-1 text-sm font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Tasks</h2>
               <ul className="divide-y divide-border">
                 {inReview && (
-                  <li className="flex items-center gap-2 py-1.5">
+                  <li>
+                    <Link href="/publisher/websites" className="group flex items-center gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-[#F6F7F6] motion-reduce:transition-none">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><Clock className="h-3.5 w-3.5" aria-hidden="true" /></span>
                     <p className="min-w-0 flex-1 truncate text-xs font-medium text-[var(--ra-ink,#000000)]">{inReview.name} is in review</p>
-                    <Link href="/publisher/websites" className="shrink-0 rounded-full border border-black/12 px-3 py-1.5 text-sm font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">View</Link>
+                    <span className="shrink-0 rounded-full border border-black/10 px-3 py-1.5 text-sm font-medium text-[var(--ra-ink,#000000)]">View</span>
+                    </Link>
                   </li>
                 )}
-                <li className="flex items-center gap-2 py-1.5">
+                <li>
+                  <Link href="/publisher/payments" className="group flex items-center gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-[#F6F7F6] motion-reduce:transition-none">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--ra-soft,rgba(0,0,0,0.03))] text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]"><Wallet className="h-3.5 w-3.5" aria-hidden="true" /></span>
                   <p className="min-w-0 flex-1 truncate text-xs font-medium text-[var(--ra-ink,#000000)]">Add a payout method</p>
-                  <Link href="/publisher/payments" className="shrink-0 rounded-full border border-black/12 px-3 py-1 text-xs font-medium text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">Add</Link>
+                  <span className="shrink-0 rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-[var(--ra-ink,#000000)]">Add</span>
+                  </Link>
                 </li>
               </ul>
             </section>

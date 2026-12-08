@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { notFound, useParams } from 'next/navigation'
 import { ArrowLeft, Clock, Pause, Pencil, Play, Wallet } from 'lucide-react'
+import { SegmentedControl } from '@/components/shared/SegmentedControl'
 import {
   mockAdvertiserAdSets,
   mockAdvertiserAds,
@@ -86,17 +87,7 @@ export default function CampaignDetailPage() {
         </div>
       </div>
 
-      <div role="tablist" aria-label="Campaign sections" className="flex gap-1 border-b border-black/12">
-        {TABS.map((t) => {
-          const count = t === 'Ad sets' ? adSets.length : t === 'Ads' ? ads.length : null
-          return (
-            <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-              className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium ${tab === t ? 'border-[var(--ra-ink,#000000)] bg-[var(--ra-cta,#000000)] text-[var(--ra-on-ink)]' : 'border-transparent text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:text-[var(--ra-ink,#000000)]'}`}>
-              {t}{count !== null ? ` (${count})` : ''}
-            </button>
-          )
-        })}
-      </div>
+      <SegmentedControl label="Campaign sections" items={TABS.map((value) => ({ value, label: `${value}${value === 'Ad sets' ? ` (${adSets.length})` : value === 'Ads' ? ` (${ads.length})` : ''}` }))} value={tab} onChange={setTab} />
 
       {tab === 'Overview' && (
         <div className="grid grid-cols-12 items-start gap-4">

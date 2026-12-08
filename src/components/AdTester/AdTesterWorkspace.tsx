@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } f
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight, Copy, FileImage, ImagePlus, Monitor, Smartphone, Video, X } from 'lucide-react'
+import { SegmentedControl } from '@/components/shared/SegmentedControl'
 import { ctaOptions, sampleCreatives } from './sample-data'
 import type { AdFormat, Creative, MediaAsset, PreviewMode, VariantKey } from './types'
 
@@ -31,9 +32,7 @@ function dimensionsLabel(media: MediaAsset) {
 }
 
 function PillTabs<T extends string>({ label, items, value, onChange }: { label: string; items: readonly T[]; value: T; onChange: (next: T) => void }) {
-  return <div role="group" aria-label={label} className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-black/12 bg-white p-0.5">
-    {items.map((item) => <button key={item} type="button" aria-pressed={value === item} onClick={() => onChange(item)} className={`h-9 rounded-lg px-2.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${value === item ? 'bg-white text-black shadow-[0_1px_2px_rgba(0,0,0,0.08)]' : 'text-black/60 hover:text-black'}`}>{item}</button>)}
-  </div>
+  return <SegmentedControl label={label} items={items.map((item) => ({ value: item, label: item }))} value={value} onChange={onChange} />
 }
 
 function CreativeEditor({
@@ -66,8 +65,8 @@ function CreativeEditor({
       <div><p className="text-xs font-medium text-black/45">Creative setup</p><h2 id="editor-title" className="mt-0.5 mb-2 text-lg font-bold tracking-tight text-black">Edit your ad</h2></div>
       <button type="button" onClick={onDuplicate} className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-black/12 px-3 text-xs font-semibold text-black hover:bg-white"><Copy size={14} /> Duplicate A → B</button>
     </div>
-    <div className="mt-1 flex items-center gap-2 border-b border-black/12" role="tablist" aria-label="Creative variants">
-      {(['A', 'B'] as const).map((key) => <button key={key} role="tab" aria-selected={variant === key} type="button" onClick={() => onVariantChange(key)} className={`h-9 rounded-lg px-3 text-xs font-semibold ${variant === key ? 'bg-black text-white' : 'text-black/55 hover:bg-black/5 hover:text-black'}`}>Variant {key}<span className="ml-1.5 text-inherit opacity-60">{variants[key].brand || 'Untitled'}</span></button>)}
+    <div className="mt-1">
+      <SegmentedControl label="Creative variants" items={(['A', 'B'] as const).map((key) => ({ value: key, label: `Variant ${key} · ${variants[key].brand || 'Untitled'}` }))} value={variant} onChange={onVariantChange} />
     </div>
 
     <div className="mt-1 space-y-1.5">

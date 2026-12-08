@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { Card } from '@/components/ui/Card'
 import { DataTable } from '@/components/shared/DataTable'
+import { SegmentedControl } from '@/components/shared/SegmentedControl'
 import type { DataTableColumn } from '@/components/shared/DataTable'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { PageHeader } from '@/components/shared/PageHeader'
@@ -25,7 +26,7 @@ function ImpressionsLineChart({ rows }: { rows: PublisherStatisticsRow[] }) {
   })
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto no-scrollbar">
       <svg
         role="img"
         aria-label="Impressions by date"
@@ -97,7 +98,7 @@ export default function PublisherStatisticsPage() {
   ]
 
   return (
-    <div className="mx-auto flex min-h-[calc(100svh-68px)] w-full max-w-7xl flex-col gap-3 lg:-mt-4 lg:-mb-6 lg:h-[calc(100svh-68px)] lg:min-h-0 lg:overflow-hidden">
+    <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col gap-3 py-3">
       <PageHeader
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Statistics' }]}
         title="Statistics"
@@ -106,18 +107,8 @@ export default function PublisherStatisticsPage() {
         action={<Link href="/publisher/earnings" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">View earnings</Link>}
       />
 
-      <Card className="grid shrink-0 gap-3 p-3 sm:grid-cols-3">
-        <Select
-          label="Date range"
-          compact
-          value={range}
-          onChange={(event) => setRange(event.target.value)}
-          options={[
-            { value: '7-days', label: 'Last 7 days' },
-            { value: '30-days', label: 'Last 30 days' },
-            { value: 'this-month', label: 'This month' },
-          ]}
-        />
+      <Card className="grid shrink-0 items-end gap-3 p-3 sm:grid-cols-3">
+        <SegmentedControl label="Date range" items={[{ value: '7-days', label: '7 days' }, { value: '30-days', label: '30 days' }, { value: 'this-month', label: 'This month' }]} value={range} onChange={setRange} />
         <Select
           label="Website"
           compact
@@ -140,10 +131,10 @@ export default function PublisherStatisticsPage() {
         />
       </Card>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-2">
-        <Card className="flex min-h-0 flex-col p-3">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <Card className="p-3">
           <h2 className="mb-2 shrink-0 text-base font-semibold text-[var(--ra-ink,#000000)]">Impressions over time</h2>
-          <div className="min-h-0 flex-1 overflow-auto"><ImpressionsLineChart rows={rows} /></div>
+          <ImpressionsLineChart rows={rows} />
           {!rows.length && (
             <p role="status" className="shrink-0 pt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
               No time-series data is configured. The chart does not infer or invent data points.
@@ -151,8 +142,7 @@ export default function PublisherStatisticsPage() {
           )}
         </Card>
 
-        <Card className="flex min-h-0 flex-col p-0">
-          <div className="min-h-0 flex-1 overflow-auto">
+        <Card className="p-0">
             {rows.length ? (
               <DataTable label="Publisher statistics" columns={columns} rows={rows} />
             ) : (
@@ -161,7 +151,6 @@ export default function PublisherStatisticsPage() {
                 description="There are no rows for this selection. Try another filter or return when data is available."
               />
             )}
-          </div>
         </Card>
       </div>
     </div>

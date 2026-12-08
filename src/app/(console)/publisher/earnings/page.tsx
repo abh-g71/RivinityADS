@@ -2,12 +2,11 @@
 
 import { useMemo, useState } from 'react'
 import { DataTable } from '@/components/shared/DataTable'
+import { SegmentedControl } from '@/components/shared/SegmentedControl'
 import type { DataTableColumn } from '@/components/shared/DataTable'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { PageHeader } from '@/components/shared/PageHeader'
-import { Select } from '@/components/ui/Select'
 import { Card } from '@/components/ui/Card'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/primitives/tabs'
 import { mockDailyEarnings, mockWebsiteEarnings, mockPublisherDashboardSites, type EarningsRow } from '@/data/publisher'
 import Link from 'next/link'
 
@@ -46,7 +45,7 @@ export default function PublisherEarningsPage() {
   const inr = (amount: number) => `₹${Math.round(amount).toLocaleString('en-IN')}`
 
   return (
-    <div className="mx-auto flex min-h-[calc(100svh-68px)] w-full max-w-7xl flex-col gap-3 lg:-mt-4 lg:-mb-6 lg:h-[calc(100svh-68px)] lg:min-h-0 lg:overflow-hidden">
+    <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col gap-3 py-3">
       <PageHeader
         breadcrumbs={[{ label: 'Publisher', href: '/publisher' }, { label: 'Earnings' }]}
         title="Earnings"
@@ -70,42 +69,13 @@ export default function PublisherEarningsPage() {
       </div>
 
       <div className="flex shrink-0 flex-wrap items-end justify-between gap-3">
-        <div className="w-full sm:w-56">
-          <Select
-            label="Date range"
-            compact
-            value={range}
-            onChange={(event) => setRange(event.target.value)}
-            options={[
-              { value: '7-days', label: 'Last 7 days' },
-              { value: '30-days', label: 'Last 30 days' },
-              { value: 'this-month', label: 'This month' },
-            ]}
-          />
-        </div>
+        <SegmentedControl label="Date range" items={[{ value: '7-days', label: '7 days' }, { value: '30-days', label: '30 days' }, { value: 'this-month', label: 'This month' }]} value={range} onChange={setRange} />
       </div>
 
-      <Tabs value={view} onValueChange={(value) => {
-        if (value === 'daily' || value === 'website') setView(value)
-      }} className="flex min-h-0 flex-1 flex-col">
-        <TabsList variant="line" aria-label="Earnings breakdown" className="shrink-0 border-b border-black/12">
-          {([
-            { id: 'daily', label: 'Daily' },
-            { id: 'website', label: 'By Website' },
-          ] as const).map((tab) => (
-            <TabsTrigger
-              key={tab.id}
-              value={tab.id}
-              className="rounded-t-xl px-4 py-2 data-[state=active]:bg-[var(--ra-cta,#000000)] data-[state=active]:text-white after:bg-[var(--ra-cta,#000000)]"
-            >
-              {tab.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-
-        <TabsContent value={view} id="earnings-panel" className="mt-3 min-h-0 flex-1 overflow-hidden">
-          <Card className="flex h-full min-h-0 flex-col p-0">
-            <div className="min-h-0 flex-1 overflow-auto">
+      <div className="flex min-h-0 flex-1 flex-col gap-3">
+        <SegmentedControl label="Earnings breakdown" items={[{ value: 'daily', label: 'Daily' }, { value: 'website', label: 'By Website' }]} value={view} onChange={setView} />
+        <div id="earnings-panel">
+          <Card className="p-0">
               {rows.length ? (
                 <DataTable label={`${view === 'daily' ? 'Daily' : 'Website'} earnings`} columns={columns} rows={rows} />
               ) : (
@@ -114,10 +84,9 @@ export default function PublisherEarningsPage() {
                   description="Earnings will appear here when data is available."
                 />
               )}
-            </div>
           </Card>
-        </TabsContent>
-      </Tabs>
+        </div>
+      </div>
     </div>
   )
 }

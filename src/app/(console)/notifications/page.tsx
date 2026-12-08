@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { PageHeader } from '@/components/shared/PageHeader'
+import { SegmentedControl } from '@/components/shared/SegmentedControl'
 import { useLocalStorageJson } from '@/components/shared/useLocalStorageJson'
 import { useToast } from '@/components/shared/Toast'
 import {
@@ -66,20 +67,7 @@ export default function NotificationsPage() {
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Notification filter" className="inline-flex rounded-lg border border-black/12 bg-white p-1">
-          {(['all', 'unread'] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              role="tab"
-              aria-selected={tab === value}
-              onClick={() => setTab(value)}
-              className={`min-h-9 rounded-md px-4 text-sm font-medium capitalize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)] ${tab === value ? 'bg-[var(--ra-cta,#000000)] text-white' : 'text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]'}`}
-            >
-              {value === 'all' ? `All (${notifications.length})` : `Unread (${unreadCount})`}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl label="Notification filter" items={[{ value: 'all', label: `All (${notifications.length})` }, { value: 'unread', label: `Unread (${unreadCount})` }]} value={tab} onChange={setTab} />
         <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]" aria-live="polite">
           {unreadCount} unread
         </p>
