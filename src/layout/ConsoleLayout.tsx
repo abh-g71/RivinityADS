@@ -25,6 +25,8 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
       : pathname.startsWith('/admin')
         ? 'admin'
         : 'advertiser'
+  const campaignRoute = pathname === '/campaigns/new'
+  const campaignWizardOpen = role === 'advertiser' && (showCampaignEntry || campaignRoute)
 
   useEffect(() => {
     if (role !== 'advertiser' || (pathname !== '/dashboard' && pathname !== '/advertiser' && !pathname.startsWith('/advertiser/'))) return
@@ -77,6 +79,7 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
             role={role}
             isOpen={menuOpen}
             isCollapsed={sidebarCollapsed}
+            campaignWizardOpen={campaignWizardOpen}
             onClose={() => setMenuOpen(false)}
             onToggleCollapse={() => setSidebarCollapsed((collapsed) => !collapsed)}
           />
@@ -86,14 +89,16 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
               onMenuClick={() => setMenuOpen(true)}
               onLogout={() => router.push('/login')}
             />
-            <main className={`console-scrollbar flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain ${pathname === '/reports' ? 'p-3 pb-6 lg:snap-y lg:snap-mandatory lg:scroll-p-0 lg:p-0' : pathname === '/ad-tester' ? 'p-3 pb-6 lg:overflow-hidden lg:p-0' : 'px-3 pt-3 pb-6 lg:px-4 lg:pt-4'}`}>
+            <main className={`console-scrollbar relative flex min-h-0 flex-1 flex-col overflow-x-hidden ${campaignWizardOpen ? 'overflow-hidden' : 'overflow-y-auto overscroll-contain'} ${campaignRoute ? 'p-0' : pathname === '/reports' ? 'p-3 pb-6 lg:snap-y lg:snap-mandatory lg:scroll-p-0 lg:p-0' : pathname === '/ad-tester' ? 'p-3 pb-6 lg:overflow-hidden lg:p-0' : 'px-3 pt-3 pb-6 lg:px-4 lg:pt-4'}`}>
               <ConsoleRoleProvider role={role}>
-                <PageTransition pageKey={pathname}>{children}</PageTransition>
+                <div className={`min-h-0 flex-1 ${campaignWizardOpen && !campaignRoute ? 'invisible' : ''}`} aria-hidden={campaignWizardOpen && !campaignRoute} inert={campaignWizardOpen && !campaignRoute}>
+                  <PageTransition pageKey={pathname}>{children}</PageTransition>
+                </div>
               </ConsoleRoleProvider>
+              {showCampaignEntry && role === 'advertiser' && <GuidedCampaignWizard embedded initialCountry={campaignInitialCountry} onClose={() => setShowCampaignEntry(false)} />}
             </main>
           </div>
         </div>
-        {showCampaignEntry && role === 'advertiser' && <GuidedCampaignWizard initialCountry={campaignInitialCountry} onClose={() => setShowCampaignEntry(false)} />}
       </ToastProvider>
     </TooltipProvider>
   )

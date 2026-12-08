@@ -43,6 +43,7 @@ type SidebarProps = {
   role: ConsoleRole
   isOpen: boolean
   isCollapsed: boolean
+  campaignWizardOpen: boolean
   onClose: () => void
   onToggleCollapse: () => void
 }
@@ -91,9 +92,10 @@ function NavigationContent({
   role,
   onClose,
   isCollapsed,
+  campaignWizardOpen,
   onToggleCollapse,
   showCollapseControl,
-}: Pick<SidebarProps, 'role' | 'onClose' | 'isCollapsed' | 'onToggleCollapse'> & {
+}: Pick<SidebarProps, 'role' | 'onClose' | 'isCollapsed' | 'campaignWizardOpen' | 'onToggleCollapse'> & {
   showCollapseControl: boolean
 }) {
   const pathname = usePathname()
@@ -126,7 +128,7 @@ function NavigationContent({
         )}
       </div>
 
-      <nav className="mt-6 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto" aria-label={`${role} navigation`}>
+      <nav className="console-scrollbar mt-6 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3" aria-label={`${role} navigation`}>
         {groups.map((group, index) => (
           <div key={group.title ?? index}>
             {group.title && (isCollapsed
@@ -163,7 +165,7 @@ function NavigationContent({
   function renderNavigationLink(item: NavItem) {
     const Icon = navIcons[item.id] ?? LayoutDashboard
     const rootRoutes = ['/campaigns', '/admin', '/publisher', '/dashboard']
-    const isActive = pathname === item.href || (
+    const isActive = (item.id === 'create-campaign' && campaignWizardOpen) || pathname === item.href || (
       !rootRoutes.includes(item.href) && pathname.startsWith(`${item.href}/`)
     )
     const link = (
@@ -209,6 +211,7 @@ export function Sidebar({
   role,
   isOpen,
   isCollapsed,
+  campaignWizardOpen,
   onClose,
   onToggleCollapse,
 }: SidebarProps) {
@@ -219,6 +222,7 @@ export function Sidebar({
           role={role}
           onClose={onClose}
           isCollapsed={isCollapsed}
+          campaignWizardOpen={campaignWizardOpen}
           onToggleCollapse={onToggleCollapse}
           showCollapseControl
         />
@@ -230,6 +234,7 @@ export function Sidebar({
             role={role}
             onClose={onClose}
             isCollapsed={false}
+            campaignWizardOpen={campaignWizardOpen}
             onToggleCollapse={onToggleCollapse}
             showCollapseControl={false}
           />

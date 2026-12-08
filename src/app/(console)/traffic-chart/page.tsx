@@ -81,9 +81,10 @@ export default function TrafficChartPage() {
   return (
     <div className="mx-auto flex min-h-[calc(100svh-68px)] w-full max-w-7xl flex-col gap-3 lg:-mt-4 lg:-mb-6 lg:h-[calc(100svh-68px)] lg:min-h-0 lg:overflow-hidden">
       <PageHeader
-        breadcrumbs={[{ label: 'Advertiser' }, { label: 'Traffic Chart' }]}
+        breadcrumbs={[]}
         title="Traffic Chart"
         description=""
+        titleOnly
         className="mb-0 shrink-0"
       />
 

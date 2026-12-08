@@ -54,9 +54,10 @@ export default function NotificationsPage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        breadcrumbs={[{ label: 'Advertiser' }, { label: 'Notifications' }]}
+        breadcrumbs={[]}
         title="Notifications"
-        description="Example data"
+        description=""
+        titleOnly
         action={(
           <Button type="button" variant="outline" onClick={markAllAsRead} disabled={!unreadCount}>
             Mark all as read

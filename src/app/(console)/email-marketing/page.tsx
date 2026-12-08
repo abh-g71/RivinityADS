@@ -154,16 +154,12 @@ export default function EmailMarketingPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        breadcrumbs={[{ label: 'Home', href: '/dashboard' }, { label: 'Email marketing' }]}
-        title="Email marketing"
-        description="Plan and review email campaigns. Sending is not connected yet."
+        breadcrumbs={[]}
+        title="Email Marketing"
+        description=""
         action={<Button type="button" onClick={beginNew}><Plus className="h-4 w-4" aria-hidden="true" />New email</Button>}
+        titleOnly
       />
-
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge tone="brand">Example data</Badge>
-        <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Campaigns and performance shown here are sample data. No emails are sent.</p>
-      </div>
 
       <section aria-label="Email campaign summary" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Campaigns" value={String(metrics.count)} detail="Example campaign list" />
@@ -171,6 +167,8 @@ export default function EmailMarketingPage() {
         <StatCard label="Average open rate" value={metrics.openRate} detail="Sent sample campaigns" />
         <StatCard label="Average click rate" value={metrics.clickRate} detail="Sent sample campaigns" />
       </section>
+
+      <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Campaigns and performance shown here are sample data. No emails are sent.</p>
 
       <section aria-labelledby="campaign-list-title" className="space-y-3">
         <div><h2 id="campaign-list-title" className="text-lg font-semibold">Email campaigns</h2><p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Review, edit, duplicate or remove example campaigns.</p></div>

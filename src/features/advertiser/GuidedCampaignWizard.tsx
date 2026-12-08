@@ -1,8 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Button } from '@/components/ui/Button'
 import { InkAdvertiserSketch, InkAiSparkSketch } from '@/components/EditorialInkArt'
 import { advertiserCountries } from '@/data/advertiser'
@@ -34,8 +34,9 @@ const emptyForm: CampaignForm = {
   adGroupName: '', contextHints: [], maxBid: '', adTitle: '', adCopy: '', landingUrl: '', imageUrl: '', imageData: '',
 }
 
-export function GuidedCampaignWizard({ initialCountry = '', onClose }: { initialCountry?: string; onClose?: () => void }) {
+export function GuidedCampaignWizard({ initialCountry = '', onClose, embedded = false }: { initialCountry?: string; onClose?: () => void; embedded?: boolean }) {
   const router = useRouter()
+  const pathname = usePathname()
   const [form, setForm] = useState<CampaignForm>(() => ({ ...emptyForm, country: advertiserCountries.includes(initialCountry) ? initialCountry : '' }))
   const [step, setStep] = useState(0)
   const [mode, setMode] = useState<'ai' | 'manual' | ''>('')
@@ -48,6 +49,16 @@ export function GuidedCampaignWizard({ initialCountry = '', onClose }: { initial
   const [launched, setLaunched] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
 
+  const closeFlow = useCallback(() => {
+    if (onClose) {
+      onClose()
+      return
+    }
+    const historyIndex = (window.history.state as { idx?: number } | null)?.idx ?? 0
+    if (pathname === '/campaigns/new' && historyIndex > 0) router.back()
+    else router.push('/dashboard')
+  }, [onClose, pathname, router])
+
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -57,12 +68,11 @@ export function GuidedCampaignWizard({ initialCountry = '', onClose }: { initial
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
-      if (onClose) onClose()
-      else router.push('/dashboard')
+      closeFlow()
     }
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [onClose, router])
+  }, [closeFlow])
 
   useEffect(() => {
     const restart = () => {
@@ -75,11 +85,6 @@ export function GuidedCampaignWizard({ initialCountry = '', onClose }: { initial
     window.addEventListener('ra:restart-guided-campaign', restart)
     return () => window.removeEventListener('ra:restart-guided-campaign', restart)
   }, [])
-
-  function closeFlow() {
-    if (onClose) onClose()
-    else router.push('/dashboard')
-  }
 
   function update<K extends keyof CampaignForm>(key: K, value: CampaignForm[K]) {
     setForm((current) => ({ ...current, [key]: value }))
@@ -193,8 +198,8 @@ export function GuidedCampaignWizard({ initialCountry = '', onClose }: { initial
   const closeButton = <button type="button" onClick={closeFlow} className="h-9 rounded-lg px-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500">Close</button>
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/45 p-3 sm:p-5" onMouseDown={(event) => { if (event.target === event.currentTarget) closeFlow() }}>
-      <section role="dialog" aria-modal="true" aria-labelledby="guided-campaign-title" className="flex max-h-[88svh] w-full max-w-2xl flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+    <div className={`${embedded ? 'absolute inset-0 z-[60] bg-white' : 'fixed inset-0 z-[120] bg-slate-950/45'} flex items-center justify-center p-3 sm:p-5`} onMouseDown={(event) => { if (event.target === event.currentTarget) closeFlow() }}>
+      <section role="dialog" aria-modal="true" aria-labelledby="guided-campaign-title" className={`flex w-full max-w-2xl flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl ${embedded ? 'max-h-full' : 'max-h-[88svh]'}`}>
         <header className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-3 sm:px-5">
           <div className="flex items-center justify-between gap-3">
             <div><p className="text-xs font-medium uppercase tracking-wide text-slate-500">Campaign setup</p><h1 id="guided-campaign-title" className="mt-0.5 text-lg font-semibold tracking-tight text-slate-900">{launched ? 'Campaign ready' : 'Create campaign'}</h1></div>

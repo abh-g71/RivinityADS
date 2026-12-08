@@ -1,14 +1,14 @@
 'use client'
 
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { motion, useInView, useReducedMotion } from 'motion/react'
 import type { Variants } from 'motion/react'
-import { ArrowRight, Check, MousePointer2, ShieldCheck } from 'lucide-react'
-import { useCountUp, useScrollReveal } from '@/components/landing-v2/useScrollReveal'
-import { InkAdvertiserSketch, InkAiSparkSketch, InkEmptyStateSketch } from '@/components/EditorialInkArt'
+import { ArrowRight, Check, Copy, LoaderCircle } from 'lucide-react'
 
-const CTR = 0.012 // TODO: verify estimator CTR.
+const CTR = 0.012 // Example only; this is not a verified campaign rate.
+const PUBLISHER_PAYOUT_SHARE = 0.7 // Example only; actual publisher payout rates are not connected.
 const MIN_BUDGET = 5_000
 const MAX_BUDGET = 500_000
 const BUDGET_STEP = 5_000
@@ -20,501 +20,215 @@ const regions = [
   { name: 'APAC', cpm: 85, reach: '64M' },
 ] as const
 
-const currencyFormatter = new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR',
-  maximumFractionDigits: 0,
-})
+const currencyFormatter = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 })
+const numberFormatter = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 })
 
-const numberFormatter = new Intl.NumberFormat('en-IN', {
-  maximumFractionDigits: 0,
-})
-
-/* -------------------------------------------------------------------------- */
-/*  Motion: one orchestrated entrance. Each card reveals when it scrolls in,  */
-/*  then its own content (words, ticks, bars) plays in sequence inside it.    */
-/* -------------------------------------------------------------------------- */
-
-function useMotionVariants() {
+function useCardVariants() {
   const reduce = useReducedMotion() ?? false
-
   return useMemo(() => {
     const card: Variants = {
-      hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 24, filter: 'blur(8px)' },
+      hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 20 },
       show: (order: number = 0) => ({
         opacity: 1,
-        ...(reduce ? {} : { y: 0, filter: 'blur(0px)' }),
-        transition: {
-          duration: reduce ? 0.2 : 0.7,
-          ease: EASE,
-          delay: order * 0.09,
-          delayChildren: order * 0.09 + 0.3,
-          staggerChildren: 0.09,
-        },
+        ...(reduce ? {} : { y: 0 }),
+        transition: { duration: reduce ? 0.15 : 0.55, ease: EASE, delay: order * 0.07 },
       }),
     }
-
-    const rise: Variants = {
-      hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 12 },
-      show: {
-        opacity: 1,
-        ...(reduce ? {} : { y: 0 }),
-        transition: { duration: 0.5, ease: EASE },
-      },
-    }
-
-    const pop: Variants = {
-      hidden: reduce ? { opacity: 0 } : { opacity: 0, scale: 0.4 },
-      show: {
-        opacity: 1,
-        ...(reduce ? {} : { scale: 1 }),
-        transition: { duration: 0.4, ease: EASE },
-      },
-    }
-
-    const grow: Variants = {
-      hidden: reduce ? { opacity: 0 } : { opacity: 0, scaleX: 0 },
-      show: {
-        opacity: 1,
-        ...(reduce ? {} : { scaleX: 1 }),
-        transition: { duration: 0.8, ease: EASE },
-      },
-    }
-
-    const draw: Variants = {
-      hidden: reduce ? { opacity: 0 } : { pathLength: 0, opacity: 0 },
-      show: {
-        opacity: 1,
-        ...(reduce ? {} : { pathLength: 1 }),
-        transition: { duration: reduce ? 0.2 : 1.6, ease: 'easeInOut', delay: 0.2 },
-      },
-    }
-
-    return { card, rise, pop, grow, draw }
+    return { card }
   }, [reduce])
 }
 
-const VIEWPORT = { once: true, amount: 0.2 } as const
-
 function cardMotion(variants: Variants, order: number) {
-  return {
-    variants,
-    custom: order,
-    initial: 'hidden' as const,
-    whileInView: 'show' as const,
-    viewport: VIEWPORT,
-  }
+  return { variants, custom: order, initial: 'hidden' as const, whileInView: 'show' as const, viewport: { once: true, amount: 0.16 } }
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Abstract "markets" dot map. Decorative; the selected region lights up.    */
-/* -------------------------------------------------------------------------- */
+function ExampleLabel() {
+  return <span className="shrink-0 text-[11px] font-medium text-[var(--ra-ink-secondary)]">Example data</span>
+}
 
-const MAP_COLS = 26
-const MAP_ROWS = 9
-const REGION_COLUMNS: ReadonlyArray<readonly [number, number]> = [
-  [1, 8], // North America
-  [10, 14], // Europe
-  [16, 24], // APAC
-]
-
-const MAP_DOTS = Array.from({ length: MAP_ROWS * MAP_COLS }, (_, index) => {
-  const row = Math.floor(index / MAP_COLS)
-  const col = index % MAP_COLS
-  const region = REGION_COLUMNS.findIndex(([start, end]) => col >= start && col <= end)
-  if (region === -1) return null
-  if ((row * 7 + col * 13 + row * col) % 5 === 0) return null // thins the grid into a land-like shape
-  return { row, col, region }
-}).filter((dot): dot is { row: number; col: number; region: number } => dot !== null)
-
-function MarketMap({ selected }: { selected: number }) {
+function PaperSketch({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   return (
-    <svg
-      viewBox={`0 0 ${MAP_COLS * 10} ${MAP_ROWS * 10}`}
-      aria-hidden="true"
-      className="mt-3 h-16 w-full"
-    >
-      {MAP_DOTS.map(({ row, col, region }) => {
-        const active = region === selected
-        return (
-          <circle
-            key={`${row}-${col}`}
-            cx={col * 10 + 5}
-            cy={row * 10 + 5}
-            r={active ? 2.7 : 2}
-            style={active ? { animationDelay: `${(col % 6) * 140}ms` } : undefined}
-            className={`transition-all duration-500 ${
-              active ? 'fill-[var(--ra-green)]' : 'fill-black/12'
-            }`}
-          />
-        )
-      })}
-    </svg>
+    <div className={`relative flex items-center justify-center overflow-hidden ${className}`}>
+      <Image src={src} alt={alt} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 46vw, 40vw" style={{ filter: 'brightness(1.12)' }} className="object-contain mix-blend-multiply" />
+    </div>
   )
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Cards                                                                     */
-/* -------------------------------------------------------------------------- */
-
-function CampaignCard({
-  selectedRegion,
-  onSelect,
-}: {
-  selectedRegion: number
-  onSelect: (index: number) => void
-}) {
-  const { card } = useMotionVariants()
+function RegionCard({ selectedRegion, onSelect }: { selectedRegion: number; onSelect: (index: number) => void }) {
+  const { card } = useCardVariants()
   const region = regions[selectedRegion]
 
   return (
-    <motion.article
-      {...cardMotion(card, 0)}
-      className="relative flex flex-col overflow-hidden rounded-3xl border border-black/8 bg-[#FAF9F6] p-4 shadow-[0_12px_35px_rgba(0,0,0,0.08)]"
-    >
-      <InkAdvertiserSketch className="pointer-events-none absolute bottom-1 right-2 h-14 w-16 opacity-80" />
-      <span className="mb-2 self-end text-xs font-medium text-[var(--ra-ink-secondary)]">Example data</span>
-      <div role="group" aria-label="Choose a campaign region" className="flex flex-wrap gap-1.5">
-        {regions.map((item, index) => (
-          <button
-            key={item.name}
-            type="button"
-            aria-pressed={selectedRegion === index}
-            onClick={() => onSelect(index)}
-            className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] ${
-              selectedRegion === index
-                ? 'border-[var(--ra-ink)] bg-[var(--ra-ink)] text-white'
-                : 'border-black/8 bg-white text-[var(--ra-ink-secondary)] hover:text-[var(--ra-ink)]'
-            }`}
-          >
-            {item.name}
-          </button>
-        ))}
+    <motion.article {...cardMotion(card, 1)} className="flex min-h-0 min-w-0 flex-col gap-3 overflow-hidden rounded-3xl border border-black/8 bg-[#FAF9F6] p-4 shadow-[0_12px_35px_rgba(0,0,0,0.07)] lg:h-full">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="!text-lg !font-semibold">Target region</h2>
+        <ExampleLabel />
       </div>
-
-      <MarketMap selected={selectedRegion} />
-
-      <p className="mt-2 text-sm font-semibold tabular-nums text-[var(--ra-ink)]">
-        ₹{region.cpm} CPM <span className="text-[var(--ra-ink-secondary)]">·</span> {region.reach} reach
-      </p>
-      <p className="mt-1.5 text-xs leading-5 text-[var(--ra-ink-secondary)]">
-        Set budgets and placements for audiences in your chosen markets.
-      </p>
+      <div className="grid min-w-0 flex-1 items-center gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(180px,0.85fr)]">
+        <div className="flex min-w-0 flex-col gap-3">
+          <div role="group" aria-label="Choose a campaign region" className="flex flex-wrap gap-1.5">
+            {regions.map((item, index) => (
+              <button key={item.name} type="button" aria-pressed={selectedRegion === index} onClick={() => onSelect(index)} className={`min-h-8 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-green)] ${selectedRegion === index ? 'border-black bg-black text-white' : 'border-black/10 bg-white text-black/65 hover:text-black'}`}>
+                {item.name}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <p className="text-sm font-semibold tabular-nums">₹{region.cpm} CPM</p>
+            <p className="text-xs text-[var(--ra-ink-secondary)]">{region.reach} example reach</p>
+          </div>
+        </div>
+        <PaperSketch src="/bento/region.webp" alt="Hand-drawn map with a highlighted campaign target" className="h-36 w-full sm:h-40" />
+      </div>
     </motion.article>
   )
 }
 
-const HEADLINE_WORDS = [
-  { text: 'Manage' },
-  { text: 'campaign' },
-  { text: 'budgets' },
-  { text: 'and' },
-  { text: 'delivery' },
-  { text: 'from' },
-  { text: 'one', accent: true },
-  { text: 'workspace.', accent: true },
-]
-
-function WorkspaceCard() {
-  const { card, draw } = useMotionVariants()
-  const headingReveal = useScrollReveal(1)
+function BudgetChart({ budget, cpm, maxImpressions }: { budget: number; cpm: number; maxImpressions: number }) {
+  const points = Array.from({ length: 9 }, (_, index) => {
+    const x = 22 + index * 32
+    const value = (index / 8) * MAX_BUDGET
+    const impressions = (value / cpm) * 1_000
+    const y = 82 - (impressions / maxImpressions) * 64
+    return `${x},${y}`
+  }).join(' ')
+  const selectedX = 22 + ((budget - MIN_BUDGET) / (MAX_BUDGET - MIN_BUDGET)) * 256
+  const selectedY = 82 - (((budget / cpm) * 1_000) / maxImpressions) * 64
 
   return (
-    <motion.article
-      {...cardMotion(card, 1)}
-      className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-3xl bg-black p-5 text-white shadow-[0_16px_40px_rgba(0,0,0,0.12)]"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 size-52 rounded-full bg-transparent"
-      />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 320 100"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full"
-      >
-        <motion.path
-          variants={draw}
-          d="M0 90 C 40 80, 60 40, 100 55 S 170 20, 210 30 S 270 0, 320 10"
-          fill="none"
-          stroke="var(--ra-green-on-dark)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-        />
+    <div className="flex min-h-0 flex-1 flex-col rounded-xl border border-black/8 bg-white px-3 pb-2 pt-2">
+      <div className="mb-1 flex items-center justify-between gap-2"><p className="text-xs font-semibold">Impressions by budget</p><span className="text-[10px] text-black/50">Example estimate</span></div>
+      <svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label={`Estimated impressions increase with campaign budget. At ${currencyFormatter.format(budget)}: ${numberFormatter.format(Math.round((budget / cpm) * 1000))} impressions.`} className="min-h-0 w-full flex-1 overflow-hidden">
+        {[18, 50, 82].map((y) => <line key={y} x1="22" x2="278" y1={y} y2={y} stroke="rgba(0,0,0,0.08)" strokeDasharray="3 4" />)}
+        <line x1="22" x2="22" y1="12" y2="82" stroke="rgba(0,0,0,0.2)" />
+        <line x1="22" x2="278" y1="82" y2="82" stroke="rgba(0,0,0,0.2)" />
+        <polyline points={points} fill="none" stroke="var(--ra-green)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1={selectedX} x2={selectedX} y1="14" y2="82" stroke="rgba(0,0,0,0.32)" strokeDasharray="3 3" />
+        <circle cx={selectedX} cy={selectedY} r="5" fill="white" stroke="var(--ra-green)" strokeWidth="3" />
       </svg>
-
-      <h2 ref={headingReveal} className="relative max-w-[20ch]">
-        {HEADLINE_WORDS.map((word) => (
-          <span
-            key={word.text}
-            className={`inline-block ${word.accent ? 'text-[var(--ra-green-on-dark)]' : ''}`}
-          >
-            {word.text}
-            {'\u00A0'}
-          </span>
-        ))}
-      </h2>
-      <Link
-        href="/campaigns"
-        className="group relative mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-mint)]"
-      >
-        View campaigns
-        <ArrowRight
-          size={14}
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover:translate-x-1"
-        />
-      </Link>
-    </motion.article>
+      <div className="flex justify-between pl-5 text-[10px] tabular-nums text-black/50"><span>{currencyFormatter.format(MIN_BUDGET)}</span><span>Budget</span><span>{currencyFormatter.format(MAX_BUDGET)}</span></div>
+    </div>
   )
 }
 
-function EstimatorCard({ cpm }: { cpm: number }) {
-  const { card, grow } = useMotionVariants()
+function EstimatorCard({ selectedRegion }: { selectedRegion: number }) {
+  const { card } = useCardVariants()
   const [budget, setBudget] = useState(100_000)
   const [role, setRole] = useState<'advertiser' | 'publisher'>('advertiser')
   const ref = useRef<HTMLElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.25 })
-
+  const inView = useInView(ref, { once: true, amount: 0.2 })
+  const cpm = regions[selectedRegion].cpm
   const impressions = Math.round((budget / cpm) * 1_000)
   const clicks = Math.round(impressions * CTR)
-  const countedImpressions = useCountUp(impressions, inView)
-  const countedClicks = useCountUp(clicks, inView)
+  const publisherEarnings = Math.round(impressions * (cpm * PUBLISHER_PAYOUT_SHARE / 1_000))
+  const maxImpressions = MAX_BUDGET / cpm * 1_000
 
   return (
-    <motion.article
-      ref={ref}
-      {...cardMotion(card, 2)}
-      id="estimator"
-      aria-labelledby="estimator-title"
-      className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-black/8 bg-[#FAF9F6] p-4 shadow-[0_16px_45px_rgba(0,0,0,0.08)]"
-    >
-      <InkAiSparkSketch className="pointer-events-none absolute bottom-1 right-2 h-16 w-20 opacity-80" />
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h2 id="estimator-title" className="max-w-[20ch]">
-            Budget &amp; Yield Estimator
-          </h2>
-          <span className="mt-1 block text-xs font-medium text-[var(--ra-ink-secondary)]">Example data</span>
-        </div>
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-black/8 text-[var(--ra-green)]">
-          <MousePointer2 size={17} aria-hidden="true" />
-        </span>
+    <motion.article ref={ref} {...cardMotion(card, 0)} id="estimator" aria-labelledby="estimator-title" className="flex min-h-0 min-w-0 flex-col gap-3 overflow-hidden rounded-3xl border border-black/8 bg-[#FAF9F6] p-4 shadow-[0_16px_45px_rgba(0,0,0,0.08)] lg:h-full lg:scroll-mt-[112px]">
+      <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[minmax(0,1fr)_112px] sm:gap-3">
+        <div><h2 id="estimator-title" className="!text-lg !font-semibold">Budget &amp; Yield Estimator</h2><span className="mt-1 block text-[11px] font-medium text-[var(--ra-ink-secondary)]">Example data · {regions[selectedRegion].name}</span></div>
+        <PaperSketch src="/bento/estimator.webp" alt="Hand-drawn advertiser estimating a campaign from a phone" className="h-20 w-full" />
       </div>
 
-      <div
-        role="group"
-        aria-label="Choose estimator view"
-        className="mt-3 inline-flex w-fit rounded-full border border-black/8 bg-[var(--ra-bg)] p-0.5"
-      >
-        {(['advertiser', 'publisher'] as const).map((value) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={role === value}
-            onClick={() => setRole(value)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] ${
-              role === value
-                ? 'bg-[var(--ra-dark)] text-white'
-                : 'text-[var(--ra-ink-secondary)] hover:text-[var(--ra-ink)]'
-            }`}
-          >
-            {value === 'advertiser' ? 'Advertiser' : 'Publisher'}
-          </button>
-        ))}
+      <div role="group" aria-label="Choose estimator view" className="inline-flex w-fit rounded-full border border-black/8 bg-white p-0.5">
+        {(['advertiser', 'publisher'] as const).map((value) => <button key={value} type="button" aria-pressed={role === value} onClick={() => setRole(value)} className={`min-h-8 rounded-full px-3.5 text-xs font-semibold capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-green)] ${role === value ? 'bg-black text-white' : 'text-black/60 hover:text-black'}`}>{value}</button>)}
+      </div>
+      <div className="rounded-xl bg-white p-2">
+        <div className="flex items-end justify-between gap-2"><div><label htmlFor="ra-budget-range" className="text-[11px] font-medium text-[var(--ra-ink-secondary)]">Campaign budget</label><p className="text-lg font-semibold tabular-nums tracking-tight">{currencyFormatter.format(budget)}</p></div><span className="pb-1 text-[10px] text-black/50">INR</span></div>
+        <input id="ra-budget-range" type="range" min={MIN_BUDGET} max={MAX_BUDGET} step={BUDGET_STEP} value={budget} onChange={(event) => setBudget(Number(event.target.value))} className="mt-2 h-2 w-full cursor-pointer accent-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-green)] focus-visible:ring-offset-2" />
+        <div className="mt-0.5 flex justify-between text-[10px] tabular-nums text-[var(--ra-ink-secondary)]"><span>{currencyFormatter.format(MIN_BUDGET)}</span><span>{currencyFormatter.format(MAX_BUDGET)}</span></div>
       </div>
 
-      <div className="mt-3 rounded-2xl bg-[var(--ra-bg)] p-3">
-        <div className="flex items-end justify-between gap-2">
-          <div>
-            <label htmlFor="ra-budget-range" className="text-xs font-medium text-[var(--ra-ink-secondary)]">
-              Campaign budget
-            </label>
-            <p className="text-xl font-semibold tabular-nums tracking-tight text-[var(--ra-ink)]">
-              {currencyFormatter.format(budget)}
-            </p>
-          </div>
-          <span className="pb-1 text-xs text-[var(--ra-ink-secondary)]">INR</span>
-        </div>
-        <input
-          id="ra-budget-range"
-          type="range"
-          min={MIN_BUDGET}
-          max={MAX_BUDGET}
-          step={BUDGET_STEP}
-          value={budget}
-          onChange={(event) => setBudget(Number(event.target.value))}
-          className="mt-2 h-2 w-full cursor-pointer accent-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
-        />
-        <div className="mt-0.5 flex justify-between text-[11px] tabular-nums text-[var(--ra-ink-secondary)]">
-          <span>{currencyFormatter.format(MIN_BUDGET)}</span>
-          <span>{currencyFormatter.format(MAX_BUDGET)}</span>
-        </div>
+      <BudgetChart budget={budget} cpm={cpm} maxImpressions={maxImpressions} />
+      <div className="grid grid-cols-2 gap-2">
+        <div className="rounded-xl bg-white p-2"><p className="text-[10px] text-black/55">Estimated impressions</p><p className="text-sm font-semibold tabular-nums">{numberFormatter.format(inView ? impressions : 0)}</p></div>
+        <div className="rounded-xl bg-white p-2"><p className="text-[10px] text-black/55">{role === 'advertiser' ? 'Estimated clicks' : 'Publisher earnings'}</p><p className="text-sm font-semibold tabular-nums">{role === 'advertiser' ? numberFormatter.format(inView ? clicks : 0) : currencyFormatter.format(inView ? publisherEarnings : 0)}</p></div>
       </div>
-
-      <div className="mt-3 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-[var(--ra-ink)]">Estimated</h3>
-        <span className="text-xs text-[var(--ra-ink-secondary)]">
-          {role === 'advertiser' ? 'Campaign reach' : 'Placement potential'}
-        </span>
-      </div>
-
-      {/* Decorative split bar; grows in once the card is visible. */}
-      <div aria-hidden="true" className="mt-2 flex gap-1.5">
-        <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[5] rounded-full bg-black" />
-        <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[3] rounded-full bg-[var(--ra-green)]" />
-        <motion.span variants={grow} style={{ originX: 0 }} className="h-1.5 flex-[2] rounded-full bg-black/12" />
-      </div>
-
-      <dl className="mt-2 divide-y divide-black/8 border-t border-black/8">
-        <div className="flex items-center justify-between gap-3 py-2">
-          <dt className="flex items-center text-sm text-[var(--ra-green)]">
-            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-black" />
-            Impressions
-          </dt>
-          <dd className="text-sm font-semibold tabular-nums text-[var(--ra-ink)]">
-            {numberFormatter.format(countedImpressions)}
-          </dd>
-        </div>
-        <div className="flex items-center justify-between gap-3 py-2">
-          <dt className="flex items-center text-sm text-[var(--ra-ink-secondary)]">
-            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-[var(--ra-green)]" />
-            Clicks
-          </dt>
-          <dd className="text-sm font-semibold tabular-nums text-[var(--ra-ink)]">
-            {numberFormatter.format(countedClicks)}
-          </dd>
-        </div>
-      </dl>
+      {role === 'publisher' && <p className="mt-2 text-[10px] leading-4 text-black/55">Illustrative 70% publisher share of modeled CPM; actual payout rates are not connected.</p>}
     </motion.article>
   )
 }
 
+const PUBLISHER_TAG = '<div class="rva-ad-slot" data-placement="pub-slot-001"></div>\n<script async src="https://cdn.rivinityads.example/ads.js" data-placement="pub-slot-001"></script>'
+const PUBLISHER_TAG_PREVIEW = '<div data-placement="pub-slot-001"></div>\n<script async src="/ads.js"\n  data-placement="pub-slot-001"></script>'
+
 function PublisherStudioCard() {
-  const { card, rise } = useMotionVariants()
+  const { card } = useCardVariants()
+  const [copyStatus, setCopyStatus] = useState('')
+
+  async function copyTag() {
+    try {
+      await navigator.clipboard.writeText(PUBLISHER_TAG)
+      setCopyStatus('Tag copied.')
+    } catch {
+      setCopyStatus('Clipboard unavailable. Select and copy the sample tag.')
+    }
+  }
 
   return (
-    <motion.article
-      {...cardMotion(card, 3)}
-      className="relative flex flex-1 flex-col overflow-hidden rounded-3xl border border-black/12 bg-[#FAF9F6] p-4"
-    >
-      <InkAdvertiserSketch className="pointer-events-none absolute bottom-1 right-2 h-14 w-16 opacity-80" />
-      <motion.div
-        variants={rise}
-        className="rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
-      >
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="size-1.5 rounded-full bg-black/45" />
-          <span className="size-1.5 rounded-full bg-black/20" />
-          <span className="size-1.5 rounded-full bg-black/8" />
+    <motion.article {...cardMotion(card, 2)} className="flex h-full min-h-0 min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-black/12 bg-[#FAF9F6] p-4 shadow-[0_10px_28px_rgba(0,0,0,0.05)]">
+      <div className="flex min-h-0 flex-col gap-2">
+        <div className="flex items-center justify-between gap-3"><h2 className="!text-lg !font-semibold">Publisher tag</h2><ExampleLabel /></div>
+        <PaperSketch src="/bento/tag.webp" alt="Hand-drawn publisher viewing an ad placement on a laptop" className="h-20 w-full" />
+        <div className="overflow-hidden rounded-xl border border-black/12 bg-white">
+          <div className="flex items-center justify-between gap-2 border-b border-black/8 px-2 py-1"><p role={copyStatus ? 'status' : undefined} className="text-[10px] font-semibold">{copyStatus || 'Sample placement code'}</p><button type="button" onClick={copyTag} className="inline-flex min-h-7 shrink-0 items-center gap-1 rounded-md border border-black/12 px-2 text-[10px] font-semibold hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-green)]"><Copy size={12} aria-hidden="true" />Copy</button></div>
+          <pre className="overflow-hidden whitespace-pre-wrap break-all bg-black p-2 text-[9px] leading-3 text-white"><code>{PUBLISHER_TAG_PREVIEW}</code></pre>
         </div>
-        <p className="mt-2 font-mono text-[10px] leading-4 text-[var(--ra-ink)]">
-          <span className="text-black/60">&lt;script</span> src=
-          <span className="text-[var(--ra-ink)]">&quot;/publisher.js&quot;</span>
-          <br />
-          <span className="text-black/60">&gt;&lt;/script&gt;</span>
-          <span
-            aria-hidden="true"
-            className="ml-0.5 inline-block h-2.5 w-px translate-y-0.5 animate-pulse bg-black"
-          />
-        </p>
-      </motion.div>
-      <p className="mt-3 text-xs leading-5 text-[var(--ra-ink-secondary)]">
-        Create and manage publisher tags for your inventory.
-      </p>
-      <Link
-        href="/publisher/placements"
-        className="group mt-auto inline-flex w-fit items-center gap-2 pt-2 text-sm font-semibold text-[var(--ra-ink)] hover:text-[var(--ra-ink-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
-      >
-        Open script studio
-        <ArrowRight
-          size={14}
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover:translate-x-1"
-        />
-      </Link>
+        <p className="text-[9px] leading-3 text-[var(--ra-ink-secondary)]">Sample only; the reserved .example delivery endpoint is not connected.</p>
+      </div>
+      <Link href="/publisher/placements" className="group inline-flex w-fit items-center gap-1.5 pt-2 text-xs font-semibold text-[var(--ra-ink)] hover:text-[var(--ra-green)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-green)]">Open script studio <ArrowRight size={13} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>
     </motion.article>
   )
 }
 
 const PREFLIGHT_CHECKS = ['Format', 'Policy', 'Landing page'] as const
+type CheckStatus = 'queued' | 'checking' | 'passed'
 
 function PreFlightCard() {
-  const { card, rise, pop } = useMotionVariants()
+  const { card } = useCardVariants()
+  const ref = useRef<HTMLElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.25 })
+  const [checkState, setCheckState] = useState<Record<(typeof PREFLIGHT_CHECKS)[number], CheckStatus>>({ Format: 'queued', Policy: 'queued', 'Landing page': 'queued' })
+
+  useEffect(() => {
+    if (!inView) return
+    const timers: number[] = []
+    PREFLIGHT_CHECKS.forEach((label, index) => {
+      timers.push(window.setTimeout(() => setCheckState((current) => ({ ...current, [label]: 'checking' })), index * 650))
+      timers.push(window.setTimeout(() => setCheckState((current) => ({ ...current, [label]: 'passed' })), index * 650 + 420))
+    })
+    return () => timers.forEach(window.clearTimeout)
+  }, [inView])
 
   return (
-    <motion.article
-      {...cardMotion(card, 4)}
-      className="relative flex flex-1 flex-col overflow-hidden rounded-3xl border border-black/12 bg-[#FAF9F6] p-4"
-    >
-      <InkEmptyStateSketch className="pointer-events-none absolute bottom-1 right-2 h-14 w-16 opacity-80" />
-      <div className="rounded-xl border border-black/8 bg-white p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
-        <div className="flex items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-lg bg-[var(--ra-green)] text-white">
-            <ShieldCheck size={17} aria-hidden="true" />
-          </span>
-          <div>
-            <p className="text-sm font-semibold text-[var(--ra-ink)]">Creative checks</p>
-            <p className="text-[11px] text-[var(--ra-ink-secondary)]">Ready for review</p>
-          </div>
-        </div>
-        <ul className="mt-2.5 space-y-1.5">
-          {PREFLIGHT_CHECKS.map((label) => (
-            <motion.li
-              key={label}
-              variants={rise}
-              className="flex items-center gap-2 text-xs font-medium text-[var(--ra-ink)]"
-            >
-              <motion.span
-                variants={pop}
-                className="grid size-4 place-items-center rounded-full bg-[var(--ra-green)] text-white"
-              >
-                <Check size={10} strokeWidth={3} aria-hidden="true" />
-              </motion.span>
-              {label}
-            </motion.li>
-          ))}
+    <motion.article ref={ref} {...cardMotion(card, 3)} className="flex h-full min-h-0 min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-black/12 bg-[#FAF9F6] p-4 shadow-[0_10px_28px_rgba(0,0,0,0.05)]">
+      <div className="flex min-h-0 flex-col gap-2">
+        <div className="flex items-center justify-between gap-3"><h2 className="!text-lg !font-semibold">Creative checks</h2><ExampleLabel /></div>
+        <PaperSketch src="/bento/checks.webp" alt="Hand-drawn creative being reviewed on a checklist" className="h-20 w-full" />
+        <ul aria-label="Sample creative checks" className="space-y-1">
+          {PREFLIGHT_CHECKS.map((label) => {
+            const status = checkState[label]
+            return <li key={label} className="flex items-center justify-between gap-3 text-[11px]"><span className="flex items-center gap-2"><span className={`grid size-5 place-items-center rounded-full ${status === 'passed' ? 'bg-[var(--ra-green)] text-white' : status === 'checking' ? 'bg-black/8 text-black' : 'bg-black/5 text-black/35'}`}>{status === 'passed' ? <Check size={12} strokeWidth={3} aria-hidden="true" /> : status === 'checking' ? <LoaderCircle size={12} className="animate-spin" aria-hidden="true" /> : <span className="size-1.5 rounded-full bg-current" />}</span>{label}</span><span className="text-[10px] font-medium text-black/50">{status === 'passed' ? 'Passed' : status === 'checking' ? 'Checking' : 'Queued'}</span></li>
+          })}
         </ul>
+        <p className="text-[9px] leading-3 text-[var(--ra-ink-secondary)]">Example preview only; every creative is reviewed before it goes live.</p>
       </div>
-      <p className="mt-3 text-xs leading-5 text-[var(--ra-ink-secondary)]">
-        Preview a creative and catch issues before launch.
-      </p>
-      <Link
-        href="/ad-tester"
-        className="group mt-auto inline-flex w-fit items-center gap-2 pt-2 text-sm font-semibold text-[var(--ra-ink)] hover:text-[var(--ra-ink-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
-      >
-        Test an ad
-        <ArrowRight
-          size={14}
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover:translate-x-1"
-        />
-      </Link>
+      <Link href="/ad-tester" className="group inline-flex w-fit items-center gap-2 pt-2 text-xs font-semibold text-[var(--ra-ink)] hover:text-[var(--ra-green)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-green)]">Test an ad <ArrowRight size={13} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>
     </motion.article>
   )
 }
 
 export function FeatureBento() {
-  // Lifted here so the region pills also drive the estimator's CPM.
   const [selectedRegion, setSelectedRegion] = useState(0)
 
   return (
-    <section
-      id="consoles"
-      aria-label="RivinityADS platform tools"
-      className="mx-auto flex min-h-[calc(100svh-5rem)] w-full max-w-7xl flex-col justify-center scroll-mt-28 px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
-    >
-      <div className="grid items-stretch gap-3 lg:grid-cols-[0.92fr_1.16fr_0.92fr]">
-        <div className="flex flex-col gap-3">
-          <CampaignCard selectedRegion={selectedRegion} onSelect={setSelectedRegion} />
-          <WorkspaceCard />
-        </div>
-        <EstimatorCard cpm={regions[selectedRegion].cpm} />
-        <div className="flex flex-col gap-3">
-          <PublisherStudioCard />
-          <PreFlightCard />
+    <section id="consoles" aria-label="RivinityADS platform tools" className="mx-auto w-full max-w-7xl scroll-mt-[100px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-2">
+      <div className="grid min-h-0 grid-cols-1 items-stretch gap-4 lg:h-[clamp(520px,calc(100vh-120px),640px)] lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-3">
+        <div className="min-h-0 lg:col-start-1 lg:col-end-2 lg:row-start-1 lg:row-end-3 lg:h-full"><EstimatorCard selectedRegion={selectedRegion} /></div>
+        <div className="min-h-0 lg:col-start-2 lg:col-end-3 lg:row-start-1 lg:row-end-2 lg:h-full"><RegionCard selectedRegion={selectedRegion} onSelect={setSelectedRegion} /></div>
+        <div className="grid min-h-0 min-w-0 grid-cols-1 items-stretch gap-4 lg:col-start-2 lg:col-end-3 lg:row-start-2 lg:row-end-3 lg:h-full lg:grid-cols-2 lg:gap-3">
+          <div className="lg:col-start-1 lg:row-start-1 lg:h-full"><PublisherStudioCard /></div>
+          <div className="lg:col-start-2 lg:row-start-1 lg:h-full"><PreFlightCard /></div>
         </div>
       </div>
     </section>
