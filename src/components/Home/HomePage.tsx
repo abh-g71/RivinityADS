@@ -1,6 +1,8 @@
 import { FeatureBento } from '@/components/landing-v2/FeatureBento'
 import { Hero } from '@/components/landing-v2/Hero'
 import { CampaignSections } from '@/components/landing-v2/CampaignSections'
+import { CampaignSetupCanvas } from '@/components/landing-v2/CampaignSetupCanvas'
+import { PlatformWorkflowTabs } from '@/components/landing-v2/PlatformWorkflowTabs'
 import { LandingProductSections } from '@/components/landing-v2/LandingProductSections'
 import { PlatformAtWork } from '@/components/landing-v2/PlatformAtWork'
 import { BuiltForAdOperations } from '@/components/landing-v2/BuiltForAdOperations'
@@ -19,6 +21,8 @@ export function HomePage() {
         <Hero />
         <DashboardPreview />
         <CampaignSections />
+        <CampaignSetupCanvas />
+        <PlatformWorkflowTabs />
         <LandingProductSections />
         <PlatformAtWork />
         <BuiltForAdOperations />
