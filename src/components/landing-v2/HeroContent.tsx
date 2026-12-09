@@ -14,17 +14,17 @@ export function HeroContent() {
       <div className="mx-auto max-w-4xl">
         <h1
           id="hero-title"
-          className="landing-hero-heading mx-auto mt-0 max-w-4xl text-[clamp(32px,4.17vw,60px)] font-semibold leading-[1] tracking-[-0.045em] text-[var(--landing-heading)]"
+          className="landing-load-headline landing-hero-heading mx-auto mt-0 max-w-4xl text-[clamp(32px,4.17vw,60px)] font-semibold leading-[1] tracking-[-0.045em] text-[var(--landing-heading)]"
         >
           Reach the right people.
           <span className="block text-[var(--landing-heading)]">
             Anywhere.
           </span>
         </h1>
-        <p className="landing-subcopy mx-auto !mt-2 text-[var(--landing-body)]">
+        <p className="landing-load-subcopy landing-subcopy mx-auto !mt-2 text-[var(--landing-body)]">
           Target audiences by city or region worldwide. Fund by card, UPI, or wallet, and pay publishers directly.
         </p>
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <div className="landing-load-actions mt-5 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/campaigns/new"
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--landing-primary)] px-6 text-sm font-semibold text-[var(--landing-primary-foreground)] shadow-[0_6px_18px_rgba(249,115,22,0.2)] transition-transform hover:-translate-y-0.5 hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] focus-visible:ring-offset-2"

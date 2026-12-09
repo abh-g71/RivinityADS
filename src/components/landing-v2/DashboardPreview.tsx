@@ -1,7 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { motion } from 'motion/react'
+import { useState } from 'react'
 import {
   BarChart3,
   CreditCard,
@@ -10,7 +9,7 @@ import {
   Layers,
   Search,
 } from 'lucide-react'
-import { useCountUp, useScrollReveal } from '@/components/landing-v2/useScrollReveal'
+import { useScrollReveal } from '@/components/landing-v2/useScrollReveal'
 
 type Metric = 'Earnings' | 'Impressions' | 'Clicks'
 
@@ -34,79 +33,50 @@ const chartPaths: Record<Metric, { current: string; previous: string }> = {
 
 function CountValue({
   target,
-  active,
-  reducedMotion,
   format,
 }: {
   target: number
-  active: boolean
-  reducedMotion: boolean
   format: (value: number) => string
 }) {
-  const value = useCountUp(target, active && !reducedMotion)
-  return <>{format(reducedMotion ? target : value)}</>
+  return <>{format(target)}</>
 }
 
 function TrendBadge({ value }: { value: string }) {
-  const down = value.startsWith('-')
   return (
-    <span
-      className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-medium tabular-nums ${
-        down
-          ? 'bg-black/8 text-black/65'
-          : 'bg-[var(--ra-green)]/10 text-[var(--ra-green)]'
-      }`}
-    >
+    <span className="shrink-0 rounded-full bg-orange-50 px-2 py-1 text-[10px] font-medium tabular-nums text-orange-700">
       {value}
     </span>
   )
 }
 
-function TrendChart({
-  metric,
-  replay,
-  active,
-  reducedMotion,
-}: {
-  metric: Metric
-  replay: number
-  active: boolean
-  reducedMotion: boolean
-}) {
+function TrendChart({ metric }: { metric: Metric }) {
   const paths = chartPaths[metric]
   const area = `${paths.current} L576 184 L24 184 Z`
-  const ready = active || reducedMotion
 
   return (
     <svg
-      key={`${metric}-${replay}`}
+      key={metric}
       viewBox="0 0 600 190"
       preserveAspectRatio="none"
       className="h-full min-h-0 w-full"
       role="img"
       aria-label={`${metric} for the current and previous periods`}
     >
-      <path d={area} fill="rgba(0,0,0,0.04)" />
-      <motion.path
+      <path d={area} fill="rgba(249,115,22,0.07)" />
+      <path
         d={paths.previous}
         fill="none"
-        stroke="rgba(0,0,0,0.3)"
+        stroke="#CBD5E1"
         strokeWidth="2"
         strokeDasharray="5 6"
         strokeLinecap="round"
-        initial={reducedMotion ? false : { pathLength: 0 }}
-        animate={{ pathLength: ready ? 1 : 0 }}
-        transition={{ duration: reducedMotion ? 0 : 0.9, delay: reducedMotion ? 0 : 0.08 }}
       />
-      <motion.path
+      <path
         d={paths.current}
         fill="none"
-        stroke="var(--ra-ink)"
+        stroke="var(--landing-primary)"
         strokeWidth="2.5"
         strokeLinecap="round"
-        initial={reducedMotion ? false : { pathLength: 0 }}
-        animate={{ pathLength: ready ? 1 : 0 }}
-        transition={{ duration: reducedMotion ? 0 : 1, delay: reducedMotion ? 0 : 0.12 }}
       />
     </svg>
   )
@@ -131,18 +101,8 @@ const navGroups = [
 ]
 
 export function DashboardPreview() {
-  const [visible, setVisible] = useState(false)
-  const [chartActive, setChartActive] = useState(false)
   const [metric, setMetric] = useState<Metric>('Earnings')
-  const [replay, setReplay] = useState(0)
-  const reducedMotion = useReducedMotionPreference()
-  const sectionRef = useScrollReveal(0, setVisible)
-
-  useEffect(() => {
-    if (!visible || reducedMotion) return
-    const timer = window.setTimeout(() => setChartActive(true), 900)
-    return () => window.clearTimeout(timer)
-  }, [reducedMotion, visible])
+  const sectionRef = useScrollReveal()
 
   const stats = [
     { label: 'Earnings', value: 7860, format: (value: number) => `₹${currencyFormat.format(value)}`, trend: '+12.6%' },
@@ -161,44 +121,39 @@ export function DashboardPreview() {
 
   function selectMetric(next: Metric) {
     setMetric(next)
-    setReplay((value) => value + 1)
   }
 
   return (
     <section
       ref={sectionRef}
       id="dashboard-preview"
-      className="flex min-h-svh items-center bg-white pt-[104px] pb-16 text-[var(--ra-ink)] lg:h-svh lg:min-h-0 lg:overflow-hidden"
+      className="bg-white px-4 py-16 text-[var(--landing-heading)] sm:px-6 sm:py-20 lg:px-8"
     >
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header className="mb-10 flex items-end justify-between gap-3">
+      <div className="mx-auto w-full max-w-7xl">
+        <header className="mb-7 flex flex-wrap items-end justify-between gap-3 sm:mb-9">
           <h2>Your campaigns, at a glance</h2>
-          <span className="shrink-0 text-xs font-medium text-black/55">Example data</span>
+          <span className="shrink-0 text-xs font-medium text-[var(--landing-body)]">Example data</span>
         </header>
 
-        <div className="overflow-hidden rounded-2xl border border-black/10 bg-white lg:flex lg:h-[min(60svh,calc(100svh_-_252px),540px)]">
-          <motion.aside
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: visible ? 1 : 0, y: visible || reducedMotion ? 0 : 12 }}
-            transition={{ duration: reducedMotion ? 0 : 0.45 }}
-            className="hidden w-[170px] shrink-0 flex-col border-r border-black/10 p-3 lg:flex"
-          >
+        <div className="rounded-3xl border border-slate-200 bg-slate-50 p-2 shadow-[0_12px_36px_rgba(15,23,42,0.06)] sm:p-4">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white lg:flex">
+          <aside className="hidden w-[170px] shrink-0 flex-col border-r border-slate-200 bg-slate-50/60 p-3 lg:flex">
             <div className="flex items-center gap-2 px-1 py-1.5">
-              <span className="grid size-8 place-items-center rounded-full bg-black text-sm font-semibold text-white">R</span>
+              <span className="grid size-8 place-items-center rounded-full bg-[var(--landing-primary)] text-sm font-semibold text-white">R</span>
               <span className="text-xs font-semibold">RivinityADS</span>
             </div>
             <nav aria-label="Dashboard preview" className="mt-5 space-y-4">
-              <div className="rounded-full bg-black px-3 py-2 text-white">
+              <div className="rounded-full bg-orange-50 px-3 py-2 text-orange-700">
                 <span className="flex items-center gap-2 text-xs font-medium">
                   <LayoutDashboard size={14} aria-hidden="true" /> Dashboard
                 </span>
               </div>
               {navGroups.map((group) => (
                 <div key={group.title}>
-                  <p className="px-2 text-[9px] font-semibold tracking-[0.12em] text-black/40">{group.title}</p>
+                  <p className="px-2 text-[9px] font-semibold tracking-[0.12em] text-slate-400">{group.title}</p>
                   <ul className="mt-1 space-y-0.5">
                     {group.items.map(({ label, Icon }) => (
-                      <li key={label} className="flex items-center gap-2 rounded-full px-2 py-1.5 text-[11px] text-black/65">
+                      <li key={label} className="flex items-center gap-2 rounded-full px-2 py-1.5 text-[11px] text-slate-600">
                         <Icon size={13} aria-hidden="true" /> {label}
                       </li>
                     ))}
@@ -206,55 +161,38 @@ export function DashboardPreview() {
                 </div>
               ))}
             </nav>
-          </motion.aside>
+          </aside>
 
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: visible ? 1 : 0, y: visible || reducedMotion ? 0 : 12 }}
-            transition={{ duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : 0.06 }}
-            className="flex min-w-0 flex-1 flex-col p-3 sm:p-4"
-          >
+          <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-sm font-semibold">Publisher Console</h3>
-              <label className="flex h-8 w-40 items-center gap-2 rounded-full border border-black/10 px-3 text-black/40 sm:w-52">
+              <label className="flex h-8 w-40 items-center gap-2 rounded-full border border-slate-200 px-3 text-slate-400 sm:w-52">
                 <Search size={13} aria-hidden="true" />
-                <input aria-label="Search pages" placeholder="Search pages" className="min-w-0 flex-1 bg-transparent text-xs text-black placeholder:text-black/40 focus:outline-none" />
+                <input aria-label="Search pages" placeholder="Search pages" className="min-w-0 flex-1 bg-transparent text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none" />
               </label>
             </div>
 
             <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
-              {stats.map((stat, index) => (
-                <motion.article
+              {stats.map((stat) => (
+                <article
                   key={stat.label}
-                  initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: visible ? 1 : 0, y: visible || reducedMotion ? 0 : 12 }}
-                  transition={{ duration: reducedMotion ? 0 : 0.4, delay: reducedMotion ? 0 : 0.14 + index * 0.07 }}
-                  className="min-w-0 rounded-xl border border-black/10 bg-white p-2.5 sm:p-3"
+                  className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:p-3"
                 >
-                  <p className="text-[10px] text-black/55 sm:text-xs">{stat.label}</p>
+                  <p className="text-[10px] text-slate-500 sm:text-xs">{stat.label}</p>
                   <div className="mt-1 flex flex-wrap items-center justify-between gap-1">
                     <p className="font-sans text-base font-semibold tabular-nums sm:text-lg">
-                      <CountValue
-                        key={stat.label}
-                        target={stat.value}
-                        active={visible}
-                        reducedMotion={reducedMotion}
-                        format={stat.format}
-                      />
+                      <CountValue target={stat.value} format={stat.format} />
                     </p>
                     <TrendBadge value={stat.trend} />
                   </div>
-                </motion.article>
+                </article>
               ))}
             </div>
 
             <div className="mt-3 grid gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1.6fr)_minmax(250px,1fr)]">
-              <motion.section
-                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: visible ? 1 : 0, y: visible || reducedMotion ? 0 : 14 }}
-                transition={{ duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : 0.48 }}
+              <section
                 aria-label="Publisher performance"
-                className="flex min-h-[240px] min-w-0 flex-col rounded-xl border border-black/10 p-3 sm:p-4 lg:min-h-0"
+                className="flex min-h-[240px] min-w-0 flex-col rounded-xl border border-slate-200 p-3 sm:p-4 lg:min-h-0"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div role="group" aria-label="Performance metric" className="flex items-center gap-1">
@@ -264,89 +202,59 @@ export function DashboardPreview() {
                         type="button"
                         aria-pressed={metric === item}
                         onClick={() => selectMetric(item)}
-                        className={`rounded-full px-3 py-1.5 text-[10px] font-medium sm:text-xs ${metric === item ? 'bg-black text-white' : 'text-black/60 hover:bg-black/5'}`}
+                        className={`rounded-full px-3 py-1.5 text-[10px] font-medium sm:text-xs ${metric === item ? 'bg-[var(--landing-primary)] text-white' : 'text-slate-600 hover:bg-orange-50 hover:text-orange-700'}`}
                       >
                         {item}
                       </button>
                     ))}
                   </div>
-                  <div className="flex items-center gap-3 text-[9px] text-black/55 sm:text-[10px]">
-                    <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-black" aria-hidden="true" />This period</span>
-                    <span className="flex items-center gap-1.5"><span className="w-4 border-t border-dashed border-black/35" aria-hidden="true" />Previous</span>
+                  <div className="flex items-center gap-3 text-[9px] text-slate-500 sm:text-[10px]">
+                    <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[var(--landing-primary)]" aria-hidden="true" />This period</span>
+                    <span className="flex items-center gap-1.5"><span className="w-4 border-t border-dashed border-slate-300" aria-hidden="true" />Previous</span>
                   </div>
                 </div>
                 <p className="mt-3 text-base font-semibold tabular-nums sm:text-lg">
-                  <CountValue
-                    key={`chart-value-${replay}`}
-                    target={chartTotal}
-                    active={chartActive}
-                    reducedMotion={reducedMotion}
-                    format={formatChartTotal}
-                  />{' '}
-                  <span className="text-xs font-normal text-black/55 sm:text-sm">in the last 30 days</span>
+                  <CountValue target={chartTotal} format={formatChartTotal} />{' '}
+                  <span className="text-xs font-normal text-slate-500 sm:text-sm">in the last 30 days</span>
                 </p>
                 <div className="mt-2 min-h-0 flex-1">
-                  <TrendChart metric={metric} replay={replay} active={chartActive} reducedMotion={reducedMotion} />
+                  <TrendChart metric={metric} />
                 </div>
-              </motion.section>
+              </section>
 
-              <motion.div
-                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: visible ? 1 : 0, y: visible || reducedMotion ? 0 : 14 }}
-                transition={{ duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : 0.55 }}
-                className="grid gap-3 sm:grid-cols-2 lg:flex lg:flex-col"
-              >
-                <section aria-label="Next payout" className="rounded-xl border border-black/10 p-3 sm:p-4">
+              <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:flex-col">
+                <section aria-label="Next payout" className="rounded-xl border border-slate-200 p-3 sm:p-4">
                   <h3 className="text-xs font-semibold sm:text-sm">Next payout</h3>
                   <p className="mt-2 text-lg font-semibold tabular-nums sm:text-xl">₹7,860 / ₹10,000</p>
-                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/8">
-                    <motion.div
-                      initial={{ width: reducedMotion ? '79%' : '0%' }}
-                      animate={{ width: chartActive || reducedMotion ? '79%' : '0%' }}
-                      transition={{ duration: reducedMotion ? 0 : 0.8, delay: reducedMotion ? 0 : 0.8 }}
-                      className="h-full rounded-full bg-[var(--ra-green)]"
-                    />
+                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-full rounded-full bg-[var(--landing-primary)]" style={{ width: '79%' }} />
                   </div>
-                  <p className="mt-2 text-[10px] text-black/55 sm:text-xs">79% of the minimum payout.</p>
+                  <p className="mt-2 text-[10px] text-slate-500 sm:text-xs">79% of the minimum payout.</p>
                 </section>
 
-                <section aria-label="Tasks to complete" className="rounded-xl border border-black/10 p-3 sm:p-4 lg:flex-1">
+                <section aria-label="Tasks to complete" className="rounded-xl border border-slate-200 p-3 sm:p-4 lg:flex-1">
                   <h3 className="text-xs font-semibold sm:text-sm">Tasks to complete</h3>
-                  <ul className="mt-1 divide-y divide-black/10">
+                  <ul className="mt-1 divide-y divide-slate-100">
                     {[
                       { label: 'Site is in review', action: 'View' },
                       { label: 'Add a payout method', action: 'Add' },
                     ].map((task) => (
                       <li key={task.label} className="flex items-center justify-between gap-2 py-2.5">
-                        <span className="min-w-0 text-[11px] text-black/70 sm:text-xs">{task.label}</span>
-                        <button type="button" className="shrink-0 rounded-full border border-black/10 px-3 py-1 text-[10px] font-medium sm:text-xs">
+                        <span className="min-w-0 text-[11px] text-slate-600 sm:text-xs">{task.label}</span>
+                        <button type="button" className="shrink-0 rounded-full border border-slate-200 px-3 py-1 text-[10px] font-medium text-slate-700 hover:border-orange-200 hover:text-orange-700 sm:text-xs">
                           {task.action}
                         </button>
                       </li>
                     ))}
                   </ul>
                 </section>
-              </motion.div>
+              </div>
             </div>
-          </motion.div>
+          </div>
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-function useReducedMotionPreference() {
-  // useScrollReveal handles the reduced-motion reveal path; this hook keeps
-  // every child transition at its final state when the preference is enabled.
-  const [reducedMotion, setReducedMotion] = useState(false)
-
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReducedMotion(query.matches)
-    update()
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-
-  return reducedMotion
-}

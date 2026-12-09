@@ -68,7 +68,7 @@ export function Navbar() {
   const isActive = (href: string) => href.startsWith('/#') && href.slice(2) === active
 
   return (
-    <header className="sticky top-4 z-50 px-3 sm:px-6">
+    <header className="landing-load-navbar sticky top-4 z-50 px-3 sm:px-6">
       <div
         className={`mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 rounded-full px-4 transition-colors duration-300 sm:px-6 ${GLASS} ${
           scrolled ? 'shadow-[0_8px_32px_rgba(15,23,42,0.1)]' : ''

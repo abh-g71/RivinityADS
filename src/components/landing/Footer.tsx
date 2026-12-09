@@ -37,7 +37,7 @@ const landingColumns = [
 function LandingFooter() {
   return (
     <div className="landing-footer-shell">
-      <section className="landing-cta-section" aria-labelledby="landing-cta-title">
+      <section className="landing-cta-section" aria-labelledby="landing-cta-title" data-landing-scroll-reveal>
         <div className="landing-cta-card">
           <div className="landing-cta-glow" aria-hidden="true" />
           <div className="landing-cta-content">

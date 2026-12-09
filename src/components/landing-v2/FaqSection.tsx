@@ -28,6 +28,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-title"
+      data-landing-scroll-reveal
       className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
     >
       <div className="mx-auto w-full max-w-5xl">
@@ -42,7 +43,7 @@ export function FaqSection() {
             const panelId = `landing-faq-panel-${index}`
 
             return (
-              <article key={item.question} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_6px_20px_rgba(15,23,42,0.035)]">
+              <article key={item.question} className="landing-faq-card overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_6px_20px_rgba(15,23,42,0.035)]">
                 <h3>
                   <button
                     id={buttonId}

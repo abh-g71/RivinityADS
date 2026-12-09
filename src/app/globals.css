@@ -247,6 +247,126 @@ body {
   filter: blur(18px);
   pointer-events: none;
   transform: translateX(-50%);
+  animation: landing-glow-drift 12s ease-in-out infinite;
+}
+
+@keyframes landing-navbar-enter {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes landing-content-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes landing-glow-drift {
+  0%, 100% { transform: translateX(-50%) scale(0.96); }
+  50% { transform: translateX(-50%) scale(1.04); }
+}
+
+@keyframes landing-scroll-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ra-home .landing-load-navbar {
+  animation: landing-navbar-enter 600ms ease-out both;
+}
+
+.ra-home .landing-load-headline,
+.ra-home .landing-load-subcopy,
+.ra-home .landing-load-actions,
+.ra-home .landing-load-photos {
+  animation: landing-content-enter 700ms ease-out both;
+}
+
+.ra-home .landing-load-headline { animation-delay: 0ms; }
+.ra-home .landing-load-subcopy { animation-delay: 80ms; }
+.ra-home .landing-load-actions { animation-delay: 160ms; }
+.ra-home .landing-load-photos { animation-delay: 240ms; }
+
+.ra-home [data-landing-scroll-reveal][data-scroll-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.ra-home [data-landing-scroll-reveal][data-scroll-reveal="visible"] {
+  animation: landing-scroll-fade-up 700ms ease-out both;
+}
+
+.ra-home :is(button, a[class*="rounded"]) {
+  transition: all 300ms ease;
+}
+
+.ra-home :is(button, a[class*="rounded"]):hover {
+  translate: 0 -1px;
+  box-shadow: 0 6px 18px rgb(15 23 42 / 12%);
+}
+
+.ra-home :is(button, a[class*="rounded"]):active {
+  scale: 0.98;
+}
+
+.landing-footer-shell .landing-cta-actions a {
+  transition: all 300ms ease;
+}
+
+.landing-footer-shell .landing-cta-actions a:hover {
+  translate: 0 -1px;
+  box-shadow: 0 6px 18px rgb(15 23 42 / 12%);
+}
+
+.landing-footer-shell .landing-cta-actions a:active {
+  scale: 0.98;
+}
+
+.ra-home main article,
+.ra-home .landing-faq-card,
+.landing-footer-shell .landing-cta-card {
+  transition: translate 300ms ease, box-shadow 300ms ease;
+}
+
+.ra-home main article:hover,
+.ra-home .landing-faq-card:hover,
+.landing-footer-shell .landing-cta-card:hover {
+  translate: 0 -2px;
+  box-shadow: 0 16px 40px rgb(15 23 42 / 10%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ra-home .landing-load-navbar,
+  .ra-home .landing-load-headline,
+  .ra-home .landing-load-subcopy,
+  .ra-home .landing-load-actions,
+  .ra-home .landing-load-photos,
+  .ra-home .landing-hero-heading::before,
+  .ra-home [data-landing-scroll-reveal],
+  .ra-home [data-landing-scroll-reveal][data-scroll-reveal="hidden"],
+  .ra-home [data-landing-scroll-reveal][data-scroll-reveal="visible"] {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .ra-home :is(button, a[class*="rounded"]),
+  .ra-home main article,
+  .ra-home .landing-faq-card,
+  .landing-footer-shell .landing-cta-card {
+    transition: none !important;
+  }
+
+  .ra-home :is(button, a[class*="rounded"]):hover,
+  .ra-home :is(button, a[class*="rounded"]):active,
+  .landing-footer-shell .landing-cta-actions a:hover,
+  .landing-footer-shell .landing-cta-actions a:active,
+  .ra-home main article:hover,
+  .ra-home .landing-faq-card:hover,
+  .landing-footer-shell .landing-cta-card:hover {
+    translate: none;
+    scale: 1;
+    box-shadow: inherit;
+  }
 }
 
 .campaign-carousel-track {
