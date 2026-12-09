@@ -1,6 +1,9 @@
 import { FeatureBento } from '@/components/landing-v2/FeatureBento'
 import { Hero } from '@/components/landing-v2/Hero'
-import { StreetScene } from '@/components/landing-v2/StreetScene'
+import { CampaignSections } from '@/components/landing-v2/CampaignSections'
+import { LandingProductSections } from '@/components/landing-v2/LandingProductSections'
+import { PlatformAtWork } from '@/components/landing-v2/PlatformAtWork'
+import { BuiltForAdOperations } from '@/components/landing-v2/BuiltForAdOperations'
 import { DashboardPreview } from '@/components/landing-v2/DashboardPreview'
 import { ConsoleShowcase } from '@/components/landing-v2/ConsoleShowcase'
 import { MetricsStrip } from '@/components/landing-v2/MetricsStrip'
@@ -16,7 +19,10 @@ export function HomePage() {
       <Navbar />
       <main>
         <Hero />
-        <StreetScene />
+        <CampaignSections />
+        <LandingProductSections />
+        <PlatformAtWork />
+        <BuiltForAdOperations />
         <DashboardPreview />
         <FeatureBento />
         <ExchangeArchitecture />
@@ -25,7 +31,7 @@ export function HomePage() {
         <ProcessTimeline />
         <FaqSection />
       </main>
-      <Footer />
+      <Footer variant="landing" />
     </div>
   )
 }

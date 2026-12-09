@@ -9,33 +9,33 @@ export function HeroContent() {
     <section
       id="overview"
       aria-labelledby="hero-title"
-      className="mx-auto flex min-h-[calc(100svh-5rem)] w-full max-w-7xl flex-col items-center justify-center gap-12 px-4 py-12 sm:px-6 lg:flex-row lg:justify-between lg:gap-16 lg:px-8 lg:py-16"
+      className="mx-auto flex w-full max-w-7xl flex-col items-center px-4 pt-24 pb-10 text-center sm:px-6 lg:px-8 lg:pt-32 lg:pb-20"
     >
-      <div className="max-w-2xl">
+      <div className="mx-auto max-w-4xl">
         <h1
           id="hero-title"
-          className="mt-0 max-w-2xl text-[clamp(3rem,4.8vw,4rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[var(--ra-ink)]"
+          className="landing-hero-heading mx-auto mt-0 max-w-4xl text-[clamp(32px,4.17vw,60px)] font-semibold leading-[1] tracking-[-0.045em] text-[var(--landing-heading)]"
         >
           Reach the right people.
-          <span className="block text-[var(--ra-ink-secondary)]">
+          <span className="block text-[var(--landing-heading)]">
             Anywhere.
           </span>
         </h1>
-        <p className="landing-subcopy text-black/60">
+        <p className="landing-subcopy mx-auto !mt-2 text-[var(--landing-body)]">
           Target audiences by city or region worldwide. Fund by card, UPI, or wallet, and pay publishers directly.
         </p>
-        <div className="mt-10 flex flex-wrap items-center gap-3">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/campaigns/new"
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-black px-5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--landing-primary)] px-6 text-sm font-semibold text-[var(--landing-primary-foreground)] shadow-[0_6px_18px_rgba(249,115,22,0.2)] transition-transform hover:-translate-y-0.5 hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] focus-visible:ring-offset-2"
           >
             Explore platform <ArrowRight size={17} aria-hidden="true" />
           </Link>
           <Link
             href="/#how-it-works"
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-black bg-white px-5 text-sm font-semibold text-[var(--ra-ink)] transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 bg-white px-6 text-sm font-semibold text-[var(--landing-heading)] transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)]"
           >
-            <span className="grid size-8 place-items-center rounded-full border border-black/8 bg-white">
+            <span className="grid size-8 place-items-center rounded-full border border-slate-200 bg-white">
               <Play size={13} fill="currentColor" aria-hidden="true" />
             </span>
             See how it works

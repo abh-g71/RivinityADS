@@ -28,24 +28,21 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="flex min-h-svh items-center bg-white pt-[104px] pb-16 lg:h-svh lg:min-h-0"
+      className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
     >
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.9fr] lg:px-8">
-        <h2
-          id="faq-title"
-          className="text-[var(--ra-ink)]"
-        >
-          FAQ
-        </h2>
+      <div className="mx-auto w-full max-w-5xl">
+        <header className="mb-9 text-center sm:mb-12">
+          <h2 id="faq-title" className="text-[var(--landing-heading)]">FAQ</h2>
+        </header>
 
-        <div className="divide-y divide-black/20 border-y border-black/20">
+        <div className="grid gap-3">
           {questions.map((item, index) => {
             const expanded = openIndex === index
             const buttonId = `landing-faq-trigger-${index}`
             const panelId = `landing-faq-panel-${index}`
 
             return (
-              <div key={item.question}>
+              <article key={item.question} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_6px_20px_rgba(15,23,42,0.035)]">
                 <h3>
                   <button
                     id={buttonId}
@@ -53,16 +50,16 @@ export function FaqSection() {
                     aria-expanded={expanded}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(expanded ? null : index)}
-                    className={`flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left text-base font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black ${
-                      expanded ? 'text-[var(--ra-ink)]' : 'text-black/60'
+                    className={`flex min-h-16 w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--landing-primary)] sm:px-6 ${
+                      expanded ? 'text-[var(--landing-heading)]' : 'text-slate-700'
                     }`}
                   >
                     {item.question}
                     <span
-                      className={`grid size-6 shrink-0 place-items-center rounded-full border ${
+                      className={`grid size-8 shrink-0 place-items-center rounded-full border transition-colors ${
                         expanded
-                          ? 'border-black bg-black text-white'
-                          : 'border-black/30 bg-white text-black'
+                          ? 'border-[var(--landing-primary)] bg-[var(--landing-primary)] text-white'
+                          : 'border-slate-200 bg-white text-slate-500'
                       }`}
                     >
                       {expanded ? (
@@ -83,12 +80,12 @@ export function FaqSection() {
                   style={{ gridTemplateRows: expanded ? '1fr' : '0fr' }}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-3xl pb-5 pr-10 text-sm leading-6 text-[var(--ra-ink-secondary)]">
+                    <p className="max-w-3xl px-5 pb-5 text-sm leading-6 text-[var(--landing-body)] sm:px-6">
                       {item.answer}
                     </p>
                   </div>
                 </div>
-              </div>
+              </article>
             )
           })}
         </div>

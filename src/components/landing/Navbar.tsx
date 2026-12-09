@@ -7,7 +7,7 @@ import { ArrowRight, Menu, X } from 'lucide-react'
 import { landingNav } from '@/data/landing'
 
 const GLASS =
-  'border border-black/8 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(0,0,0,0.08)]'
+  'border border-slate-200/80 bg-white/95 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(15,23,42,0.08)]'
 
 // "/#estimator" -> "estimator". Links to other pages (no "#") are ignored.
 const sectionIds = landingNav.links
@@ -71,13 +71,13 @@ export function Navbar() {
     <header className="sticky top-4 z-50 px-3 sm:px-6">
       <div
         className={`mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 rounded-full px-4 transition-colors duration-300 sm:px-6 ${GLASS} ${
-          scrolled ? 'bg-white' : 'bg-white'
+          scrolled ? 'shadow-[0_8px_32px_rgba(15,23,42,0.1)]' : ''
         }`}
       >
         <Link
           href="/"
           aria-label={landingNav.brandLabel}
-          className="inline-flex items-center gap-2.5 rounded-full text-sm font-bold tracking-tight text-[var(--ra-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-2.5 rounded-full text-sm font-bold tracking-tight text-[var(--landing-heading)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] focus-visible:ring-offset-2"
         >
           <svg aria-hidden="true" className="h-9 w-9" viewBox="0 0 40 40" fill="none">
             <path
@@ -109,17 +109,17 @@ export function Navbar() {
                 href={item.href}
                 aria-current={current ? 'location' : undefined}
                 onClick={() => item.href.startsWith('/#') && setActive(item.href.slice(2))}
-                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] ${
+                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] ${
                   current
-                    ? 'text-[var(--ra-ink)]'
-                    : 'text-[var(--ra-ink-secondary)] hover:text-[var(--ra-ink)]'
+                  ? 'text-[var(--landing-heading)]'
+                  : 'text-[var(--landing-body)] hover:text-[var(--landing-heading)]'
                 }`}
               >
                 {current && (
                   <motion.span
                     layoutId="ra-nav-active"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-black/8"
+                    className="absolute inset-0 rounded-full bg-slate-100"
                   />
                 )}
                 <span className="relative">{item.label}</span>
@@ -129,10 +129,10 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link href="/login" className="inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold text-[var(--ra-ink)] transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]">Login</Link>
+          <Link href="/login" className="inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold text-[var(--landing-heading)] transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)]">Login</Link>
           <Link
             href="/publisher/websites"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-black px-5 text-sm font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--landing-primary)] px-5 text-sm font-bold text-[var(--landing-primary-foreground)] shadow-[0_4px_14px_rgba(249,115,22,0.2)] transition-colors hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] focus-visible:ring-offset-2"
           >
             Add your website <ArrowRight size={16} aria-hidden="true" />
           </Link>
@@ -144,7 +144,7 @@ export function Navbar() {
           aria-expanded={open}
           aria-controls="ra-mobile-navigation"
           onClick={() => setOpen((current) => !current)}
-          className="grid size-10 place-items-center rounded-full border border-black/8 bg-white text-[var(--ra-ink)] transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] lg:hidden"
+          className="grid size-10 place-items-center rounded-full border border-slate-200 bg-white text-[var(--landing-heading)] transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] lg:hidden"
         >
           {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
         </button>
@@ -159,7 +159,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`mx-auto mt-2 grid max-w-7xl gap-1 rounded-3xl bg-white p-3 lg:hidden ${GLASS}`}
+            className={`mx-auto mt-2 grid max-w-7xl gap-1 rounded-3xl p-3 lg:hidden ${GLASS}`}
           >
             {landingNav.links.map((item) => {
               const current = isActive(item.href)
@@ -169,21 +169,21 @@ export function Navbar() {
                   href={item.href}
                   aria-current={current ? 'location' : undefined}
                   onClick={() => setOpen(false)}
-                  className={`rounded-full px-4 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] ${
+                  className={`rounded-full px-4 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] ${
                     current
-                      ? 'bg-black/8 text-[var(--ra-ink)]'
-                      : 'text-[var(--ra-ink)] hover:bg-black/8'
+                      ? 'bg-slate-100 text-[var(--landing-heading)]'
+                      : 'text-[var(--landing-heading)] hover:bg-slate-100'
                   }`}
                 >
                   {item.label}
                 </Link>
               )
             })}
-            <Link href="/login" onClick={() => setOpen(false)} className="mt-1 inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold text-[var(--ra-ink)] hover:bg-black/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)]">Login</Link>
+            <Link href="/login" onClick={() => setOpen(false)} className="mt-1 inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold text-[var(--landing-heading)] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)]">Login</Link>
             <Link
               href="/publisher/websites"
               onClick={() => setOpen(false)}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-black px-5 text-sm font-bold text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-violet)] focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--landing-primary)] px-5 text-sm font-bold text-[var(--landing-primary-foreground)] transition-colors hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] focus-visible:ring-offset-2"
             >
               Add your website <ArrowRight size={16} aria-hidden="true" />
             </Link>

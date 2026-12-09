@@ -2,6 +2,11 @@
 @import "tw-animate-css";
 
 :root {
+  --landing-page: #FFFFFF;
+  --landing-heading: #0F172A;
+  --landing-body: #64748B;
+  --landing-primary: #F97316;
+  --landing-primary-foreground: #FFFFFF;
   --ra-bg: #FFFFFF;
   --ra-ink: #000000;
   --ra-on-ink: #FFFFFF;
@@ -205,7 +210,7 @@ body {
 }
 
 .ra-landing {
-  --ra-bg: #FFFFFF;
+  --ra-bg: var(--landing-page);
   --ra-soft: rgba(0, 0, 0, 0.08);
   --ra-ink: #000000;
   --ra-ink-secondary: rgba(0, 0, 0, 0.60);
@@ -215,13 +220,53 @@ body {
   --ra-green: #16A34A;
   --ra-green-on-dark: #4ADE80;
   --ra-orange: #EA580C;
-  --ra-body-font: var(--font-anek-latin), sans-serif;
-  --ra-heading-font: var(--font-anek-latin), sans-serif;
+  --ra-body-font: var(--font-inter), sans-serif;
+  --ra-heading-font: var(--font-inter), sans-serif;
   min-height: 100vh;
   overflow-x: clip;
   background-color: var(--ra-bg);
   color: var(--ra-ink);
   font-family: var(--ra-body-font);
+}
+
+.landing-hero-heading {
+  position: relative;
+  isolation: isolate;
+}
+
+.landing-hero-heading::before {
+  position: absolute;
+  z-index: -1;
+  top: -25%;
+  left: 50%;
+  width: min(80vw, 760px);
+  height: 145%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(249, 115, 22, 0.12), rgba(255, 255, 255, 0) 68%);
+  content: "";
+  filter: blur(18px);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.campaign-carousel-track {
+  width: max-content;
+  padding-right: max(24px, calc((100vw - min(82vw, 380px)) / 2));
+  padding-left: max(24px, calc((100vw - min(82vw, 380px)) / 2));
+}
+
+.campaign-carousel-track > [data-campaign-card] {
+  flex: 0 0 min(82vw, 380px);
+}
+
+.campaign-launch-track {
+  width: max-content;
+  padding-right: max(24px, calc((100vw - min(80vw, 440px)) / 2));
+  padding-left: max(24px, calc((100vw - min(80vw, 440px)) / 2));
+}
+
+.campaign-launch-track > [data-launch-stage] {
+  flex: 0 0 min(80vw, 440px);
 }
 
 .landing-auth {

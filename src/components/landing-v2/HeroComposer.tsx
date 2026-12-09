@@ -60,7 +60,7 @@ export function HeroComposer() {
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[660px] overflow-x-clip pt-[68px] pl-[68px]"
+      className="relative mx-auto mt-8 w-full max-w-[660px] overflow-x-clip pt-12 pl-12 sm:mt-8 sm:pt-12 sm:pl-12"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
