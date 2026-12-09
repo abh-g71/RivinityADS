@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:bg-black/10 disabled:text-black/45 aria-invalid:border-black aria-invalid:ring-black/20 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-cta,#000000)] focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:bg-black/10 disabled:text-black/45 aria-invalid:border-[var(--ra-cta,#000000)] aria-invalid:ring-[var(--ra-cta,#000000)]/20 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-black text-[var(--ra-on-ink)] hover:bg-black/85 active:bg-black/85",
+        default: "bg-[var(--ra-cta,#000000)] text-[var(--ra-cta-foreground,#FFFFFF)] hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] active:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))]",
         destructive:
           "border border-black/12 bg-white text-black hover:bg-black/[0.03] focus-visible:ring-black/20",
         outline:

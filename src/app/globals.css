@@ -674,6 +674,82 @@ select {
 
 .console-page {
   background: #F6F7F6;
+  color: #0F172A;
+}
+
+.console-shell {
+  --ra-bg: #F6F7F6;
+  --ra-ink: #0F172A;
+  --ra-on-ink: #FFFFFF;
+  --ra-ink-secondary: #64748B;
+  --ra-border: #E2E8F0;
+  --ra-cta: #F97316;
+  --ra-cta-foreground: #FFFFFF;
+  --ra-cta-hover: #EA580C;
+  --ra-soft: #F1F5F9;
+  --background: #F6F7F6;
+  --foreground: #0F172A;
+  --page: #F6F7F6;
+  --primary: #F97316;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F1F5F9;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #F97316;
+  --accent-foreground: #FFFFFF;
+  --border: #E2E8F0;
+  --input: #FFFFFF;
+  --ring: #F97316;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0F172A;
+  --sidebar-primary: #F97316;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #FFF7ED;
+  --sidebar-accent-foreground: #9A3412;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #F97316;
+  --color-background: #F6F7F6;
+  --color-foreground: #0F172A;
+  --color-primary: #F97316;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #F1F5F9;
+  --color-secondary-foreground: #0F172A;
+  --color-muted: #F1F5F9;
+  --color-muted-foreground: #64748B;
+  --color-accent: #F97316;
+  --color-accent-foreground: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-input: #FFFFFF;
+  --color-ring: #F97316;
+  --color-sidebar: #FFFFFF;
+  --color-sidebar-foreground: #0F172A;
+  --color-sidebar-primary: #F97316;
+  --color-sidebar-primary-foreground: #FFFFFF;
+  --color-sidebar-accent: #FFF7ED;
+  --color-sidebar-accent-foreground: #9A3412;
+  --color-sidebar-border: #E2E8F0;
+  --color-sidebar-ring: #F97316;
+  --color-slate-50: #F8FAFC;
+  --color-slate-100: #F1F5F9;
+  --color-slate-200: #E2E8F0;
+  --color-slate-300: #CBD5E1;
+  --color-slate-400: #94A3B8;
+  --color-slate-500: #64748B;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1E293B;
+  --color-slate-900: #0F172A;
+  --color-brand-600: #F97316;
+  --color-brand-700: #EA580C;
+  --color-green-50: #F0FDF4;
+  --color-green-500: #22C55E;
+  --color-green-600: #16A34A;
+  --color-green-700: #15803D;
+  --color-green-800: #166534;
+  --font-sans: var(--font-inter), sans-serif;
+  font-family: var(--font-inter), sans-serif;
+  color: #0F172A;
 }
 
 .no-scrollbar {
@@ -693,9 +769,30 @@ select {
 }
 
 .console-page :where(section, article, div)[class*="rounded"][class*="border"][class*="bg-white"] {
-  border-color: rgba(15, 23, 42, 0.08);
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.035);
+  border-color: #E2E8F0;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.035), 0 8px 24px rgba(15, 23, 42, 0.035);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.console-page [data-slot="card"],
+.console-page [data-slot="shared-card"] {
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.035), 0 8px 24px rgba(15, 23, 42, 0.035);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.console-page :where(section, article, div)[class*="rounded"][class*="border"][class*="bg-white"]:has(> a:only-child:hover, > button:only-child:hover, > [role="button"]:only-child:hover),
+.console-page :where(section, article, div)[class*="rounded"][class*="border"][class*="bg-white"]:is(a, button, [role="button"]):hover,
+.console-page [data-slot="card"]:has(> a:only-child:hover, > button:only-child:hover, > [role="button"]:only-child:hover),
+.console-page [data-slot="shared-card"]:has(> a:only-child:hover, > button:only-child:hover, > [role="button"]:only-child:hover) {
+  transform: translateY(-2px);
+}
+
+.console-page [data-slot="card"]:is(a, button, [role="button"]):hover,
+.console-page [data-slot="shared-card"]:is(a, button, [role="button"]):hover {
+  transform: translateY(-2px);
 }
 
 .console-page table thead {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { Sidebar } from './Sidebar'
@@ -19,6 +19,8 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
   const [showCampaignEntry, setShowCampaignEntry] = useState(false)
   const [campaignInitialCountry, setCampaignInitialCountry] = useState('')
   const pathname = usePathname()
+  const previousPathname = useRef(pathname)
+  const checkedInitialRoute = useRef(false)
   const router = useRouter()
   const role: ConsoleRole =
     pathname.startsWith('/publisher')
@@ -30,6 +32,14 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
   const campaignWizardOpen = role === 'advertiser' && (showCampaignEntry || campaignRoute)
 
   useEffect(() => {
+    if (previousPathname.current !== pathname) {
+      previousPathname.current = pathname
+      setShowCampaignEntry(false)
+      return
+    }
+
+    if (checkedInitialRoute.current) return
+    checkedInitialRoute.current = true
     if (role !== 'advertiser' || (pathname !== '/dashboard' && pathname !== '/advertiser' && !pathname.startsWith('/advertiser/'))) return
     const timer = window.setTimeout(() => {
       const storageKey = 'ra_seen_create_prompt'
@@ -43,6 +53,16 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
     }, 0)
     return () => window.clearTimeout(timer)
   }, [pathname, role])
+
+  useEffect(() => {
+    const closeCampaignEntry = () => setShowCampaignEntry(false)
+    window.addEventListener('ra:close-campaign-picker', closeCampaignEntry)
+    window.addEventListener('popstate', closeCampaignEntry)
+    return () => {
+      window.removeEventListener('ra:close-campaign-picker', closeCampaignEntry)
+      window.removeEventListener('popstate', closeCampaignEntry)
+    }
+  }, [])
 
   useEffect(() => {
     const openCampaignPicker = (event: Event) => {
@@ -75,7 +95,7 @@ export function ConsoleLayout({ children }: { children: ReactNode }) {
   return (
     <TooltipProvider>
       <ToastProvider>
-        <div className="flex h-svh overflow-hidden bg-[#FFFFFF]">
+        <div className="console-shell flex h-svh overflow-hidden bg-[#F6F7F6]">
           <Sidebar
             role={role}
             isOpen={menuOpen}

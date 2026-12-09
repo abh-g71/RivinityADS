@@ -106,7 +106,10 @@ function NavigationContent({
       <div className={`flex items-center ${isCollapsed ? 'flex-col gap-3' : 'justify-between gap-2'}`}>
         <Link
           href="/"
-          onClick={onClose}
+          onClick={() => {
+            onClose()
+            window.dispatchEvent(new Event('ra:close-campaign-picker'))
+          }}
           aria-label="RivinityADS home"
           className="flex min-w-0 items-center gap-2.5 rounded-lg px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
@@ -133,7 +136,7 @@ function NavigationContent({
           <div key={group.title ?? index}>
             {group.title && (isCollapsed
               ? <div className="mx-3 mb-2 h-px" aria-hidden="true" />
-              : <p className="mb-1 px-3 text-sm font-medium uppercase tracking-wider text-muted-foreground">{group.title}</p>)}
+              : <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">{group.title}</p>)}
             <ul className="flex flex-col gap-0.5">
               {group.items.map((item) => <li key={item.id}>{renderNavigationLink(item)}</li>)}
             </ul>
@@ -165,25 +168,30 @@ function NavigationContent({
   function renderNavigationLink(item: NavItem) {
     const Icon = navIcons[item.id] ?? LayoutDashboard
     const rootRoutes = ['/campaigns', '/admin', '/publisher', '/dashboard']
-    const isActive = (item.id === 'create-campaign' && campaignWizardOpen) || pathname === item.href || (
-      !rootRoutes.includes(item.href) && pathname.startsWith(`${item.href}/`)
-    )
+    const isCreateCampaign = role === 'advertiser' && item.id === 'create-campaign'
+    const isActive = isCreateCampaign
+      ? campaignWizardOpen
+      : !(role === 'advertiser' && campaignWizardOpen) && (pathname === item.href || (
+        !rootRoutes.includes(item.href) && pathname.startsWith(`${item.href}/`)
+      ))
     const link = (
       <Link
         href={item.href}
         onClick={(event) => {
           onClose()
-          if (role === 'advertiser' && item.id === 'create-campaign') {
+          if (isCreateCampaign) {
             event.preventDefault()
             window.dispatchEvent(new Event('ra:open-campaign-picker'))
+          } else {
+            window.dispatchEvent(new Event('ra:close-campaign-picker'))
           }
         }}
         aria-current={isActive ? 'page' : undefined}
-        className={`group relative flex items-center rounded-md border-l-2 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+        className={`group relative flex items-center rounded-xl border-l-2 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
           isCollapsed ? 'justify-center px-2' : 'gap-3 px-3'
         } ${
           isActive
-            ? 'border-transparent bg-primary font-medium text-primary-foreground'
+            ? 'border-transparent bg-orange-50 font-semibold text-orange-800 [&>svg]:text-orange-600 hover:bg-orange-100'
             : 'border-transparent text-muted-foreground hover:bg-muted hover:text-foreground'
         }`}
       >

@@ -70,7 +70,10 @@ export function TopBar({ role, hasScrolled, onMenuClick, onLogout }: TopBarProps
 
   function go(href: string) {
     if (role === 'advertiser' && href === '/campaigns/new') window.dispatchEvent(new Event('ra:open-campaign-picker'))
-    else router.push(href)
+    else {
+      window.dispatchEvent(new Event('ra:close-campaign-picker'))
+      router.push(href)
+    }
     setOpen(false)
     setQuery('')
   }
@@ -97,7 +100,7 @@ export function TopBar({ role, hasScrolled, onMenuClick, onLogout }: TopBarProps
   }
 
   return (
-    <header className={`sticky top-0 z-20 flex min-h-[68px] flex-wrap items-center gap-x-6 gap-y-3 bg-white px-6 py-3.5 transition-shadow duration-300 ease-out motion-reduce:transition-none md:h-[68px] md:flex-nowrap ${hasScrolled ? 'shadow-[0_4px_12px_rgba(0,0,0,0.06)]' : 'shadow-none'}`}>
+    <header className={`sticky top-0 z-20 flex min-h-[68px] flex-wrap items-center gap-x-6 gap-y-3 border-b border-slate-100 bg-white px-6 py-3.5 transition-shadow duration-300 ease-out motion-reduce:transition-none md:h-[68px] md:flex-nowrap ${hasScrolled ? 'shadow-[0_4px_12px_rgba(15,23,42,0.06)]' : 'shadow-none'}`}>
       <Button
         variant="ghost"
         className="h-9 w-9 shrink-0 px-0"
@@ -125,7 +128,7 @@ export function TopBar({ role, hasScrolled, onMenuClick, onLogout }: TopBarProps
           placeholder="Search pages, e.g. reports, add funds"
           aria-label="Search pages"
           autoComplete="off"
-          className="h-9 w-full rounded-lg border border-border bg-muted pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-10 w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
         {open && (
           <div className="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden rounded-lg border border-border bg-white p-1" role="listbox" aria-label="Search results">
