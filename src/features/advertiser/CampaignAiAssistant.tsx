@@ -101,7 +101,6 @@ export function CampaignAiAssistant() {
       </div>
       <header className="mt-4 lg:mt-3">
         <h1 className="text-2xl font-bold text-[var(--ra-ink,#000000)] sm:text-3xl">Let’s put your campaign together</h1>
-        <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Tell me what you have in mind. You can edit every detail before anything is submitted.</p>
         <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]" role="status">Draft saved in this browser when updated.</p>
       </header>
 

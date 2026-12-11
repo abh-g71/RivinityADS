@@ -152,7 +152,12 @@ export function TopBar({ role, hasScrolled, onMenuClick, onLogout }: TopBarProps
       <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
         {role === 'advertiser' && (
           <>
-            <Button type="button" aria-label="Create Campaign" className="shrink-0 px-5 text-sm" onClick={() => window.dispatchEvent(new Event('ra:open-campaign-picker'))}>
+            <Button
+              type="button"
+              aria-label="Create Campaign"
+              className="shrink-0 bg-[#F97316] px-5 text-sm text-white hover:bg-[#EA580C] hover:text-white active:bg-[#EA580C] focus-visible:ring-[#F97316]"
+              onClick={() => window.dispatchEvent(new Event('ra:open-campaign-picker'))}
+            >
               <span className="lg:hidden">New</span>
               <span className="hidden lg:inline">Create Campaign</span>
             </Button>

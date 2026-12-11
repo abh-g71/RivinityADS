@@ -191,7 +191,7 @@ function NavigationContent({
           isCollapsed ? 'justify-center px-2' : 'gap-3 px-3'
         } ${
           isActive
-            ? 'border-transparent bg-orange-50 font-semibold text-orange-800 [&>svg]:text-orange-600 hover:bg-orange-100'
+            ? 'border-transparent bg-[#F97316] font-semibold text-white [&>svg]:text-white hover:bg-[#EA580C] hover:text-white hover:[&>svg]:text-white'
             : 'border-transparent text-muted-foreground hover:bg-muted hover:text-foreground'
         }`}
       >

@@ -141,7 +141,6 @@ export default function SupportPage() {
     return (
       <div className="space-y-4">
         <div>
-          <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Admin / Support</p>
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Support</h1>
         </div>
         <EmptyState title="Admin support queue" description="Review and reply to user tickets in the dedicated queue." />
@@ -153,9 +152,7 @@ export default function SupportPage() {
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">{role[0].toUpperCase() + role.slice(1)} / Support</p>
         <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Support</h1>
-        <p className="mt-1 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Tickets are saved in this browser only. No real support team is connected.</p>
       </div>
 
       <div className="grid grid-cols-12 items-start gap-4">

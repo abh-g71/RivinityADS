@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { ArrowDownRight, ArrowUpRight, Clock, Plus, Wallet } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Clock, Wallet } from 'lucide-react'
 import { mockPublisherDashboardSites as SITES } from '@/data/publisher'
 import { InkEmptyStateSketch } from '@/components/EditorialInkArt'
 import { SegmentedControl } from '@/components/shared/SegmentedControl'
@@ -249,9 +249,6 @@ export default function PublisherDashboardPage() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Tabs label="Date range" items={[7, 30] as (7 | 30)[]} value={range} onChange={setRange} />
-          <Link href="/publisher/websites" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">
-            <Plus className="h-4 w-4" aria-hidden="true" /> Add website
-          </Link>
         </div>
       </div>
 

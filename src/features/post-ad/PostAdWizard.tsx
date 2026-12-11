@@ -90,7 +90,7 @@ export function PostAdWizard() {
         ) : (
           <>
             <div className="flex shrink-0 items-center justify-between gap-3">
-              <div><p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Home <span aria-hidden>›</span> Post Ad</p><h1 className="text-xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Post Ad</h1></div>
+              <div><h1 className="text-xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Post Ad</h1></div>
               <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Step {step + 1} of {stepLabels.length}</p>
             </div>
 

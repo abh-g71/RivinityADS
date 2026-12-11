@@ -21,7 +21,7 @@ const QUEUE: Item[] = [
   { id: 'q4', kind: 'Campaign', name: 'App launch · India', owner: 'Advertiser: Meera J.', submitted: '16 Nov', state: 'Pending' },
 ]
 const SPLIT = [
-  { name: 'Paid to publishers', value: 68, color: '#000000' },
+  { name: 'Paid to publishers', value: 68, color: '#F97316' },
   { name: 'Platform revenue', value: 24, color: 'var(--ra-green)' },
   { name: 'Fees and refunds', value: 8, color: 'rgba(0,0,0,0.60)' },
 ]
@@ -131,11 +131,11 @@ function LineChart({ cur, prev, labels }: { cur: number[]; prev: number[]; label
           </g>
         )
       })}
-      <path d={`${smooth(pc)} L${x(n - 1)},${H - B} L${x(0)},${H - B} Z`} fill="#000000" fillOpacity={on ? 0.06 : 0} style={{ transition: 'fill-opacity 900ms ease-out 400ms' }} />
+      <path d={`${smooth(pc)} L${x(n - 1)},${H - B} L${x(0)},${H - B} Z`} fill="#F97316" fillOpacity={on ? 0.06 : 0} style={{ transition: 'fill-opacity 900ms ease-out 400ms' }} />
       <path d={smooth(pp)} fill="none" stroke="rgba(0,0,0,0.60)" strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
-      <path d={smooth(pc)} pathLength={1} fill="none" stroke="#000000" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={1} strokeDashoffset={on ? 0 : 1} style={{ transition: 'stroke-dashoffset 1100ms ease-out' }} />
+      <path d={smooth(pc)} pathLength={1} fill="none" stroke="#F97316" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={1} strokeDashoffset={on ? 0 : 1} style={{ transition: 'stroke-dashoffset 1100ms ease-out' }} />
       {labels.map((l, i) => (i % step === 0 ? <text key={l + i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="rgba(0,0,0,0.60)">{l}</text> : null))}
-      {hover !== null && <g><line x1={x(idx)} x2={x(idx)} y1={T} y2={H - B} stroke="rgba(0,0,0,0.60)" strokeOpacity="0.5" /><circle cx={x(idx)} cy={y(cur[idx])} r="4.5" fill="white" stroke="#000000" strokeWidth="2.5" /><rect x={bx} y={T - 2} width="160" height="54" rx="6" fill="#000000" /><text x={bx + 12} y={T + 14} fontSize="10" fill="white">{labels[idx]}</text><text x={bx + 12} y={T + 30} fontSize="12" fill="white">This period {inr(cur[idx])}</text><text x={bx + 12} y={T + 46} fontSize="12" fill="white">Previous {inr(prev[idx])}</text></g>}
+      {hover !== null && <g><line x1={x(idx)} x2={x(idx)} y1={T} y2={H - B} stroke="rgba(0,0,0,0.60)" strokeOpacity="0.5" /><circle cx={x(idx)} cy={y(cur[idx])} r="4.5" fill="white" stroke="#F97316" strokeWidth="2.5" /><rect x={bx} y={T - 2} width="160" height="54" rx="6" fill="#000000" /><text x={bx + 12} y={T + 14} fontSize="10" fill="white">{labels[idx]}</text><text x={bx + 12} y={T + 30} fontSize="12" fill="white">This period {inr(cur[idx])}</text><text x={bx + 12} y={T + 46} fontSize="12" fill="white">Previous {inr(prev[idx])}</text></g>}
     </svg>
   )
 }
@@ -163,7 +163,6 @@ export default function AdminDashboardPage() {
   const [range, setRange] = useState<7 | 30>(30)
   const [queue, setQueue] = useState<Item[]>(QUEUE)
 
-  const scale = range === 7 ? 0.26 : 1
   const pending = queue.filter((q) => q.state === 'Pending').length
   const openTickets = mockAdminSupportTickets.filter((t) => t.status !== 'Resolved').length
 
@@ -177,7 +176,7 @@ export default function AdminDashboardPage() {
   }
 
   const kpis = [
-    { label: 'Platform revenue', value: 126000 * scale, format: inr, delta: range === 7 ? 6.2 : 11.8 },
+    { label: 'Platform revenue', value: total, format: inr, delta: range === 7 ? 6.2 : 11.8 },
     { label: 'Users', value: mockAdminUsers.length, format: num, delta: 4.0 },
     { label: 'In review', value: pending, format: num, delta: null as number | null },
     { label: 'Open tickets', value: openTickets, format: num, delta: null as number | null },
@@ -213,7 +212,7 @@ export default function AdminDashboardPage() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-base font-semibold text-[var(--ra-ink,#000000)]">Platform revenue</h2>
                 <div className="flex items-center gap-4 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
-                  <span className="inline-flex items-center gap-2"><span className="h-0.5 w-4 bg-[var(--ra-ink,#000000)]" aria-hidden="true" />This period</span>
+                  <span className="inline-flex items-center gap-2"><span className="h-0.5 w-4 bg-[#F97316]" aria-hidden="true" />This period</span>
                   <span className="inline-flex items-center gap-2"><span className="h-0 w-4 border-t-2 border-dashed border-black/12" aria-hidden="true" />Previous</span>
                 </div>
               </div>

@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useMemo, useState, type FormEvent } from 'react'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
@@ -100,7 +99,6 @@ export default function PublisherWebsitesPage() {
         title="Websites"
         description="Add a site and preview ownership verification and ad unit code."
         className="mb-0 shrink-0"
-        action={<Link href="#add-website" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--ra-cta,#000000)] px-5 text-sm font-semibold text-white hover:bg-[var(--ra-cta-hover,rgba(0,0,0,0.85))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-ink,#000000)]">Add website</Link>}
       />
 
       {tipsVisible && (
@@ -258,7 +256,7 @@ export default function PublisherWebsitesPage() {
               <p className="mt-2 text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">
                 Add this verification tag to <span className="font-medium text-[var(--ra-ink,#000000)]">{selectedWebsite.domain}</span>:
               </p>
-              <pre className="mt-3 overflow-x-auto rounded-lg bg-dark-card p-3 text-sm text-white">
+              <pre className="mt-3 whitespace-pre-wrap break-words rounded-[8px] bg-dark-card p-4 text-sm text-white">
                 <code>{mockVerificationCode}</code>
               </pre>
               <div className="mt-3 flex flex-wrap items-center gap-3">

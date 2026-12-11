@@ -304,7 +304,6 @@ export default function ReportsPage() {
       <section aria-label="Reports overview" className={screenClass}>
         <div className="flex shrink-0 flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-sm text-[var(--ra-ink-secondary,rgba(0,0,0,0.60))]">Advertiser / Reports</p>
             <h1 className="text-2xl font-semibold tracking-tight text-[var(--ra-ink,#000000)]">Reports</h1>
           </div>
           <button type="button" onClick={exportCsv} className="inline-flex h-11 items-center gap-2 rounded-lg border border-black/12 bg-white px-5 text-sm font-semibold text-[var(--ra-ink,#000000)] hover:bg-[var(--ra-soft,rgba(0,0,0,0.03))]">
