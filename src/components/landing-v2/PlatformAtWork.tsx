@@ -39,10 +39,10 @@ function MiniScreen({ type }: { type: (typeof cards)[number]['type'] }) {
   if (type === 'campaigns') {
     return (
       <div className="work-screen">
-        <div className="work-screen-heading"><span className="work-square" /><span className="work-line work-line-medium" /><span className="work-example">Example data</span></div>
+        <div className="work-screen-heading"><span className="work-title">All campaigns</span><span className="work-example">Example data</span></div>
         <div className="work-table-head"><span>Campaign</span><span>Status</span></div>
-        <div className="work-table-row"><span>Active campaign</span><span className="work-status work-status-green">Active</span></div>
-        <div className="work-table-row"><span>Campaign in review</span><span className="work-status work-status-orange">Pending</span></div>
+        <div className="work-table-row"><span>Spring launch preview</span><span className="work-status work-status-green">Active</span></div>
+        <div className="work-table-row"><span>Product awareness demo</span><span className="work-status work-status-orange">Pending</span></div>
       </div>
     )
   }
@@ -50,12 +50,14 @@ function MiniScreen({ type }: { type: (typeof cards)[number]['type'] }) {
   if (type === 'tester') {
     return (
       <div className="work-screen work-tester-screen">
-        <div className="work-browser-bar"><i /><i /><i /><span className="work-line work-line-small" /></div>
+        <div className="work-screen-heading"><span className="work-title">Native Banner</span><span className="work-example">Example data</span></div>
         <div className="work-ad-preview">
-          <div className="work-ad-image" />
-          <span className="work-line work-line-medium" />
-          <span className="work-line work-line-short" />
-          <span className="work-ad-button" />
+          <div className="work-ad-image">NB</div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs font-semibold text-black">Nila Botanics</p>
+            <p className="truncate text-[11px] text-black/60">A brighter routine, made simple</p>
+          </div>
+          <span className="work-ad-button">Shop Now</span>
         </div>
       </div>
     )
@@ -64,12 +66,14 @@ function MiniScreen({ type }: { type: (typeof cards)[number]['type'] }) {
   if (type === 'websites') {
     return (
       <div className="work-screen">
-        <div className="work-screen-heading"><span className="work-square work-square-orange" /><span className="work-line work-line-medium" /></div>
+        <div className="work-screen-heading"><span className="work-title">Websites</span><span className="work-example">Example data</span></div>
         <div className="work-website-row">
-          <div><span className="work-line work-line-medium" /><span className="work-line work-line-short work-muted-line" /></div>
+          <div className="min-w-0">
+            <p className="truncate text-xs font-semibold text-black">rivinity-demo.test</p>
+            <p className="mt-0.5 truncate text-[11px] text-black/60">Technology · 2026-11-13</p>
+          </div>
           <span className="work-status work-status-orange">Pending</span>
         </div>
-        <span className="work-example work-example-bottom">Example data</span>
       </div>
     )
   }
@@ -77,22 +81,22 @@ function MiniScreen({ type }: { type: (typeof cards)[number]['type'] }) {
   if (type === 'placement') {
     return (
       <div className="work-screen">
-        <div className="work-screen-heading"><span className="work-square work-square-orange" /><span className="work-line work-line-medium" /></div>
+        <div className="work-screen-heading"><span className="work-title">Demo header placement</span><span className="work-example">Example data</span></div>
         <div className="work-placement-preview">
-          <span className="work-line work-line-medium" />
-          <span className="work-line work-line-long" />
-          <span className="work-line work-line-short work-orange-line" />
+          <code className="block break-all font-mono text-[11px] leading-4 text-black/75">
+            {'<script async src="https://ads.rivinityads.example/serve.js" data-placement="placement-demo"></script>'}
+          </code>
         </div>
-        <div className="work-placement-footer"><span className="work-line work-line-short" /><span className="work-copy-button">Copy</span></div>
+        <div className="work-placement-footer"><span className="text-[11px] text-black/60">Banner · rivinity-demo.test</span><span className="work-copy-button">Copy</span></div>
       </div>
     )
   }
 
   return (
     <div className="work-screen">
-      <div className="work-screen-heading"><span className="work-square" /><span className="work-line work-line-medium" /><span className="work-example">Example data</span></div>
-      <div className="work-review-row"><span className="work-review-step work-review-done">1</span><span className="work-line work-line-medium" /><span className="work-status work-status-green">Submitted</span></div>
-      <div className="work-review-row"><span className="work-review-step">2</span><span className="work-line work-line-long" /><span className="work-status work-status-orange">Pending</span></div>
+      <div className="work-screen-heading"><span className="work-title">Spring launch preview</span><span className="work-example">Example data</span></div>
+      <div className="work-review-row"><span className="work-review-step work-review-done">1</span><span className="truncate text-xs text-black/75">Creative &amp; URL check</span><span className="work-status work-status-green">Submitted</span></div>
+      <div className="work-review-row"><span className="work-review-step">2</span><span className="truncate text-xs text-black/75">Admin review</span><span className="work-status work-status-orange">Pending</span></div>
     </div>
   )
 }
@@ -237,7 +241,6 @@ export function PlatformAtWork() {
         }
 
         .work-screen-heading,
-        .work-browser-bar,
         .work-table-head,
         .work-table-row,
         .work-website-row,
@@ -249,56 +252,40 @@ export function PlatformAtWork() {
           gap: 0.75rem;
         }
 
-        .work-square {
-          width: 1.25rem;
-          height: 1.25rem;
-          flex: 0 0 auto;
-          border-radius: 0.375rem;
-          background: #e2e8f0;
+        .work-title {
+          min-width: 0;
+          overflow: hidden;
+          color: #0f172a;
+          font-size: 0.75rem;
+          font-weight: 600;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
-
-        .work-square-orange {
-          background: #ffedd5;
-        }
-
-        .work-line {
-          display: block;
-          height: 0.35rem;
-          border-radius: 999px;
-          background: #cbd5e1;
-        }
-
-        .work-line-long { width: 100%; }
-        .work-line-medium { width: 6rem; }
-        .work-line-small { width: 3rem; }
-        .work-line-short { width: 4rem; }
-        .work-muted-line { margin-top: 0.45rem; background: #e2e8f0; }
-        .work-orange-line { background: #fdba74; }
 
         .work-example {
           margin-left: auto;
-          color: #94a3b8;
-          font-size: 0.625rem;
+          color: #64748b;
+          font-size: 0.6875rem;
           white-space: nowrap;
         }
 
         .work-table-head {
-          padding: 0.5rem 0 0.25rem;
+          padding: 0.45rem 0 0.25rem;
           border-bottom: 1px solid #e2e8f0;
-          color: #94a3b8;
-          font-size: 0.625rem;
+          color: #64748b;
+          font-size: 0.6875rem;
         }
 
         .work-table-row {
-          color: #475569;
-          font-size: 0.6875rem;
+          color: #0f172a;
+          font-size: 0.75rem;
         }
 
         .work-status {
           flex: 0 0 auto;
-          padding: 0.25rem 0.5rem;
+          padding: 0.2rem 0.55rem;
           border-radius: 999px;
-          font-size: 0.625rem;
+          font-size: 0.6875rem;
           font-weight: 500;
         }
 
@@ -312,47 +299,41 @@ export function PlatformAtWork() {
           background: #ffedd5;
         }
 
-        .work-browser-bar {
-          justify-content: flex-start;
-        }
-
-        .work-browser-bar i {
-          width: 0.4rem;
-          height: 0.4rem;
-          border-radius: 50%;
-          background: #cbd5e1;
-        }
-
-        .work-browser-bar .work-line {
-          margin-left: auto;
-        }
-
         .work-ad-preview {
           display: flex;
-          min-height: 7rem;
+          min-height: 6.25rem;
           flex-wrap: wrap;
           align-content: center;
           align-items: center;
-          gap: 0.65rem;
-          padding: 0.75rem;
+          gap: 0.75rem;
+          padding: 0.85rem;
           border: 1px solid #e2e8f0;
           border-radius: 0.75rem;
           background: #fff;
         }
 
         .work-ad-image {
-          width: 2rem;
-          height: 2rem;
+          display: grid;
+          width: 2.25rem;
+          height: 2.25rem;
+          flex: 0 0 auto;
+          place-items: center;
           border-radius: 0.5rem;
+          color: #c2410c;
           background: #ffedd5;
+          font-size: 0.6875rem;
+          font-weight: 700;
         }
 
         .work-ad-button {
-          width: 3.5rem;
-          height: 1rem;
+          flex: 0 0 auto;
           margin-left: auto;
+          padding: 0.3rem 0.75rem;
           border-radius: 999px;
+          color: #fff;
           background: var(--landing-primary, #f97316);
+          font-size: 0.6875rem;
+          font-weight: 600;
         }
 
         .work-website-row {
@@ -362,13 +343,7 @@ export function PlatformAtWork() {
           background: #fff;
         }
 
-        .work-example-bottom {
-          align-self: flex-end;
-        }
-
         .work-placement-preview {
-          display: grid;
-          gap: 0.65rem;
           padding: 0.75rem;
           border: 1px solid #e2e8f0;
           border-radius: 0.75rem;
@@ -376,11 +351,11 @@ export function PlatformAtWork() {
         }
 
         .work-copy-button {
-          padding: 0.3rem 0.65rem;
+          padding: 0.25rem 0.65rem;
           border-radius: 0.5rem;
           color: #c2410c;
           background: #ffedd5;
-          font-size: 0.625rem;
+          font-size: 0.6875rem;
           font-weight: 600;
         }
 

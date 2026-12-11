@@ -7,7 +7,10 @@ import { ArrowRight, Menu, X } from 'lucide-react'
 import { landingNav } from '@/data/landing'
 
 const GLASS =
-  'border border-slate-200/80 bg-white/95 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(15,23,42,0.08)]'
+  'border border-white/70 bg-white/55 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(15,23,42,0.08),0_0_0_1px_rgba(15,23,42,0.05),inset_0_1px_0_rgba(255,255,255,0.85)]'
+
+const GLASS_BUTTON =
+  'border border-white/75 bg-white/55 text-[var(--landing-heading)] backdrop-blur-md backdrop-saturate-150 shadow-[0_4px_16px_rgba(15,23,42,0.06),0_0_0_1px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] transition-all hover:border-orange-200/80 hover:bg-white/75 hover:shadow-[0_8px_22px_rgba(15,23,42,0.1),0_0_0_1px_rgba(249,115,22,0.16),inset_0_1px_0_rgba(255,255,255,0.95)]'
 
 // "/#estimator" -> "estimator". Links to other pages (no "#") are ignored.
 const sectionIds = landingNav.links
@@ -70,8 +73,12 @@ export function Navbar() {
   return (
     <header className="landing-load-navbar sticky top-4 z-50 px-3 sm:px-6">
       <div
-        className={`mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 rounded-full px-4 transition-colors duration-300 sm:px-6 ${GLASS} ${
-          scrolled ? 'shadow-[0_8px_32px_rgba(15,23,42,0.1)]' : ''
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-4 -top-4 -z-10 mx-auto h-24 max-w-6xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.18)_0%,rgba(251,146,60,0.09)_46%,rgba(255,255,255,0)_74%)] blur-2xl"
+      />
+      <div
+        className={`mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 rounded-full px-4 transition-all duration-300 hover:border-white/85 hover:bg-white/65 sm:px-6 ${GLASS} ${
+          scrolled ? 'bg-white/70 shadow-[0_10px_36px_rgba(15,23,42,0.11),0_0_0_1px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.9)]' : ''
         }`}
       >
         <Link
@@ -129,7 +136,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link href="/login" className="inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold text-[var(--landing-heading)] transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)]">Login</Link>
+          <Link href="/login" className={`inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] ${GLASS_BUTTON}`}>Login</Link>
           <Link
             href="/publisher/websites"
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--landing-primary)] px-5 text-sm font-bold text-[var(--landing-primary-foreground)] shadow-[0_4px_14px_rgba(249,115,22,0.2)] transition-colors hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] focus-visible:ring-offset-2"
@@ -144,7 +151,7 @@ export function Navbar() {
           aria-expanded={open}
           aria-controls="ra-mobile-navigation"
           onClick={() => setOpen((current) => !current)}
-          className="grid size-10 place-items-center rounded-full border border-slate-200 bg-white text-[var(--landing-heading)] transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] lg:hidden"
+          className={`grid size-10 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] lg:hidden ${GLASS_BUTTON}`}
         >
           {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
         </button>
@@ -179,7 +186,7 @@ export function Navbar() {
                 </Link>
               )
             })}
-            <Link href="/login" onClick={() => setOpen(false)} className="mt-1 inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold text-[var(--landing-heading)] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)]">Login</Link>
+            <Link href="/login" onClick={() => setOpen(false)} className={`mt-1 inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] ${GLASS_BUTTON}`}>Login</Link>
             <Link
               href="/publisher/websites"
               onClick={() => setOpen(false)}

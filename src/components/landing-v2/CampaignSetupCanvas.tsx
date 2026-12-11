@@ -48,94 +48,128 @@ function measureConnections(canvas: HTMLDivElement): ConnectionLayout {
 }
 
 export function CampaignSetupCanvas() {
+  const sectionRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLDivElement>(null)
   const timersRef = useRef<number[]>([])
+  const startedRef = useRef(false)
   const [connectedCount, setConnectedCount] = useState(0)
   const [connecting, setConnecting] = useState(false)
   const [connectionLayout, setConnectionLayout] = useState<ConnectionLayout | null>(null)
   const ready = connectedCount === setupFields.length
 
   useEffect(() => {
-    return () => timersRef.current.forEach((timer) => window.clearTimeout(timer))
-  }, [])
+    const canvas = canvasRef.current
+    if (!canvas) return
 
-  useEffect(() => {
-    if (!connectionLayout || connectedCount === 0) return
+    const updateConnections = () => {
+      setConnectionLayout(measureConnections(canvas))
+    }
 
-    function updateConnections() {
-      if (canvasRef.current) setConnectionLayout(measureConnections(canvasRef.current))
+    updateConnections()
+
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(updateConnections)
+      : null
+
+    if (resizeObserver) {
+      resizeObserver.observe(canvas)
+      const centerCard = canvas.querySelector<HTMLElement>('[data-setup-campaign]')
+      if (centerCard) resizeObserver.observe(centerCard)
     }
 
     window.addEventListener('resize', updateConnections)
-    return () => window.removeEventListener('resize', updateConnections)
-  }, [connectedCount, connectionLayout])
+    return () => {
+      resizeObserver?.disconnect()
+      window.removeEventListener('resize', updateConnections)
+    }
+  }, [])
 
-  function clearTimers() {
-    timersRef.current.forEach(window.clearTimeout)
-    timersRef.current = []
-  }
+  useEffect(() => {
+    const section = sectionRef.current
+    const canvas = canvasRef.current
+    if (!section || !canvas) return
 
-  function connectAll() {
-    if (connecting || ready) return
-    clearTimers()
-    if (canvasRef.current) setConnectionLayout(measureConnections(canvasRef.current))
-    setConnectedCount(0)
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setConnectedCount(setupFields.length)
-      setConnecting(false)
-      return
+    const clearTimers = () => {
+      timersRef.current.forEach(window.clearTimeout)
+      timersRef.current = []
     }
 
-    setConnecting(true)
-    setupFields.forEach((_, index) => {
-      timersRef.current.push(window.setTimeout(() => {
-        setConnectedCount(index + 1)
-        if (index === setupFields.length - 1) setConnecting(false)
-      }, index * 650))
-    })
-  }
+    const connectImmediately = () => {
+      clearTimers()
+      startedRef.current = true
+      setConnectionLayout(measureConnections(canvas))
+      setConnectedCount(setupFields.length)
+      setConnecting(false)
+    }
 
-  function reset() {
-    clearTimers()
-    setConnectedCount(0)
-    setConnecting(false)
-    setConnectionLayout(null)
-  }
+    const startSequence = () => {
+      if (startedRef.current) return
+      startedRef.current = true
+      setConnectionLayout(measureConnections(canvas))
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setConnectedCount(setupFields.length)
+        setConnecting(false)
+        return
+      }
+
+      setConnecting(true)
+      setupFields.forEach((_, index) => {
+        timersRef.current.push(window.setTimeout(() => {
+          setConnectedCount(index + 1)
+          if (index === setupFields.length - 1) setConnecting(false)
+        }, index * 650))
+      })
+    }
+
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onPreferenceChange = () => {
+      if (preference.matches) connectImmediately()
+    }
+    preference.addEventListener('change', onPreferenceChange)
+
+    if (preference.matches || !('IntersectionObserver' in window)) {
+      const frame = window.requestAnimationFrame(connectImmediately)
+      return () => {
+        window.cancelAnimationFrame(frame)
+        preference.removeEventListener('change', onPreferenceChange)
+        clearTimers()
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        observer.disconnect()
+        startSequence()
+      },
+      { threshold: 0.25 },
+    )
+
+    observer.observe(section)
+
+    return () => {
+      observer.disconnect()
+      preference.removeEventListener('change', onPreferenceChange)
+      clearTimers()
+    }
+  }, [])
 
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="campaign-setup-title"
       data-landing-scroll-reveal
       className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
-        <header className="mb-8 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 id="campaign-setup-title" className="!text-3xl !font-semibold tracking-tight text-[var(--landing-heading)] sm:!text-4xl">
-              Set up a campaign in a minute
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm text-[var(--landing-body)] sm:text-base">
-              Connect each detail to see how a campaign comes together.
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={reset}
-              className="inline-flex min-h-10 items-center justify-center rounded-full border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)]"
-            >
-              Reset
-            </button>
-            <button
-              type="button"
-              onClick={connectAll}
-              disabled={connecting || ready}
-              className="inline-flex min-h-10 items-center justify-center rounded-full bg-[var(--landing-primary)] px-5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(249,115,22,0.2)] transition-colors hover:bg-[#EA580C] disabled:cursor-default disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] focus-visible:ring-offset-2"
-            >
-              Connect all
-            </button>
-          </div>
+        <header className="mb-8 md:mb-10">
+          <h2 id="campaign-setup-title" className="!text-3xl !font-semibold tracking-tight text-[var(--landing-heading)] sm:!text-4xl">
+            Set up a campaign in a minute
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm text-[var(--landing-body)] sm:text-base">
+            Budget, region, format, and creative come together in one place.
+          </p>
         </header>
 
         <div
@@ -200,7 +234,7 @@ export function CampaignSetupCanvas() {
               })}
             </div>
 
-            <p className="mt-4 text-xs font-medium text-[var(--landing-body)]" aria-live="polite">
+            <p className="mt-4 text-xs font-medium text-[var(--landing-body)]">
               {ready
                 ? 'Ready to launch 4/4'
                 : connecting

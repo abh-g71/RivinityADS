@@ -1,11 +1,15 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Eye, Map, MapPin, ShieldCheck } from 'lucide-react'
 import worldDots from '@/data/world-dots.json'
 
-const CYCLE_MS = 2500
+const START_HOLD_MS = 500
+const LEG_DRAW_MS = 950
+const LEG_DWELL_MS = 550
+const LEG_TOTAL_MS = LEG_DRAW_MS + LEG_DWELL_MS
+const LOOP_PAUSE_MS = 2200
 
 const HIGHLIGHTS = [
   {
@@ -33,10 +37,62 @@ const HIGHLIGHTS = [
 const HEX_POINTS = '0,-6 5.2,-3 5.2,3 0,6 -5.2,3 -5.2,-3'
 const ACTIVE_HEX_POINTS = '0,-7.5 6.5,-3.75 6.5,3.75 0,7.5 -6.5,3.75 -6.5,-3.75'
 
+type ArcSegment = {
+  from: { name: string; x: number; y: number }
+  to: { name: string; x: number; y: number }
+  cx: number
+  cy: number
+  d: string
+}
+
+function buildArcSegments(cities: ReadonlyArray<{ name: string; x: number; y: number }>): ArcSegment[] {
+  const segments: ArcSegment[] = []
+  for (let i = 0; i < cities.length - 1; i++) {
+    const from = cities[i]
+    const to = cities[i + 1]
+    const dx = to.x - from.x
+    const dy = to.y - from.y
+    const dist = Math.hypot(dx, dy)
+    const mx = (from.x + to.x) / 2
+    const my = (from.y + to.y) / 2
+
+    // Bow upward for cross-continental spans, and slightly west for the short India hops.
+    const isMostlyHorizontal = Math.abs(dx) > Math.abs(dy)
+    const cx = isMostlyHorizontal ? mx : mx - Math.max(12, dist * 0.45)
+    const cy = isMostlyHorizontal ? my - Math.min(115, dist * 0.23) : my
+
+    segments.push({
+      from,
+      to,
+      cx,
+      cy,
+      d: `M ${from.x} ${from.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${to.x} ${to.y}`,
+    })
+  }
+  return segments
+}
+
+function pointOnQuadratic(seg: ArcSegment, t: number): [number, number] {
+  const inv = 1 - t
+  const x = inv * inv * seg.from.x + 2 * inv * t * seg.cx + t * t * seg.to.x
+  const y = inv * inv * seg.from.y + 2 * inv * t * seg.cy + t * t * seg.to.y
+  return [x, y]
+}
+
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+}
+
 export function ReachCloseToHome() {
-  const [activeIndex, setActiveIndex] = useState(0)
+  const sectionRef = useRef<HTMLElement>(null)
+  const elapsedRef = useRef(0)
+  const [hasEntered, setHasEntered] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const [elapsedMs, setElapsedMs] = useState(0)
+
+  const segments = useMemo(() => buildArcSegments(worldDots.cities), [])
+  const totalCycleMs = START_HOLD_MS + segments.length * LEG_TOTAL_MS + LOOP_PAUSE_MS
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -47,41 +103,110 @@ export function ReachCloseToHome() {
   }, [])
 
   useEffect(() => {
-    if (reducedMotion || isPaused) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const section = sectionRef.current
+    if (!section || reducedMotion || !('IntersectionObserver' in window)) {
+      const frame = window.requestAnimationFrame(() => setHasEntered(true))
+      return () => window.cancelAnimationFrame(frame)
+    }
 
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % worldDots.cities.length)
-    }, CYCLE_MS)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        setHasEntered(true)
+        observer.disconnect()
+      },
+      { threshold: 0.2 },
+    )
 
-    return () => window.clearInterval(timer)
-  }, [reducedMotion, isPaused])
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [reducedMotion])
 
-  const visibleIndex = reducedMotion ? 0 : activeIndex
-  const activeCity = worldDots.cities[visibleIndex]
+  useEffect(() => {
+    if (!hasEntered || reducedMotion || isPaused) return
+
+    let frameId = 0
+    let lastTime = performance.now()
+
+    const tick = (now: number) => {
+      const delta = Math.min(64, now - lastTime)
+      lastTime = now
+      const next = (elapsedRef.current + delta) % totalCycleMs
+      elapsedRef.current = next
+      setElapsedMs(next)
+      frameId = window.requestAnimationFrame(tick)
+    }
+
+    frameId = window.requestAnimationFrame(tick)
+    return () => window.cancelAnimationFrame(frameId)
+  }, [hasEntered, reducedMotion, isPaused, totalCycleMs])
+
+  // Derive drawn lines, bouncing leading dot, active city, and landing pulse from cycle elapsedMs.
+  let activeCityIndex = 0
+  let pulsingCityIndex: number | null = null
+  let leadingDot: [number, number] | null = null
+  const segmentProgress = segments.map(() => 0)
+
+  if (reducedMotion) {
+    for (let i = 0; i < segments.length; i++) segmentProgress[i] = 1
+    activeCityIndex = 0
+  } else if (hasEntered) {
+    if (elapsedMs < START_HOLD_MS) {
+      activeCityIndex = 0
+      pulsingCityIndex = 0
+    } else {
+      const tourMs = elapsedMs - START_HOLD_MS
+      const currentLeg = Math.floor(tourMs / LEG_TOTAL_MS)
+
+      if (currentLeg >= segments.length) {
+        for (let i = 0; i < segments.length; i++) segmentProgress[i] = 1
+        activeCityIndex = worldDots.cities.length - 1
+      } else {
+        for (let i = 0; i < currentLeg; i++) segmentProgress[i] = 1
+        const inLegMs = tourMs - currentLeg * LEG_TOTAL_MS
+
+        if (inLegMs < LEG_DRAW_MS) {
+          const rawT = inLegMs / LEG_DRAW_MS
+          const easedT = easeInOutCubic(rawT)
+          segmentProgress[currentLeg] = easedT
+          activeCityIndex = currentLeg
+          const [dotX, dotY] = pointOnQuadratic(segments[currentLeg], easedT)
+          const bounceLift = Math.abs(Math.sin(rawT * Math.PI * 3)) * 6
+          leadingDot = [dotX, dotY - bounceLift]
+        } else {
+          segmentProgress[currentLeg] = 1
+          activeCityIndex = currentLeg + 1
+          pulsingCityIndex = currentLeg + 1
+        }
+      }
+    }
+  }
+
+  const activeCity = worldDots.cities[activeCityIndex]
   const activeLeftPct = (activeCity.x / worldDots.width) * 100
   const activeTopPct = (activeCity.y / worldDots.height) * 100
   const alignLeft = activeLeftPct > 55
 
   return (
     <section
+      ref={sectionRef}
       id="reach-close-to-home"
       aria-label="Reach people close to home"
       data-landing-scroll-reveal
-      className="w-full bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+      className="w-full scroll-mt-[88px] bg-white px-4 pt-4 pb-12 sm:px-6 sm:pt-5 sm:pb-16 lg:px-8 lg:pt-4 lg:pb-16"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-[32px] bg-black p-6 text-white sm:p-10 lg:p-14">
-          <div className="max-w-lg">
+        <div className="relative overflow-hidden rounded-[32px] bg-black p-5 text-white sm:p-8 lg:px-10 lg:py-7">
+          <div className="max-w-4xl">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F97316]">
               Target regions
             </p>
-            <h2 className="mt-3 text-white">
+            <h2 className="mt-1.5 text-white">
               Show your ad where your customers are
             </h2>
             <Link
               href="/campaigns/new"
-              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-black transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="mt-3.5 inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-black transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
             >
               Create campaign
             </Link>
@@ -90,7 +215,7 @@ export function ReachCloseToHome() {
           <div
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="relative mx-auto mt-7 w-full max-w-[300px] aspect-[1000/460] sm:mt-9 sm:max-w-[680px] lg:mt-8 lg:max-w-[960px]"
+            className="relative mx-auto mt-3 w-full max-w-[320px] aspect-[1000/460] sm:mt-4 sm:max-w-[700px] lg:mt-2 lg:max-w-[min(100%,calc((100svh-270px)*1000/460))]"
           >
             <svg
               viewBox={`0 0 ${worldDots.width} ${worldDots.height}`}
@@ -107,16 +232,45 @@ export function ReachCloseToHome() {
                   <circle key={index} cx={x} cy={y} r={1.75} />
                 ))}
               </g>
+
+              <g fill="none" strokeLinecap="round">
+                {segments.map((seg, index) => {
+                  const progress = segmentProgress[index]
+                  if (progress <= 0) return null
+                  return (
+                    <path
+                      key={`${seg.from.name}-${seg.to.name}`}
+                      d={seg.d}
+                      pathLength={1}
+                      stroke="#F97316"
+                      strokeOpacity={0.85}
+                      strokeWidth={1.8}
+                      strokeDasharray={1}
+                      strokeDashoffset={1 - progress}
+                    />
+                  )
+                })}
+              </g>
+
+              {leadingDot && !reducedMotion && (
+                <g transform={`translate(${leadingDot[0]}, ${leadingDot[1]})`}>
+                  <circle r={6} fill="#F97316" fillOpacity={0.28} />
+                  <circle r={2.8} fill="#FFFFFF" stroke="#F97316" strokeWidth={1.4} />
+                </g>
+              )}
+
               {worldDots.cities.map((city, index) => {
-                const isActive = index === visibleIndex
+                const isActive = index === activeCityIndex
+                const isPulsing = pulsingCityIndex === index && !reducedMotion
                 return (
                   <g key={city.name} transform={`translate(${city.x}, ${city.y})`}>
-                    {isActive && !reducedMotion && (
+                    {isPulsing && (
                       <polygon
+                        key={`pulse-${index}-${Math.floor(elapsedMs / totalCycleMs)}`}
                         points={ACTIVE_HEX_POINTS}
                         fill="none"
                         stroke="#F97316"
-                        strokeWidth={1.6}
+                        strokeWidth={1.8}
                         className="reach-map-pulse"
                       />
                     )}
@@ -151,11 +305,11 @@ export function ReachCloseToHome() {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 border-t border-white/10 pt-8 lg:mt-10 lg:grid-cols-4 lg:gap-8">
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/10 pt-6 lg:mt-6 lg:grid-cols-4 lg:gap-8">
             {HIGHLIGHTS.map(({ icon: Icon, title, description }) => (
               <div key={title} className="min-w-0">
                 <Icon size={16} aria-hidden="true" className="text-[#F97316]" />
-                <h3 className="mt-2.5 text-sm font-semibold text-white">{title}</h3>
+                <h3 className="mt-2 text-sm font-semibold text-white">{title}</h3>
                 <p className="mt-1 text-xs leading-5 text-white/65">{description}</p>
               </div>
             ))}
@@ -167,16 +321,16 @@ export function ReachCloseToHome() {
         @keyframes reach-hex-pulse {
           0% {
             transform: scale(1);
-            opacity: 0.85;
+            opacity: 0.9;
           }
           100% {
-            transform: scale(2.35);
+            transform: scale(2.6);
             opacity: 0;
           }
         }
 
         .reach-map-pulse {
-          animation: reach-hex-pulse 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+          animation: reach-hex-pulse 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
         }
 
         @media (prefers-reduced-motion: reduce) {

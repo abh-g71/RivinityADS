@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   BarChart3,
-  CreditCard,
-  Globe,
   LayoutDashboard,
   Megaphone,
   MousePointerClick,
@@ -70,38 +68,87 @@ const launchSteps = [
 
 type PreviewKind = (typeof campaignTools)[number]['preview']
 
+function ExampleBadge() {
+  return (
+    <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-medium text-black/60">
+      Example data
+    </span>
+  )
+}
+
 function CardPreview({ kind }: { kind: PreviewKind }) {
   if (kind === 'reports') {
+    const bars = [
+      { day: 'Mon', height: 42 },
+      { day: 'Tue', height: 64 },
+      { day: 'Wed', height: 52 },
+      { day: 'Thu', height: 82 },
+      { day: 'Fri', height: 68 },
+      { day: 'Sat', height: 100 },
+      { day: 'Sun', height: 74 },
+    ]
     return (
-      <div className="flex h-full items-end gap-3 px-6 pb-5 pt-8" aria-hidden="true">
-        {[35, 54, 43, 76, 62, 92, 70, 100].map((height, index) => (
-          <span
-            key={index}
-            className={`flex-1 rounded-t-md ${index === 5 ? 'bg-orange-400' : 'bg-slate-200'}`}
-            style={{ height: `${height}%` }}
-          />
-        ))}
+      <div className="flex h-full items-center justify-center p-4" aria-hidden="true">
+        <div className="flex h-full w-full max-w-[280px] flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-4">
+              <div>
+                <p className="text-[9px] font-medium text-black/60">Impressions</p>
+                <p className="text-xs font-semibold tabular-nums text-black">58,240</p>
+              </div>
+              <div>
+                <p className="text-[9px] font-medium text-black/60">Clicks</p>
+                <p className="text-xs font-semibold tabular-nums text-black">432</p>
+              </div>
+            </div>
+            <ExampleBadge />
+          </div>
+          <div className="mt-2 flex h-24 items-end gap-2 pt-2">
+            {bars.map((bar, index) => (
+              <div key={bar.day} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
+                <div className="flex w-full flex-1 items-end">
+                  <span
+                    className={`w-full rounded-t-sm ${index === 5 ? 'bg-[var(--landing-primary)]' : 'bg-slate-200'}`}
+                    style={{ height: `${bar.height}%` }}
+                  />
+                </div>
+                <span className="text-[9px] font-medium text-black/60">{bar.day}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     )
   }
 
   if (kind === 'tester') {
     return (
-      <div className="flex h-full items-center justify-center p-5" aria-hidden="true">
-        <div className="w-full max-w-[210px] rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-          <div className="mb-3 flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-slate-200" />
-            <span className="size-2 rounded-full bg-slate-200" />
-            <span className="ml-auto h-2 w-12 rounded-full bg-slate-100" />
+      <div className="flex h-full items-center justify-center p-4" aria-hidden="true">
+        <div className="flex h-full w-full max-w-[280px] flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <span className="size-2 rounded-full bg-slate-200" />
+              <span className="size-2 rounded-full bg-slate-200" />
+              <span className="text-[10px] font-medium text-black/60">Banner</span>
+            </div>
+            <ExampleBadge />
           </div>
-          <div className="flex h-20 items-end gap-2 rounded-lg bg-orange-50 p-3">
-            <span className="h-7 w-7 rounded-lg bg-orange-200" />
-            <span className="mb-1 h-2 w-20 rounded-full bg-slate-200" />
-            <span className="mb-1 h-2 w-10 rounded-full bg-slate-100" />
-          </div>
-          <div className="mt-3 flex items-center justify-between">
-            <span className="h-2 w-16 rounded-full bg-slate-200" />
-            <span className="h-5 w-12 rounded-full bg-orange-400" />
+          <div className="mt-2 flex flex-1 flex-col justify-between rounded-lg border border-orange-100 bg-orange-50/70 p-3">
+            <div className="flex items-start gap-2.5">
+              <span className="mt-0.5 size-7 shrink-0 rounded-lg bg-orange-200" />
+              <div className="min-w-0">
+                <p className="text-[9px] font-semibold uppercase tracking-wide text-orange-700">Nila Botanics</p>
+                <p className="mt-0.5 text-xs font-semibold leading-snug text-black">
+                  A brighter routine, made simple
+                </p>
+              </div>
+            </div>
+            <div className="mt-2 flex items-center justify-between gap-2">
+              <span className="truncate text-[9px] text-black/60">nilabotanics.example</span>
+              <span className="shrink-0 rounded-full bg-[var(--landing-primary)] px-3 py-1 text-[10px] font-semibold text-white">
+                Shop Now
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -110,16 +157,18 @@ function CardPreview({ kind }: { kind: PreviewKind }) {
 
   if (kind === 'tag') {
     return (
-      <div className="flex h-full items-center justify-center p-5" aria-hidden="true">
-        <div className="w-full max-w-[230px] space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="flex items-center gap-2">
-            <span className="size-6 rounded-md bg-orange-100" />
-            <span className="h-2 w-20 rounded-full bg-slate-200" />
+      <div className="flex h-full items-center justify-center p-4" aria-hidden="true">
+        <div className="flex h-full w-full max-w-[280px] flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-semibold text-black">Placement code</span>
+            <ExampleBadge />
           </div>
-          <div className="space-y-2 rounded-lg bg-slate-50 p-3">
-            <span className="block h-1.5 w-full rounded-full bg-slate-200" />
-            <span className="block h-1.5 w-4/5 rounded-full bg-slate-200" />
-            <span className="block h-1.5 w-3/5 rounded-full bg-orange-200" />
+          <pre className="mt-2 overflow-hidden whitespace-pre-wrap break-all rounded-lg bg-slate-900 p-2.5 font-mono text-[9.5px] leading-4 text-white/90">
+            <code>{'<script async\n  src="https://ads.rivinityads.example/serve.js"\n  data-placement="placement-demo">\n</script>'}</code>
+          </pre>
+          <div className="mt-2 flex items-center justify-between text-[10px]">
+            <span className="truncate text-black/60">rivinity-demo.test</span>
+            <span className="rounded-md bg-orange-50 px-2 py-0.5 font-semibold text-orange-700">Copy</span>
           </div>
         </div>
       </div>
@@ -128,16 +177,34 @@ function CardPreview({ kind }: { kind: PreviewKind }) {
 
   if (kind === 'funds') {
     return (
-      <div className="flex h-full items-center justify-center p-5" aria-hidden="true">
-        <div className="w-full max-w-[230px] rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="h-2 w-16 rounded-full bg-slate-200" />
-            <CreditCard className="size-4 text-orange-400" />
+      <div className="flex h-full items-center justify-center p-4" aria-hidden="true">
+        <div className="flex h-full w-full max-w-[280px] flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="text-[9px] font-medium text-black/60">Balance</p>
+              <p className="text-base font-semibold tabular-nums text-black">₹0.00</p>
+            </div>
+            <ExampleBadge />
           </div>
-          <div className="mt-5 h-5 w-28 rounded-full bg-slate-100" />
-          <div className="mt-4 flex gap-2">
-            <span className="h-7 flex-1 rounded-lg border border-slate-200" />
-            <span className="h-7 w-16 rounded-lg bg-orange-400" />
+          <div className="grid grid-cols-3 gap-1.5">
+            {['₹500', '₹1,000', '₹5,000'].map((amount, index) => (
+              <span
+                key={amount}
+                className={`rounded-lg border py-1.5 text-center text-[10px] font-semibold tabular-nums ${
+                  index === 1
+                    ? 'border-orange-300 bg-orange-50 text-orange-800'
+                    : 'border-slate-200 bg-white text-black'
+                }`}
+              >
+                {amount}
+              </span>
+            ))}
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] text-black/60">UPI · Card</span>
+            <span className="rounded-full bg-[var(--landing-primary)] px-3.5 py-1 text-[10px] font-semibold text-white">
+              Add funds
+            </span>
           </div>
         </div>
       </div>
@@ -145,37 +212,60 @@ function CardPreview({ kind }: { kind: PreviewKind }) {
   }
 
   if (kind === 'review') {
+    const items = [
+      { name: 'Spring launch preview', status: 'Active', tone: 'bg-emerald-100 text-emerald-700' },
+      { name: 'Product awareness demo', status: 'Pending', tone: 'bg-orange-100 text-orange-700' },
+      { name: 'Store visits sample', status: 'Paused', tone: 'bg-slate-100 text-black/60' },
+    ]
     return (
-      <div className="flex h-full items-center justify-center p-5" aria-hidden="true">
-        <div className="w-full max-w-[230px] space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          {[0, 1, 2].map((item) => (
-            <div key={item} className="flex items-center gap-3">
-              <span className={`size-7 rounded-lg ${item === 0 ? 'bg-orange-100' : 'bg-slate-100'}`} />
-              <span className="h-2 flex-1 rounded-full bg-slate-200" />
-              <span className={`h-5 w-12 rounded-full ${item === 0 ? 'bg-orange-100' : 'bg-slate-100'}`} />
-            </div>
-          ))}
+      <div className="flex h-full items-center justify-center p-4" aria-hidden="true">
+        <div className="flex h-full w-full max-w-[280px] flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-semibold text-black">Campaign review</span>
+            <ExampleBadge />
+          </div>
+          <div className="mt-2 space-y-2">
+            {items.map((item) => (
+              <div key={item.name} className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1.5">
+                <span className="truncate text-[10px] font-medium text-black">{item.name}</span>
+                <span className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-semibold ${item.tone}`}>
+                  {item.status}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="flex h-full items-center justify-center p-5" aria-hidden="true">
-      <div className="w-full max-w-[230px] rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div className="flex items-center justify-between">
-          <span className="h-2 w-20 rounded-full bg-slate-200" />
-          <Globe className="size-4 text-slate-300" />
+    <div className="flex h-full items-center justify-center p-4" aria-hidden="true">
+      <div className="flex h-full w-full max-w-[280px] flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[10px] font-semibold text-black">Campaign setup</span>
+          <ExampleBadge />
         </div>
-        <div className="mt-4 space-y-3">
-          <span className="block h-8 rounded-lg bg-slate-50" />
-          <div className="flex gap-2">
-            <span className="h-6 flex-1 rounded-md bg-slate-100" />
-            <span className="h-6 w-14 rounded-md bg-orange-100" />
+        <div className="space-y-2">
+          <div className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5">
+            <p className="text-[9px] text-black/60">Campaign name</p>
+            <p className="truncate text-[11px] font-semibold text-black">Spring launch preview</p>
           </div>
-          <div className="flex justify-end">
-            <span className="h-6 w-16 rounded-full bg-orange-400" />
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5">
+              <p className="text-[9px] text-black/60">Budget</p>
+              <p className="text-[11px] font-semibold tabular-nums text-black">₹5,000</p>
+            </div>
+            <div className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5">
+              <p className="text-[9px] text-black/60">Region</p>
+              <p className="truncate text-[11px] font-semibold text-black">India</p>
+            </div>
           </div>
+        </div>
+        <div className="flex justify-end">
+          <span className="rounded-full bg-[var(--landing-primary)] px-3.5 py-1 text-[10px] font-semibold text-white">
+            Create campaign
+          </span>
         </div>
       </div>
     </div>
@@ -215,7 +305,7 @@ function CampaignToolCard({
         scale: pinned ? scale : 1,
         borderColor: pinned ? borderColor : '#E2E8F0',
       }}
-      className="relative flex h-[330px] min-w-0 flex-col overflow-hidden rounded-3xl border-2 bg-white shadow-[0_12px_36px_rgba(15,23,42,0.06)] sm:h-[350px]"
+      className="relative flex h-[350px] min-w-0 flex-col overflow-hidden rounded-3xl border-2 bg-white shadow-[0_12px_36px_rgba(15,23,42,0.06)] sm:h-[365px]"
       aria-label={`${title}: ${description}`}
     >
       <div className="flex items-start justify-between px-6 pt-6">
@@ -313,7 +403,7 @@ export function CampaignSections() {
             <motion.div
               ref={trackRef}
               style={{ x: pinned ? x : 0 }}
-              className="campaign-carousel-track relative flex items-stretch gap-6"
+              className="campaign-carousel-track relative flex items-stretch gap-6 py-3"
             >
               {campaignTools.map((tool, index) => (
                 <CampaignToolCard

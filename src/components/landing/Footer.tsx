@@ -179,14 +179,24 @@ function LandingFooter() {
         }
 
         .landing-cta-secondary {
-          border-color: #e2e8f0 !important;
+          border-color: rgba(255, 255, 255, 0.78) !important;
           color: var(--landing-heading, #0f172a);
-          background: #fff;
+          background: rgba(255, 255, 255, 0.58);
+          backdrop-filter: blur(16px) saturate(150%);
+          -webkit-backdrop-filter: blur(16px) saturate(150%);
+          box-shadow:
+            0 6px 22px rgba(15, 23, 42, 0.08),
+            0 0 0 1px rgba(15, 23, 42, 0.06),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
 
         .landing-cta-secondary:hover {
-          border-color: #cbd5e1 !important;
-          background: #f8fafc;
+          border-color: rgba(254, 215, 170, 0.9) !important;
+          background: rgba(255, 255, 255, 0.78);
+          box-shadow:
+            0 10px 26px rgba(15, 23, 42, 0.12),
+            0 0 0 1px rgba(249, 115, 22, 0.16),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
 
         .landing-cta-actions a:focus-visible,
