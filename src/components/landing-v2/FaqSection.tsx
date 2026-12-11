@@ -29,10 +29,10 @@ export function FaqSection() {
       id="faq"
       aria-labelledby="faq-title"
       data-landing-scroll-reveal
-      className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+      className="scroll-mt-[104px] bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-10"
     >
       <div className="mx-auto w-full max-w-5xl">
-        <header className="mb-9 text-center sm:mb-12">
+        <header className="mb-9 text-center sm:mb-12 lg:mb-6">
           <h2 id="faq-title" className="text-[var(--landing-heading)]">FAQ</h2>
         </header>
 

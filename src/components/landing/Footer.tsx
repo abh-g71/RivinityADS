@@ -339,6 +339,15 @@ function LandingFooter() {
         }
 
         @media (min-width: 1024px) {
+          .landing-cta-section {
+            padding: 1rem 1.5rem 2.5rem;
+          }
+
+          .landing-cta-card {
+            min-height: 21rem;
+            padding: 3rem 2rem;
+          }
+
           .landing-footer-content {
             gap: 5rem;
           }

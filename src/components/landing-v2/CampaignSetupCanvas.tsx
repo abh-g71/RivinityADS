@@ -160,21 +160,21 @@ export function CampaignSetupCanvas() {
       ref={sectionRef}
       aria-labelledby="campaign-setup-title"
       data-landing-scroll-reveal
-      className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+      className="scroll-mt-[104px] bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-5"
     >
       <div className="mx-auto max-w-7xl">
-        <header className="mb-8 md:mb-10">
+        <header className="mb-8 md:mb-10 lg:mb-4">
           <h2 id="campaign-setup-title" className="!text-3xl !font-semibold tracking-tight text-[var(--landing-heading)] sm:!text-4xl">
             Set up a campaign in a minute
           </h2>
-          <p className="mt-3 max-w-2xl text-sm text-[var(--landing-body)] sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm text-[var(--landing-body)] sm:text-base lg:mt-1.5">
             Budget, region, format, and creative come together in one place.
           </p>
         </header>
 
         <div
           ref={canvasRef}
-          className="campaign-setup-canvas relative isolate grid grid-cols-1 gap-4 overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-4 shadow-[0_14px_40px_rgba(15,23,42,0.06)] sm:p-6 md:min-h-[560px] md:grid-cols-[minmax(0,1fr)_minmax(280px,1.15fr)_minmax(0,1fr)] md:grid-rows-[minmax(190px,1fr)_minmax(190px,1fr)] md:gap-6 md:p-8"
+          className="campaign-setup-canvas relative isolate grid grid-cols-1 gap-4 overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-4 shadow-[0_14px_40px_rgba(15,23,42,0.06)] sm:p-6 md:min-h-[560px] md:grid-cols-[minmax(0,1fr)_minmax(280px,1.15fr)_minmax(0,1fr)] md:grid-rows-[minmax(190px,1fr)_minmax(190px,1fr)] md:gap-6 md:p-8 lg:min-h-[clamp(400px,56svh,520px)] lg:grid-rows-[minmax(150px,1fr)_minmax(150px,1fr)] lg:gap-4 lg:p-5"
           style={{
             backgroundImage: 'radial-gradient(circle, rgba(148,163,184,0.32) 1px, transparent 1px)',
             backgroundSize: '22px 22px',
@@ -201,7 +201,7 @@ export function CampaignSetupCanvas() {
 
           <article
             data-setup-campaign
-            className="relative z-10 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_14px_36px_rgba(15,23,42,0.1)] sm:p-6 md:col-start-2 md:row-span-2 md:row-start-1"
+            className="relative z-10 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_14px_36px_rgba(15,23,42,0.1)] sm:p-6 md:col-start-2 md:row-span-2 md:row-start-1 lg:p-4"
           >
             <div className="flex items-start gap-3">
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-orange-50" aria-hidden="true">
@@ -213,14 +213,14 @@ export function CampaignSetupCanvas() {
               </div>
             </div>
 
-            <div className="mt-5 space-y-2.5">
+            <div className="mt-5 space-y-2.5 lg:mt-3 lg:space-y-1.5">
               {setupFields.map(({ key, title, rowTitle, value }, index) => {
                 const connected = index < connectedCount
                 return (
                   <div
                     key={key}
                     data-setup-row={key}
-                    className={`flex min-h-14 items-center justify-between gap-3 rounded-xl border px-3 py-2.5 transition-colors duration-300 motion-reduce:transition-none ${
+                    className={`flex min-h-14 items-center justify-between gap-3 rounded-xl border px-3 py-2.5 transition-colors duration-300 motion-reduce:transition-none lg:min-h-11 lg:py-2 ${
                       connected ? 'border-orange-200 bg-orange-50/60' : 'border-slate-200 bg-white'
                     }`}
                   >
@@ -234,7 +234,7 @@ export function CampaignSetupCanvas() {
               })}
             </div>
 
-            <p className="mt-4 text-xs font-medium text-[var(--landing-body)]">
+            <p className="mt-4 text-xs font-medium text-[var(--landing-body)] lg:mt-2.5">
               {ready
                 ? 'Ready to launch 4/4'
                 : connecting
@@ -244,7 +244,7 @@ export function CampaignSetupCanvas() {
             {ready && (
               <Link
                 href="/campaigns/new"
-                className="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-full bg-[var(--landing-primary)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] focus-visible:ring-offset-2"
+                className="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-full bg-[var(--landing-primary)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--landing-primary)] focus-visible:ring-offset-2 lg:mt-2.5"
               >
                 Launch
               </Link>

@@ -305,10 +305,10 @@ function CampaignToolCard({
         scale: pinned ? scale : 1,
         borderColor: pinned ? borderColor : '#E2E8F0',
       }}
-      className="relative flex h-[350px] min-w-0 flex-col overflow-hidden rounded-3xl border-2 bg-white shadow-[0_12px_36px_rgba(15,23,42,0.06)] sm:h-[365px]"
+      className="relative flex h-[350px] min-w-0 flex-col overflow-hidden rounded-3xl border-2 bg-white shadow-[0_12px_36px_rgba(15,23,42,0.06)] sm:h-[365px] lg:h-[clamp(325px,48svh,375px)]"
       aria-label={`${title}: ${description}`}
     >
-      <div className="flex items-start justify-between px-6 pt-6">
+      <div className="flex items-start justify-between px-6 pt-6 lg:px-5 lg:pt-5">
         <div>
           <h3 className="!text-lg !font-semibold text-[var(--landing-heading)]">{title}</h3>
           <p className="mt-1 !text-sm text-[var(--landing-body)]">{description}</p>
@@ -317,7 +317,7 @@ function CampaignToolCard({
           <LayoutDashboard size={17} />
         </span>
       </div>
-      <div className="mt-4 min-h-0 flex-1 border-t border-slate-100 bg-slate-50/60">
+      <div className="mt-4 min-h-0 flex-1 border-t border-slate-100 bg-slate-50/60 lg:mt-3">
         <CardPreview kind={preview} />
       </div>
     </motion.article>
@@ -374,19 +374,19 @@ export function CampaignSections() {
         ref={sectionRef}
         id="campaign-platform"
         aria-labelledby="campaign-platform-title"
-        className="relative w-full bg-white"
+        className="relative w-full scroll-mt-[104px] bg-white"
         style={pinned ? { height: `calc(100svh + ${distance}px)` } : undefined}
       >
         <div
-          className={`flex flex-col justify-center py-16 md:py-12 ${
-            pinned ? 'sticky top-0 h-svh min-h-0 overflow-hidden' : 'min-h-[620px]'
+          className={`flex flex-col justify-center py-16 md:py-12 lg:py-2 ${
+            pinned ? 'sticky top-0 h-svh min-h-0 overflow-hidden lg:top-[88px] lg:h-[calc(100svh-96px)]' : 'min-h-[620px]'
           }`}
         >
-          <header className="mx-auto mb-9 w-full max-w-3xl px-5 text-center sm:mb-12">
+          <header className="mx-auto mb-9 w-full max-w-3xl px-5 text-center sm:mb-12 lg:mb-5">
             <h2 id="campaign-platform-title" className="!text-3xl !font-semibold tracking-tight text-[var(--landing-heading)] sm:!text-4xl">
               One platform for every campaign
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--landing-body)] sm:text-base">
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--landing-body)] sm:text-base lg:mt-2">
               Everything you need to create, review, fund, and track your campaigns.
             </p>
           </header>
@@ -425,14 +425,14 @@ export function CampaignSections() {
       <section
         id="launch-campaigns"
         aria-labelledby="launch-campaigns-title"
-        className="w-full bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+        className="w-full scroll-mt-[104px] bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-8"
       >
         <div className="mx-auto max-w-7xl">
-          <header className="mx-auto mb-9 max-w-3xl text-center sm:mb-12">
+          <header className="mx-auto mb-9 max-w-3xl text-center sm:mb-12 lg:mb-6">
             <h2 id="launch-campaigns-title" className="!text-3xl !font-semibold tracking-tight text-[var(--landing-heading)] sm:!text-4xl">
               Launch campaigns in minutes
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--landing-body)] sm:text-base">
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--landing-body)] sm:text-base lg:mt-2">
               A straightforward path from your first idea to a campaign you can follow.
             </p>
           </header>
@@ -446,12 +446,12 @@ export function CampaignSections() {
                 transition={{ duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : index * 0.08 }}
                 className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_10px_30px_rgba(15,23,42,0.05)]"
               >
-                <div className={`flex h-44 items-center justify-center bg-gradient-to-br ${tone}`}>
+                <div className={`flex h-44 items-center justify-center bg-gradient-to-br lg:h-[clamp(108px,16svh,160px)] ${tone}`}>
                   <span className={`grid size-20 place-items-center rounded-[1.75rem] shadow-sm ${iconTone}`}>
                     <Icon size={34} strokeWidth={1.7} aria-hidden="true" />
                   </span>
                 </div>
-                <div className="p-6">
+                <div className="p-6 lg:p-5">
                   <h3 className="!text-lg !font-semibold text-[var(--landing-heading)]">{title}</h3>
                   <ul className="mt-3 space-y-2">
                     {lines.map((line) => (

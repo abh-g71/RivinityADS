@@ -127,15 +127,15 @@ export function DashboardPreview() {
     <section
       ref={sectionRef}
       id="dashboard-preview"
-      className="bg-white px-4 py-16 text-[var(--landing-heading)] sm:px-6 sm:py-20 lg:px-8"
+      className="scroll-mt-[104px] bg-white px-4 py-16 text-[var(--landing-heading)] sm:px-6 sm:py-20 lg:px-8 lg:py-6"
     >
       <div className="mx-auto w-full max-w-7xl">
-        <header className="mb-7 flex flex-wrap items-end justify-between gap-3 sm:mb-9">
+        <header className="mb-7 flex flex-wrap items-end justify-between gap-3 sm:mb-9 lg:mb-4">
           <h2>Your campaigns, at a glance</h2>
           <span className="shrink-0 text-xs font-medium text-[var(--landing-body)]">Example data</span>
         </header>
 
-        <div className="rounded-3xl border border-slate-200 bg-slate-50 p-2 shadow-[0_12px_36px_rgba(15,23,42,0.06)] sm:p-4">
+        <div className="rounded-3xl border border-slate-200 bg-slate-50 p-2 shadow-[0_12px_36px_rgba(15,23,42,0.06)] sm:p-4 lg:p-3">
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white lg:flex">
           <aside className="hidden w-[170px] shrink-0 flex-col border-r border-slate-200 bg-slate-50/60 p-3 lg:flex">
             <div className="flex items-center gap-2 px-1 py-1.5">
@@ -163,7 +163,7 @@ export function DashboardPreview() {
             </nav>
           </aside>
 
-          <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
+          <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-4 lg:p-3.5">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-sm font-semibold">Publisher Console</h3>
               <label className="flex h-8 w-40 items-center gap-2 rounded-full border border-slate-200 px-3 text-slate-400 sm:w-52">
@@ -172,7 +172,7 @@ export function DashboardPreview() {
               </label>
             </div>
 
-            <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+            <div className="mt-3 grid grid-cols-2 gap-2 lg:mt-2.5 lg:grid-cols-4">
               {stats.map((stat) => (
                 <article
                   key={stat.label}
@@ -189,7 +189,7 @@ export function DashboardPreview() {
               ))}
             </div>
 
-            <div className="mt-3 grid gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1.6fr)_minmax(250px,1fr)]">
+            <div className="mt-3 grid gap-3 lg:mt-2.5 lg:min-h-[clamp(260px,36svh,360px)] lg:flex-1 lg:grid-cols-[minmax(0,1.6fr)_minmax(250px,1fr)] lg:gap-2.5">
               <section
                 aria-label="Publisher performance"
                 className="flex min-h-[240px] min-w-0 flex-col rounded-xl border border-slate-200 p-3 sm:p-4 lg:min-h-0"

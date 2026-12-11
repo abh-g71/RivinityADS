@@ -193,20 +193,22 @@ export function ReachCloseToHome() {
       id="reach-close-to-home"
       aria-label="Reach people close to home"
       data-landing-scroll-reveal
-      className="w-full scroll-mt-[88px] bg-white px-4 pt-4 pb-12 sm:px-6 sm:pt-5 sm:pb-16 lg:px-8 lg:pt-4 lg:pb-16"
+      className="w-full scroll-mt-[104px] bg-white px-4 pt-4 pb-12 sm:px-6 sm:pt-5 sm:pb-16 lg:px-8 lg:pt-3 lg:pb-6"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-[32px] bg-black p-5 text-white sm:p-8 lg:px-10 lg:py-7">
-          <div className="max-w-4xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F97316]">
-              Target regions
-            </p>
-            <h2 className="mt-1.5 text-white">
-              Show your ad where your customers are
-            </h2>
+        <div className="relative overflow-hidden rounded-[32px] bg-black p-5 text-white sm:p-8 lg:px-10 lg:py-5">
+          <div className="max-w-4xl lg:flex lg:max-w-none lg:items-end lg:justify-between lg:gap-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F97316]">
+                Target regions
+              </p>
+              <h2 className="mt-1.5 text-white">
+                Show your ad where your customers are
+              </h2>
+            </div>
             <Link
               href="/campaigns/new"
-              className="mt-3.5 inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-black transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="mt-3.5 inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-black transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] focus-visible:ring-offset-2 focus-visible:ring-offset-black lg:mt-0"
             >
               Create campaign
             </Link>
@@ -215,7 +217,7 @@ export function ReachCloseToHome() {
           <div
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="relative mx-auto mt-3 w-full max-w-[320px] aspect-[1000/460] sm:mt-4 sm:max-w-[700px] lg:mt-2 lg:max-w-[min(100%,calc((100svh-270px)*1000/460))]"
+            className="relative mx-auto mt-3 w-full max-w-[320px] aspect-[1000/460] sm:mt-4 sm:max-w-[700px] lg:mt-2 lg:max-w-[min(100%,calc((100svh-330px)*1000/460))]"
           >
             <svg
               viewBox={`0 0 ${worldDots.width} ${worldDots.height}`}
@@ -305,7 +307,7 @@ export function ReachCloseToHome() {
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/10 pt-6 lg:mt-6 lg:grid-cols-4 lg:gap-8">
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/10 pt-6 lg:mt-3 lg:grid-cols-4 lg:gap-8 lg:pt-3">
             {HIGHLIGHTS.map(({ icon: Icon, title, description }) => (
               <div key={title} className="min-w-0">
                 <Icon size={16} aria-hidden="true" className="text-[#F97316]" />

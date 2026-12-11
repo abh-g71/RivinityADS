@@ -128,7 +128,7 @@ export function PlatformAtWork() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="platform-work-section" aria-labelledby="platform-work-title">
+    <section ref={sectionRef} className="platform-work-section scroll-mt-[104px]" aria-labelledby="platform-work-title">
       <div className="platform-work-container">
         <header className="platform-work-heading">
           <h2 id="platform-work-title">See the platform at work</h2>
@@ -389,26 +389,45 @@ export function PlatformAtWork() {
 
         @media (min-width: 1024px) {
           .platform-work-section {
-            padding: 5.5rem 2rem;
+            padding: 1.5rem 2rem;
+          }
+
+          .platform-work-heading {
+            margin: 0 auto 1.15rem;
+          }
+
+          .platform-work-heading p {
+            margin-top: 0.4rem;
           }
 
           .platform-work-grid {
             grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 0.75rem;
+          }
+
+          .platform-work-card {
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
           }
 
           .platform-work-card-wide {
             grid-column: span 3;
-            min-height: 18rem;
+            min-height: 11.75rem;
           }
 
           .platform-work-card-small {
             grid-column: span 2;
-            min-height: 16rem;
+            min-height: 11.5rem;
           }
 
           .platform-work-card-small .work-screen {
-            min-height: 8.5rem;
+            min-height: 6.5rem;
             padding: 0.75rem;
+          }
+
+          .work-ad-preview {
+            min-height: 4.5rem;
+            padding: 0.65rem;
           }
         }
 

@@ -210,7 +210,7 @@ export function PlatformWorkflowTabs() {
     <section
       ref={sectionRef}
       aria-labelledby="platform-workflow-title"
-      className={`relative w-full bg-white ${pinned ? '' : 'px-4 py-16 sm:px-6 sm:py-20 lg:px-8'}`}
+      className={`relative w-full scroll-mt-[104px] bg-white ${pinned ? '' : 'px-4 py-16 sm:px-6 sm:py-20 lg:px-8'}`}
       style={pinned ? { height: `${workflowTabs.length * 75}svh` } : undefined}
     >
       <div
@@ -229,7 +229,7 @@ export function PlatformWorkflowTabs() {
 
           <div
             className={`flex items-center justify-center rounded-[2rem] border border-slate-200 bg-gradient-to-br from-slate-50 via-slate-100 to-slate-200 ${
-              pinned ? 'h-[285px] p-4 sm:h-[295px] sm:p-5' : 'min-h-[290px] p-4 sm:min-h-[320px] sm:p-6'
+              pinned ? 'h-[285px] p-4 sm:h-[295px] sm:p-5 lg:h-[clamp(260px,40svh,345px)]' : 'min-h-[290px] p-4 sm:min-h-[320px] sm:p-6'
             }`}
           >
             <div

@@ -78,7 +78,7 @@ function RegionCard({ selectedRegion, onSelect }: { selectedRegion: number; onSe
             <p className="text-xs text-[var(--ra-ink-secondary)]">{region.reach} example reach</p>
           </div>
         </div>
-        <PaperSketch src="/bento/region.webp" alt="Hand-drawn map with a highlighted campaign target" className="h-36 w-full sm:h-40" />
+        <PaperSketch src="/bento/region.webp" alt="Hand-drawn map with a highlighted campaign target" className="h-36 w-full sm:h-40 lg:h-28" />
       </div>
     </motion.article>
   )
@@ -124,7 +124,7 @@ function EstimatorCard({ selectedRegion }: { selectedRegion: number }) {
   const maxImpressions = MAX_BUDGET / cpm * 1_000
 
   return (
-    <motion.article ref={ref} {...cardMotion(card, 0)} id="estimator" aria-labelledby="estimator-title" className="flex min-h-0 min-w-0 flex-col gap-3 overflow-hidden rounded-3xl border border-black/8 bg-[#FAF9F6] p-4 shadow-[0_16px_45px_rgba(0,0,0,0.08)] lg:h-full lg:scroll-mt-[112px]">
+    <motion.article ref={ref} {...cardMotion(card, 0)} id="estimator" aria-labelledby="estimator-title" className="flex min-h-0 min-w-0 scroll-mt-[104px] flex-col gap-3 overflow-hidden rounded-3xl border border-black/8 bg-[#FAF9F6] p-4 shadow-[0_16px_45px_rgba(0,0,0,0.08)] lg:h-full lg:scroll-mt-[112px]">
       <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[minmax(0,1fr)_112px] sm:gap-3">
         <div><h2 id="estimator-title" className="!text-lg !font-semibold">Budget &amp; Yield Estimator</h2><span className="mt-1 block text-[11px] font-medium text-[var(--ra-ink-secondary)]">Example data · {regions[selectedRegion].name}</span></div>
         <PaperSketch src="/bento/estimator.webp" alt="Hand-drawn advertiser estimating a campaign from a phone" className="h-20 w-full" />
@@ -166,10 +166,10 @@ function PublisherStudioCard() {
   }
 
   return (
-    <motion.article {...cardMotion(card, 2)} className="flex h-full min-h-0 min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-black/12 bg-[#FAF9F6] p-4 shadow-[0_10px_28px_rgba(0,0,0,0.05)]">
+    <motion.article {...cardMotion(card, 2)} className="flex h-full min-h-0 min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-black/12 bg-[#FAF9F6] p-4 shadow-[0_10px_28px_rgba(0,0,0,0.05)] lg:p-3.5">
       <div className="flex min-h-0 flex-col gap-2">
         <div className="flex items-center justify-between gap-3"><h2 className="!text-lg !font-semibold">Publisher tag</h2><ExampleLabel /></div>
-        <PaperSketch src="/bento/tag.webp" alt="Hand-drawn publisher viewing an ad placement on a laptop" className="h-20 w-full" />
+        <PaperSketch src="/bento/tag.webp" alt="Hand-drawn publisher viewing an ad placement on a laptop" className="h-20 w-full lg:h-12" />
         <div className="overflow-hidden rounded-xl border border-black/12 bg-white">
           <div className="flex items-center justify-between gap-2 border-b border-black/8 px-2 py-1"><p role={copyStatus ? 'status' : undefined} className="text-[10px] font-semibold">{copyStatus || 'Sample placement code'}</p><button type="button" onClick={copyTag} className="inline-flex min-h-7 shrink-0 items-center gap-1 rounded-md border border-black/12 px-2 text-[10px] font-semibold hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ra-green)]"><Copy size={12} aria-hidden="true" />Copy</button></div>
           <pre className="overflow-hidden whitespace-pre-wrap break-all bg-black p-2 text-[9px] leading-3 text-white"><code>{PUBLISHER_TAG_PREVIEW}</code></pre>
@@ -201,10 +201,10 @@ function PreFlightCard() {
   }, [inView])
 
   return (
-    <motion.article ref={ref} {...cardMotion(card, 3)} className="flex h-full min-h-0 min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-black/12 bg-[#FAF9F6] p-4 shadow-[0_10px_28px_rgba(0,0,0,0.05)]">
+    <motion.article ref={ref} {...cardMotion(card, 3)} className="flex h-full min-h-0 min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-black/12 bg-[#FAF9F6] p-4 shadow-[0_10px_28px_rgba(0,0,0,0.05)] lg:p-3.5">
       <div className="flex min-h-0 flex-col gap-2">
         <div className="flex items-center justify-between gap-3"><h2 className="!text-lg !font-semibold">Creative checks</h2><ExampleLabel /></div>
-        <PaperSketch src="/bento/checks.webp" alt="Hand-drawn creative being reviewed on a checklist" className="h-20 w-full" />
+        <PaperSketch src="/bento/checks.webp" alt="Hand-drawn creative being reviewed on a checklist" className="h-20 w-full lg:h-12" />
         <ul aria-label="Sample creative checks" className="space-y-1">
           {PREFLIGHT_CHECKS.map((label) => {
             const status = checkState[label]
@@ -222,8 +222,8 @@ export function FeatureBento() {
   const [selectedRegion, setSelectedRegion] = useState(0)
 
   return (
-    <section id="consoles" aria-label="RivinityADS platform tools" className="mx-auto w-full max-w-7xl scroll-mt-[100px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-2">
-      <div className="grid min-h-0 grid-cols-1 items-stretch gap-4 lg:h-[clamp(520px,calc(100vh-120px),640px)] lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-3">
+    <section id="consoles" aria-label="RivinityADS platform tools" className="mx-auto w-full max-w-7xl scroll-mt-[104px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-4">
+      <div className="grid min-h-0 grid-cols-1 items-stretch gap-4 lg:min-h-[clamp(500px,calc(100svh-124px),600px)] lg:grid-cols-2 lg:grid-rows-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:gap-3">
         <div className="min-h-0 lg:col-start-1 lg:col-end-2 lg:row-start-1 lg:row-end-3 lg:h-full"><EstimatorCard selectedRegion={selectedRegion} /></div>
         <div className="min-h-0 lg:col-start-2 lg:col-end-3 lg:row-start-1 lg:row-end-2 lg:h-full"><RegionCard selectedRegion={selectedRegion} onSelect={setSelectedRegion} /></div>
         <div className="grid min-h-0 min-w-0 grid-cols-1 items-stretch gap-4 lg:col-start-2 lg:col-end-3 lg:row-start-2 lg:row-end-3 lg:h-full lg:grid-cols-2 lg:gap-3">

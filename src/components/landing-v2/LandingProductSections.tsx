@@ -60,9 +60,9 @@ const flowSteps = [
 
 function ProductSectionHeading({ title, description }: { title: string; description: string }) {
   return (
-    <header className="mx-auto mb-9 max-w-3xl text-center sm:mb-12">
+    <header className="mx-auto mb-9 max-w-3xl text-center sm:mb-12 lg:mb-5">
       <h2 className="!text-3xl !font-semibold tracking-tight text-[var(--landing-heading)] sm:!text-4xl">{title}</h2>
-      <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--landing-body)] sm:text-base">{description}</p>
+      <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--landing-body)] sm:text-base lg:mt-2">{description}</p>
     </header>
   )
 }
@@ -120,7 +120,7 @@ function ToolCard({
   return (
     <EntranceCard
       index={index}
-      className={`flex min-h-[230px] flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_10px_30px_rgba(15,23,42,0.045)] sm:p-6 ${className}`}
+      className={`flex min-h-[230px] flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_10px_30px_rgba(15,23,42,0.045)] sm:p-6 lg:min-h-[200px] lg:p-4 ${className}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -144,7 +144,7 @@ function AdTesterCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: reducedMotion ? 0 : 0.4 }}
-      className="relative flex min-h-[370px] flex-col overflow-hidden rounded-3xl bg-slate-900 p-6 text-white shadow-[0_18px_48px_rgba(15,23,42,0.14)] sm:min-h-[490px] sm:p-8 lg:row-span-2"
+      className="relative flex min-h-[370px] flex-col overflow-hidden rounded-3xl bg-slate-900 p-6 text-white shadow-[0_18px_48px_rgba(15,23,42,0.14)] sm:min-h-[490px] sm:p-8 lg:row-span-2 lg:min-h-[416px] lg:p-6"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -158,7 +158,7 @@ function AdTesterCard() {
         </span>
       </div>
 
-      <div className="my-auto py-6" aria-hidden="true">
+      <div className="my-auto py-6 lg:py-2" aria-hidden="true">
         <div className="mx-auto max-w-[320px] -rotate-1 rounded-2xl border border-white/15 bg-slate-800 p-4 shadow-2xl">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
@@ -203,16 +203,16 @@ function AdTesterCard() {
 
 function EverythingGrid() {
   return (
-    <section id="platform-tools" className="w-full bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <section id="platform-tools" className="w-full scroll-mt-[104px] bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-5">
       <div className="mx-auto max-w-7xl">
         <ProductSectionHeading
           title="Everything you need to run ads"
           description="Campaign tools for advertisers, publishers, and campaign review."
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3.5">
           <AdTesterCard />
           <ToolCard title="Campaign tracking" description="Review campaign status and delivery." icon={BarChart3} index={1}>
-            <div className="mt-5 flex flex-1 flex-col justify-between gap-3 rounded-2xl bg-slate-50 p-4" aria-hidden="true">
+            <div className="mt-5 flex flex-1 flex-col justify-between gap-3 rounded-2xl bg-slate-50 p-4 lg:mt-2.5 lg:gap-2 lg:p-3" aria-hidden="true">
               <div className="flex items-center justify-between gap-2">
                 <span className="truncate text-xs font-semibold text-black">Spring launch preview</span>
                 <ExampleTag />
@@ -231,7 +231,7 @@ function EverythingGrid() {
                   <p className="text-xs font-semibold tabular-nums text-black">0.74%</p>
                 </div>
               </div>
-              <div className="flex h-16 items-end gap-2 pt-1">
+              <div className="flex h-16 items-end gap-2 pt-1 lg:h-11">
                 {[
                   { day: 'M', height: 42 },
                   { day: 'T', height: 64 },
@@ -255,7 +255,7 @@ function EverythingGrid() {
             </div>
           </ToolCard>
           <ToolCard title="Target regions" description="Choose the locations for a campaign." icon={Globe2} index={2}>
-            <div className="mt-5 flex flex-1 flex-col justify-between gap-3 rounded-2xl bg-orange-50/70 p-4" aria-hidden="true">
+            <div className="mt-5 flex flex-1 flex-col justify-between gap-3 rounded-2xl bg-orange-50/70 p-4 lg:mt-2.5 lg:gap-2 lg:p-3" aria-hidden="true">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-black">Active markets</span>
                 <ExampleTag />
@@ -281,7 +281,7 @@ function EverythingGrid() {
             </div>
           </ToolCard>
           <ToolCard title="Publisher tag" description="Prepare an ad placement for a website." icon={Code2} index={3}>
-            <div className="mt-5 flex flex-1 flex-col justify-between gap-3 rounded-2xl bg-slate-50 p-4" aria-hidden="true">
+            <div className="mt-5 flex flex-1 flex-col justify-between gap-3 rounded-2xl bg-slate-50 p-4 lg:mt-2.5 lg:gap-2 lg:p-3" aria-hidden="true">
               <div className="flex items-center justify-between gap-2">
                 <span className="truncate text-xs font-semibold text-black">rivinity-demo.test</span>
                 <ExampleTag />
@@ -292,7 +292,7 @@ function EverythingGrid() {
             </div>
           </ToolCard>
           <ToolCard title="Reports" description="View campaign activity in one place." icon={LayoutDashboard} index={4}>
-            <div className="mt-5 flex flex-1 flex-col justify-between gap-3 rounded-2xl bg-slate-50 p-4" aria-hidden="true">
+            <div className="mt-5 flex flex-1 flex-col justify-between gap-3 rounded-2xl bg-slate-50 p-4 lg:mt-2.5 lg:gap-2 lg:p-3" aria-hidden="true">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-black">Last 7 days</span>
                 <ExampleTag />
@@ -309,7 +309,7 @@ function EverythingGrid() {
                   </div>
                 ))}
               </div>
-              <div className="flex h-14 items-end gap-2 rounded-lg bg-white px-3 pb-2 pt-2">
+              <div className="flex h-14 items-end gap-2 rounded-lg bg-white px-3 pb-2 pt-2 lg:h-11">
                 {[
                   { label: '12', height: 40 },
                   { label: '13', height: 62 },
@@ -383,15 +383,15 @@ function LaunchSequence() {
       ref={sectionRef}
       id="campaign-steps"
       aria-labelledby="campaign-steps-title"
-      className="relative w-full bg-white"
+      className="relative w-full scroll-mt-[104px] bg-white"
       style={pinned ? { height: `calc(100svh + ${distance}px)` } : undefined}
     >
-      <div className={`flex flex-col justify-center py-16 md:py-12 ${pinned ? 'sticky top-0 h-svh min-h-0 overflow-hidden' : 'min-h-[620px]'}`}>
-        <header className="mx-auto mb-8 max-w-3xl px-5 text-center sm:mb-10">
+      <div className={`flex flex-col justify-center py-16 md:py-12 lg:py-2 ${pinned ? 'sticky top-0 h-svh min-h-0 overflow-hidden lg:top-[88px] lg:h-[calc(100svh-96px)]' : 'min-h-[620px]'}`}>
+        <header className="mx-auto mb-8 max-w-3xl px-5 text-center sm:mb-10 lg:mb-4">
           <h2 id="campaign-steps-title" className="!text-3xl !font-semibold tracking-tight text-[var(--landing-heading)] sm:!text-4xl">
             From funding to live ads in 3 steps
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--landing-body)] sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--landing-body)] sm:text-base lg:mt-2">
             Follow a clear path from account funding to campaign delivery.
           </p>
         </header>
@@ -425,7 +425,7 @@ function LaunchSequence() {
           </motion.div>
         </div>
 
-        <div className="relative mx-auto mt-8 flex w-full max-w-3xl items-center justify-between px-6 sm:mt-10 sm:px-10" aria-label="Campaign launch progress">
+        <div className="relative mx-auto mt-8 flex w-full max-w-3xl items-center justify-between px-6 sm:mt-10 sm:px-10 lg:mt-4" aria-label="Campaign launch progress">
           <LaunchProgressLine progress={scrollYProgress} centers={centers} />
           {flowSteps.map((step, index) => (
             <LaunchProgressPill
@@ -468,7 +468,7 @@ function LaunchStageCard({
     <motion.article
       data-launch-stage
       style={{ scale: pinned ? scale : 1 }}
-      className={`flex min-h-[300px] flex-col justify-between gap-4 rounded-3xl border border-slate-200/70 bg-gradient-to-br ${gradient} p-6 shadow-[0_12px_34px_rgba(15,23,42,0.06)] sm:min-h-[325px] sm:p-7`}
+      className={`flex min-h-[300px] flex-col justify-between gap-4 rounded-3xl border border-slate-200/70 bg-gradient-to-br ${gradient} p-6 shadow-[0_12px_34px_rgba(15,23,42,0.06)] sm:min-h-[325px] sm:p-7 lg:min-h-[clamp(245px,37svh,315px)] lg:p-5`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className={`grid size-12 shrink-0 place-items-center rounded-2xl shadow-sm ${iconStyle}`}>
@@ -925,7 +925,7 @@ function AdFormatsCoverflow() {
 
 function AudienceSection() {
   return (
-    <section id="advertisers-publishers" className="w-full bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <section id="advertisers-publishers" className="w-full scroll-mt-[104px] bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:pt-8 lg:pb-6">
       <div className="mx-auto max-w-7xl">
         <ProductSectionHeading
           title="Built for advertisers and publishers"
@@ -1046,7 +1046,7 @@ function MiniScreen({ type }: { type: 'wallet' | 'campaign' | 'website' }) {
 
 function PlatformPreview() {
   return (
-    <section id="platform-preview" className="w-full bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <section id="platform-preview" className="w-full scroll-mt-[104px] bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-10">
       <div className="mx-auto max-w-7xl">
         <ProductSectionHeading
           title="Inside the platform"

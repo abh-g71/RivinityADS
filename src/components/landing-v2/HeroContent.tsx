@@ -9,7 +9,7 @@ export function HeroContent() {
     <section
       id="overview"
       aria-labelledby="hero-title"
-      className="mx-auto flex w-full max-w-7xl flex-col items-center px-4 pt-24 pb-10 text-center sm:px-6 lg:px-8 lg:pt-32 lg:pb-20"
+      className="mx-auto flex w-full max-w-7xl scroll-mt-[104px] flex-col items-center px-4 pt-24 pb-10 text-center sm:px-6 lg:px-8 lg:pt-9 lg:pb-6"
     >
       <div className="mx-auto max-w-4xl">
         <h1

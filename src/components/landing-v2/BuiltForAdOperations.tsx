@@ -328,6 +328,7 @@ export function BuiltForAdOperations() {
           --ops-tint: #FFF7ED;
           width: 100%;
           padding: 5rem 1rem;
+          scroll-margin-top: 104px;
           background: var(--landing-page, #FFFFFF);
         }
 
@@ -919,6 +920,21 @@ export function BuiltForAdOperations() {
           .ad-operations-step {
             min-height: 65svh;
             padding: clamp(2.5rem, 5vw, 4.5rem);
+          }
+        }
+
+        @media (min-width: 1024px) {
+          .ad-operations-section {
+            padding: 3.5rem 2rem;
+          }
+
+          .ad-operations-heading {
+            margin-bottom: 1.75rem;
+          }
+
+          .ad-operations-summary {
+            top: 6.25rem;
+            min-height: min(26rem, calc(100svh - 7.5rem));
           }
         }
 
